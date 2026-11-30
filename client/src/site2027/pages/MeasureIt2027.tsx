@@ -1,6 +1,6 @@
 import { heroPaddingTop } from "../components/Header2027";
 import Shell2027 from "../components/Shell2027";
-import { Container, Eyebrow, Pill, SmartLink } from "../components/ui";
+import { Container, Eyebrow, HANDWRITTEN, Pill, SmartLink } from "../components/ui";
 import { IMG } from "../assets";
 import { LINKS } from "../links";
 
@@ -91,11 +91,7 @@ export default function MeasureIt2027() {
               <Pill href={LINKS.bmai} tone="yellow">
                 Start with the BMAI canvas
               </Pill>
-              <Pill
-                href={LINKS.contact}
-                tone="navy"
-                className="border-2 border-white/65 !bg-transparent !px-[26px] !py-3.5 !text-white"
-              >
+              <Pill href={LINKS.contact} tone="ghost">
                 Talk to us about your data
               </Pill>
             </div>
@@ -107,7 +103,7 @@ export default function MeasureIt2027() {
         <Container>
           <div className="mb-12 max-w-[760px]">
             <Eyebrow>WHAT WE MEASURE</Eyebrow>
-            <h2 className="mb-4 mt-3.5 text-[42px] font-extrabold leading-[1.12]">Three things worth knowing, per group</h2>
+            <h2 className="mb-4 mt-3.5 max-w-[700px] text-[42px] font-extrabold leading-[1.12]">Three things worth knowing, per group</h2>
             <p className="m-0 text-[19px] leading-[1.55] text-[#5a5f6b]">
               Rollout numbers tell you what was implemented. They do not tell you which group it helps and which group it
               burdens.
@@ -131,8 +127,8 @@ export default function MeasureIt2027() {
       <section id="platforms" className="bg-ec-navy py-[88px] text-ec-on-dark">
         <Container>
           <div className="mb-12 max-w-[780px]">
-            <div className="text-[13px] font-bold uppercase tracking-[2.5px] text-ec-yellow">DATA AND PLATFORMS</div>
-            <h2 className="mb-4 mt-3.5 text-[42px] font-extrabold leading-[1.12] text-white">
+            <Eyebrow tone="onDark">DATA AND PLATFORMS</Eyebrow>
+            <h2 className="mb-4 mt-3.5 max-w-[700px] text-[42px] font-extrabold leading-[1.12] text-white">
               The platform is the means, not the point.
             </h2>
             <p className="m-0 text-[19px] leading-[1.55] text-[#c9d3ea]">
@@ -227,7 +223,7 @@ export default function MeasureIt2027() {
                 >
                   Go to BMAI
                 </SmartLink>
-                <span className="-rotate-2 text-[26px] font-bold text-ec-red" style={{ fontFamily: "Caveat, cursive" }}>
+                <span className={`${HANDWRITTEN} -rotate-2 text-[26px] font-bold text-ec-red`}>
                   three ways to start
                 </span>
               </div>
@@ -285,10 +281,10 @@ export default function MeasureIt2027() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3.5">
-            <Pill href={LINKS.bmai} tone="navy" className="!px-[30px] !py-[18px] !text-[17px]">
+            <Pill href={LINKS.bmai} tone="navy" size="cta">
               Start with the BMAI canvas
             </Pill>
-            <Pill href={LINKS.contact} tone="navy" className="!bg-white !px-[30px] !py-[18px] !text-[17px] !text-ec-navy">
+            <Pill href={LINKS.contact} tone="white" size="cta">
               Talk to us about your data
             </Pill>
           </div>

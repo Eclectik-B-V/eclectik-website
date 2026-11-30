@@ -31,14 +31,34 @@ export function Container({ children, className }: { children: ReactNode; classN
   return <div className={cx("mx-auto w-full max-w-[1200px] px-8", className)}>{children}</div>;
 }
 
-// Rood eyebrow-kopje in hoofdletters.
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+// Handgeschreven accent (Caveat, de stylesheet laadt Shell2027). Gewicht en kleur zet de pagina zelf.
+export const HANDWRITTEN = "font-[Caveat,cursive]";
+
+const EYEBROW_TONE = { red: "text-ec-red", onDark: "text-ec-yellow" } as const;
+
+// Eyebrow-kopje in hoofdletters: rood op licht, geel op donker.
+export function Eyebrow({
+  children,
+  className,
+  tone = "red",
+}: {
+  children: ReactNode;
+  className?: string;
+  tone?: keyof typeof EYEBROW_TONE;
+}) {
   return (
-    <div className={cx("text-[13px] font-bold uppercase tracking-[2.5px] text-ec-red", className)}>{children}</div>
+    <div className={cx("text-[13px] font-bold uppercase tracking-[2.5px]", EYEBROW_TONE[tone], className)}>
+      {children}
+    </div>
   );
 }
 
-const TONE: Record<PillTone, string> = {
+// Pil-tonen: de headertonen plus "ghost" (doorzichtig met witte rand) en "white".
+export type PillButtonTone = PillTone | "ghost" | "white";
+
+const TONE: Record<PillButtonTone, string> = {
+  ghost: "border-2 border-white/65 bg-transparent text-white",
+  white: "bg-white text-ec-navy",
   yellow: "bg-ec-yellow text-ec-navy",
   cyan: "bg-ec-sky text-ec-navy",
   teal: "bg-ec-teal text-ec-navy",
@@ -49,7 +69,21 @@ const TONE: Record<PillTone, string> = {
 const PILL_BASE =
   "inline-flex items-center justify-center rounded-full font-bold no-underline transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
-// Pilknop in navy, geel, teal, cyaan of oranje. "md" is de headerknop uit de export, "lg" de herobutton.
+// Padding per maat; bij "ghost" 2 px minder, zodat de rand de maat niet vergroot.
+const SIZE = {
+  md: "px-[22px] py-[13px] text-[15px]",
+  lg: "px-7 py-4 text-base",
+  xl: "px-[30px] py-[18px] text-base",
+  cta: "px-[30px] py-[18px] text-[17px]",
+} as const;
+const SIZE_GHOST = {
+  md: "px-5 py-[11px] text-[15px]",
+  lg: "px-[26px] py-3.5 text-base",
+  xl: "px-7 py-4 text-base",
+  cta: "px-7 py-4 text-[17px]",
+} as const;
+
+// Pilknop in navy, geel, teal, cyaan, oranje, wit of ghost. "md" is de headerknop, "lg" de herobutton, "xl" en "cta" de grote bandknoppen (16 en 17 px).
 export function Pill({
   href,
   tone,
@@ -59,8 +93,8 @@ export function Pill({
   ...rest
 }: {
   href: string;
-  tone: PillTone;
-  size?: "md" | "lg";
+  tone: PillButtonTone;
+  size?: keyof typeof SIZE;
   children: ReactNode;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   return (
@@ -70,7 +104,7 @@ export function Pill({
       className={cx(
         PILL_BASE,
         TONE[tone],
-        size === "md" ? "px-[22px] py-[13px] text-[15px]" : "px-7 py-4 text-base",
+        tone === "ghost" ? SIZE_GHOST[size] : SIZE[size],
         className,
       )}
     >

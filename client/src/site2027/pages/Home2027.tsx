@@ -251,7 +251,7 @@ export default function Home2027() {
               Come and find out on 28 January in Zurich, at a roundtable with {VOORLOPIG.partnerNamenZurich}. Places are limited.
             </p>
           </div>
-          <Pill href={LINKS.zurichEvent} tone="navy" className="px-[30px] py-[18px]">
+          <Pill href={LINKS.zurichEvent} tone="navy" size="xl">
             Join the Jan 28 Zurich event
           </Pill>
         </Container>
