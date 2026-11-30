@@ -12,6 +12,8 @@ export const VOORLOPIG = {
   isoClaim: "ISO 27001 certified.",
   // De plek van Platform Services in de navigatie is nog niet besloten.
   toonPlatformServices: true,
-  // Plaatshouder uit de export: achternaam en functie zijn nog niet aangeleverd.
-  eric: { naam: "Eric [SURNAME]", functie: "[TITLE]" },
+  // Naam en functie aangeleverd door Olivier op 30 november 2026 (LinkedIn-kop).
+  // Blijft hier staan omdat de methodeteksten op Prove it nog door Manish en
+  // Eric gevalideerd worden.
+  eric: { naam: "Eric Quintane", functie: "Associate Professor of Organizational Behavior at ESMT Berlin" },
 } as const;
