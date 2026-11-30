@@ -48,13 +48,22 @@ export function Eyebrow({
   children,
   className,
   tone = "red",
+  weight = "bold",
 }: {
   children: ReactNode;
   className?: string;
   tone?: keyof typeof EYEBROW_TONE;
+  weight?: "bold" | "extrabold";
 }) {
   return (
-    <div className={cx("text-[13px] font-bold uppercase tracking-[2.5px]", EYEBROW_TONE[tone], className)}>
+    <div
+      className={cx(
+        "text-[13px] uppercase tracking-[2.5px]",
+        weight === "extrabold" ? "font-extrabold" : "font-bold",
+        EYEBROW_TONE[tone],
+        className,
+      )}
+    >
       {children}
     </div>
   );

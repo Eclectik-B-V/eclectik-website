@@ -10,7 +10,7 @@ export default function Hero() {
       <Container className="flex flex-wrap gap-x-14 gap-y-12 pb-24">
         {/* Grow 1.5: Figtree is breder dan Aptos, en "ask who owns it." moet op 1440 op een regel passen (542 px) zoals in de schermafbeelding. */}
         <div className="flex flex-[1.5_1_440px] flex-col gap-6">
-          <Eyebrow tone="navy" className="font-extrabold">
+          <Eyebrow tone="navy" weight="extrabold">
             BMAI BY ECLECTIK
           </Eyebrow>
           {/* Min-breedte 0 en break-words: op 375 px mag een lang woord niet buiten het scherm duwen. */}

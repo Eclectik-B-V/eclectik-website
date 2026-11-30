@@ -115,7 +115,7 @@ export function Zitplaatsen() {
       <Container>
         <div className={`${KOPBAND} mb-11`}>
           <div className="flex-[1_1_380px] pb-7">
-            <Eyebrow tone="navy" className="font-extrabold">
+            <Eyebrow tone="navy" weight="extrabold">
               WHO IS AT THE TABLE
             </Eyebrow>
             <h2 className="mb-0 mt-3 text-[44px] font-black leading-[1.1]">Each seat gets a problem solved.</h2>
@@ -148,7 +148,7 @@ export function Luisteren() {
       <Container>
         <div className="flex flex-wrap items-center gap-x-14 gap-y-7 rounded-[20px] border-2 border-ec-navy bg-ec-on-dark p-11">
           <div className="flex-[2_1_420px]">
-            <Eyebrow tone="navy" className="font-extrabold">
+            <Eyebrow tone="navy" weight="extrabold">
               PLATFORM SERVICES
             </Eyebrow>
             <h2 className="mb-3.5 mt-3 text-[34px] font-black leading-[1.15]">
