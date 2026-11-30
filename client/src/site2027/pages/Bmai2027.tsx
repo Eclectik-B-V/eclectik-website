@@ -1,12 +1,35 @@
-import { heroPaddingTop } from "../components/Header2027";
 import Shell2027 from "../components/Shell2027";
+import { Container, HANDWRITTEN } from "../components/ui";
+import Hero from "./bmai/Hero";
+import PosterForm from "./bmai/PosterForm";
+import { Canvas, Luisteren, Starten, Vragen, Zitplaatsen } from "./bmai/Sections";
 
-// Tijdelijke pagina, wordt in een latere taak vervangen.
+// BMAI van ontwerp B, secties in de volgorde van de export. Geen trackingaanroepen op deze pagina.
 export default function Bmai2027() {
   return (
     <Shell2027 page="bmai">
-      <title>BMAI</title>
-      <h1 className="font-brand text-3xl px-8 pb-24" style={{ paddingTop: heroPaddingTop(48) }}>BMAI</h1>
+      <title>BMAI, the canvas</title>
+      <Hero />
+      <Vragen />
+      <Canvas />
+      <Starten />
+      <Zitplaatsen />
+      <Luisteren />
+
+      <section id="poster" className="overflow-x-clip border-t-2 border-ec-navy bg-ec-yellow py-[88px]">
+        <Container className="flex flex-wrap items-start gap-x-16 gap-y-10">
+          <div className="flex-[1_1_380px]">
+            <h2 className="m-0 break-words text-[52px] font-black leading-[1.05]">Get the canvas on your wall.</h2>
+            <p className="mb-0 mt-[18px] max-w-[480px] text-[19px] leading-[1.55]">
+              Download your free BMAI canvas and introduction to the framework.
+            </p>
+            <p className={`${HANDWRITTEN} mb-0 mt-[26px] -rotate-2 text-[30px] font-bold`}>
+              Rather do it together? Tick the workshop box.
+            </p>
+          </div>
+          <PosterForm />
+        </Container>
+      </section>
     </Shell2027>
   );
 }

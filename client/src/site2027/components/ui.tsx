@@ -40,6 +40,7 @@ const EYEBROW_TONE = {
   purple: "text-[#8b58e7]",
   violet: "text-[#9966f5]",
   sky: "text-ec-sky",
+  navy: "text-ec-navy",
 } as const;
 
 // Eyebrow-kopje in hoofdletters: rood op licht, geel op donker.
