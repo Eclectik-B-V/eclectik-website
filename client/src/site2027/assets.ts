@@ -15,6 +15,8 @@ export const IMG = {
   microsoftLogo: "/images/site2027/microsoft-logo.png",
   portraitKirstenBarker: "/images/site2027/portrait-kirsten-barker.jpg",
   portraitManishGoel: "/images/events/zurich-2026/manish-goel.jpg",
+  // Aangeleverd door Olivier op 30 november 2026; niet uit het ontwerp.
+  portraitEricQuintane: "/images/site2027/portrait-eric-quintane.jpg",
   portraitRalfBuechsenschuss: "/images/events/zurich-2026/ralf-buechsenschuss.jpg",
   portraitRoxanneLorimer: "/images/events/zurich-2026/roxanne-lorimer.jpg",
   pwcLogo: "/images/site2027/pwc-logo.png",

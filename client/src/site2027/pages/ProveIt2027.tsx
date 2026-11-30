@@ -199,12 +199,7 @@ export default function ProveIt2027() {
               </div>
             </div>
             <div className="flex min-w-0 flex-[1_1_280px] items-center gap-[18px]">
-              <div
-                aria-hidden="true"
-                className="flex size-16 shrink-0 items-center justify-center rounded-full bg-ec-navy text-xl font-extrabold text-white"
-              >
-                E
-              </div>
+              <Portret foto={IMG.portraitEricQuintane} maat="size-[72px]" />
               <div>
                 <div className="text-lg font-extrabold">{VOORLOPIG.eric.naam}</div>
                 <div className="text-[15px] leading-[1.45] text-ec-body">{VOORLOPIG.eric.functie}</div>
