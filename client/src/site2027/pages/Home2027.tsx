@@ -165,7 +165,8 @@ export default function Home2027() {
         <Container className="flex flex-col items-center gap-[22px] pb-[72px] text-center">
           <div className="text-sm font-semibold tracking-[3px] text-ec-sky">INDEPENDENT AI TRANSFORMATION ASSURANCE</div>
           <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.05] tracking-[-1.4px] text-ec-on-dark">
-            Is your AI transformation <span className="text-ec-yellow">actually working?</span>
+            Is your AI transformation
+            <br /> <span className="text-ec-yellow">actually working?</span>
           </h1>
           <p className="m-0 max-w-[640px] text-[22px] leading-normal text-[#c9d3ea]">
             Measure it. Steer it. Prove it. Three ways to find out, in your people and in the P&amp;L.
@@ -247,7 +248,7 @@ export default function Home2027() {
           <div className="flex-[1_1_480px]">
             <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">Is your AI transformation actually working?</h2>
             <p className="m-0 mt-3.5 max-w-[620px] text-lg leading-[1.55]">
-              Come and find out on 28 January in Zurich, at a roundtable with PwC and Microsoft. Places are limited.
+              Come and find out on 28 January in Zurich, at a roundtable with {VOORLOPIG.partnerNamenZurich}. Places are limited.
             </p>
           </div>
           <Pill href={LINKS.zurichEvent} tone="navy" className="px-[30px] py-[18px]">

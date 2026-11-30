@@ -4,6 +4,8 @@ export const VOORLOPIG = {
   toonPartnerlogos: true,
   // Naamgeving van de partners in de tekst, hangt aan dezelfde goedkeuring.
   partnerNamen: "Microsoft and PwC",
+  // Partnermelding in de Zurich-band, hangt aan dezelfde goedkeuring; volgorde wijkt af van partnerNamen, zoals in de export.
+  partnerNamenZurich: "PwC and Microsoft",
   // Claim uit het ontwerp, nog niet door Olivier definitief bevestigd.
   nietVerkopenClaim: "We do not sell what we measure.",
   // Klopt volgens Olivier, staat hier zodat de tekst op een plek te wijzigen is.
