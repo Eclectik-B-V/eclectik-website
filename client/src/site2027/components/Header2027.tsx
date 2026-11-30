@@ -1,0 +1,216 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { IMG } from "../assets";
+import { LINKS } from "../links";
+import { NAVIGATION, PLATFORM_LINKS, type NavItem, type PageKey } from "../navigation";
+import { VOORLOPIG } from "../voorlopig";
+import { Pill, SmartLink } from "./ui";
+
+// Hoogte van de balk op mobiel en desktop op een regel (22 px padding, 40 px logo). De header ligt
+// over de hero heen, dus de hero van elke pagina moet minstens zoveel extra padding bovenaan hebben.
+export const HEADER_OFFSET_PX = 84;
+
+const Chevron = ({ open }: { open: boolean }) => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className={open ? "rotate-180 transition-transform" : "transition-transform"}
+  >
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);
+
+// Uitklapmenu Platform Services: knop met aria-expanded, sluit op Escape, buitenklik en na een keuze.
+function PlatformMenu({ label, cream }: { label: string; cream: boolean }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const buiten = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", buiten);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", buiten);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrap} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-1.5 py-3 font-[inherit] text-[length:inherit]"
+      >
+        {label}
+        <Chevron open={open} />
+      </button>
+      {open && (
+        <ul
+          id={id}
+          className={`absolute left-0 top-full z-40 min-w-[220px] rounded-xl p-2 shadow-lg ${
+            cream ? "bg-white text-ec-navy" : "bg-ec-navy text-ec-on-dark ring-1 ring-white/15"
+          }`}
+        >
+          {PLATFORM_LINKS.map((l) => (
+            <li key={l.href}>
+              <SmartLink
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-2.5 no-underline hover:bg-black/10"
+              >
+                {l.label}
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default function Header2027({ page }: { page: PageKey }) {
+  const nav = NAVIGATION[page];
+  const cream = nav.tone === "cream";
+  const [menuOpen, setMenuOpen] = useState(false);
+  const panelId = useId();
+  const items: NavItem[] = nav.items.filter((i) => i.kind !== "platform" || VOORLOPIG.toonPlatformServices);
+  const sluit = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [menuOpen]);
+
+  const text = cream ? "text-ec-navy font-semibold" : "text-ec-on-dark font-medium";
+  const panelBg = cream ? "bg-[#fff3cc]" : nav.footerBg === "ink" ? "bg-[#00031f]" : "bg-ec-navy";
+  const underline = { yellow: "border-ec-yellow", cyan: "border-ec-sky" };
+
+  return (
+    <header className={`absolute inset-x-0 top-0 z-30 font-brand ${cream ? "text-ec-navy" : "text-ec-on-dark"}`}>
+      <div className="mx-auto w-full max-w-[1200px] px-8">
+        <nav
+          aria-label="Main"
+          className={`flex items-center justify-between gap-x-8 gap-y-4 py-[22px] ${
+            nav.line ? "border-b border-[rgba(234,240,255,0.18)]" : ""
+          }`}
+        >
+          <div className="flex items-center gap-3.5">
+            <SmartLink href={LINKS.home} className="flex items-center" aria-label="Eclectik">
+              <img
+                src={cream ? IMG.eclectikLogoDark : IMG.eclectikLogoWhite}
+                alt="Eclectik"
+                className="block h-10 w-auto"
+              />
+            </SmartLink>
+            {nav.badge && (
+              <span className="-rotate-3 rounded-full bg-ec-navy px-3.5 py-[7px] text-sm font-extrabold text-ec-yellow">
+                {nav.badge}
+              </span>
+            )}
+          </div>
+
+          {/* Desktop: items en knoppen, op een regel of gewikkeld zoals in de export */}
+          <div className="hidden flex-1 flex-wrap items-center justify-end gap-x-7 gap-y-2 text-base lg:flex">
+            <div className={`flex flex-wrap items-center gap-x-7 gap-y-1 ${text}`}>
+              {items.map((item) =>
+                item.kind === "platform" ? (
+                  <PlatformMenu key={item.label} label={item.label} cream={cream} />
+                ) : (
+                  <SmartLink
+                    key={item.label}
+                    href={item.href}
+                    aria-current={item.current ? "page" : undefined}
+                    className={`py-3 no-underline hover:opacity-80 ${
+                      item.current ? `border-b-[3px] font-bold text-white ${underline[item.current]}` : ""
+                    } ${item.strong ? "font-extrabold" : ""}`}
+                  >
+                    {item.label}
+                  </SmartLink>
+                ),
+              )}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {nav.buttons.map((b) => (
+                <Pill key={b.label} href={b.href} tone={b.tone} size="md">
+                  {b.label}
+                </Pill>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobiel: hamburger */}
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls={panelId}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+            className={`flex h-11 w-11 items-center justify-center rounded-lg lg:hidden ${
+              cream ? "text-ec-navy" : "text-white"
+            }`}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      {menuOpen && (
+        <div id={panelId} className={`${panelBg} absolute inset-x-0 top-full shadow-lg lg:hidden`}>
+          <div className={`mx-auto flex w-full max-w-[1200px] flex-col px-8 pb-6 pt-2 ${cream ? "text-ec-navy" : "text-ec-on-dark"}`}>
+            {items.map((item) =>
+              item.kind === "platform" ? (
+                <div key={item.label} className="py-2">
+                  <div className="py-2 text-base font-semibold opacity-80">{item.label}</div>
+                  {PLATFORM_LINKS.map((l) => (
+                    <SmartLink key={l.href} href={l.href} onClick={sluit} className="block py-3 pl-4 text-base no-underline">
+                      {l.label}
+                    </SmartLink>
+                  ))}
+                </div>
+              ) : (
+                <SmartLink
+                  key={item.label}
+                  href={item.href}
+                  onClick={sluit}
+                  aria-current={item.current ? "page" : undefined}
+                  className={`py-3.5 text-base no-underline ${item.current || item.strong ? "font-bold" : "font-medium"}`}
+                >
+                  {item.label}
+                </SmartLink>
+              ),
+            )}
+            <div className="mt-3 flex flex-col items-start gap-3">
+              {nav.buttons.map((b) => (
+                <Pill key={b.label} href={b.href} tone={b.tone} size="md" onClick={sluit}>
+                  {b.label}
+                </Pill>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { LINKS } from "./links";
+import { FOOTER_COLUMNS, NAVIGATION, TRACKS } from "./navigation";
+import { SITE2027_PAGES } from "./routes";
+
+const toegestaan = new Set<string>(Object.values(LINKS));
+const isOk = (href: string) => href.startsWith("#") || toegestaan.has(href);
+
+describe("navigatie", () => {
+  it("heeft een configuratie voor elke pagina", () => {
+    expect(Object.keys(NAVIGATION).sort()).toEqual(Object.keys(SITE2027_PAGES).sort());
+  });
+
+  it.each(Object.entries(NAVIGATION))("%s: elke href is een LINKS-waarde of een anker", (_pagina, nav) => {
+    for (const item of nav.items) if (item.kind === "link") expect(isOk(item.href)).toBe(true);
+    for (const knop of nav.buttons) expect(isOk(knop.href)).toBe(true);
+  });
+
+  it("footerlinks zijn LINKS-waarden", () => {
+    for (const lijst of Object.values(FOOTER_COLUMNS)) for (const l of lijst) expect(isOk(l.href)).toBe(true);
+    for (const t of Object.values(TRACKS)) expect(isOk(t.href)).toBe(true);
+  });
+
+  it("de korte footer toont de andere tracks, nooit de eigen", () => {
+    const eigen = { measureIt: "measureIt", steerIt: "steerIt", proveIt: "proveIt" } as const;
+    for (const [pagina, key] of Object.entries(eigen)) {
+      const f = NAVIGATION[pagina as keyof typeof NAVIGATION].footer;
+      expect(f.kind === "short" && f.tracks.includes(key)).toBe(false);
+    }
+  });
+
+  it("geen em dash of en dash in de labels", () => {
+    expect(JSON.stringify([NAVIGATION, FOOTER_COLUMNS, TRACKS])).not.toMatch(new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`));
+  });
+});
