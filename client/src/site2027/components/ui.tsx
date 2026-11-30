@@ -34,7 +34,13 @@ export function Container({ children, className }: { children: ReactNode; classN
 // Handgeschreven accent (Caveat, de stylesheet laadt Shell2027). Gewicht en kleur zet de pagina zelf.
 export const HANDWRITTEN = "font-[Caveat,cursive]";
 
-const EYEBROW_TONE = { red: "text-ec-red", onDark: "text-ec-yellow" } as const;
+const EYEBROW_TONE = {
+  red: "text-ec-red",
+  onDark: "text-ec-yellow",
+  purple: "text-[#8b58e7]",
+  violet: "text-[#9966f5]",
+  sky: "text-ec-sky",
+} as const;
 
 // Eyebrow-kopje in hoofdletters: rood op licht, geel op donker.
 export function Eyebrow({
@@ -54,11 +60,13 @@ export function Eyebrow({
 }
 
 // Pil-tonen: de headertonen plus "ghost" (doorzichtig met witte rand) en "white".
-export type PillButtonTone = PillTone | "ghost" | "white";
+export type PillButtonTone = PillTone | "ghost" | "ghostSky" | "white" | "ink";
 
 const TONE: Record<PillButtonTone, string> = {
   ghost: "border-2 border-white/65 bg-transparent text-white",
+  ghostSky: "border-2 border-ec-sky bg-transparent text-white",
   white: "bg-white text-ec-navy",
+  ink: "bg-[#00031f] text-white",
   yellow: "bg-ec-yellow text-ec-navy",
   cyan: "bg-ec-sky text-ec-navy",
   teal: "bg-ec-teal text-ec-navy",
@@ -104,7 +112,7 @@ export function Pill({
       className={cx(
         PILL_BASE,
         TONE[tone],
-        tone === "ghost" ? SIZE_GHOST[size] : SIZE[size],
+        tone === "ghost" || tone === "ghostSky" ? SIZE_GHOST[size] : SIZE[size],
         className,
       )}
     >
