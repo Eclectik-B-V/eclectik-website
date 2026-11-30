@@ -64,9 +64,10 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
       link("Measure it", LINKS.measureIt),
       link("Steer it", LINKS.steerIt),
       link("Prove it", LINKS.proveIt),
+      // Op verzoek van Olivier (30 november 2026): BMAI als directe link, en
+      // Insights en About uit de balk. About blijft bereikbaar via de footer.
+      link("BMAI", LINKS.bmai),
       platform,
-      link("Insights", LINKS.insights),
-      link("About", LINKS.about),
       link("Contact", LINKS.contact),
     ],
     buttons: [
