@@ -9,18 +9,26 @@ import { escapeHtml } from "./_html.js";
 /**
  * Download van de BMAI-poster (A3, twee pagina's) vanaf /bmai.
  *
- * Olivier wil dat wie de poster downloadt eerst naam, e-mail en bedrijf
- * achterlaat en toestemming geeft voor marketingmail. Die toestemming is hier
- * dus verplicht, anders dan bij een aanvraag in api/bmai-enquiry.ts, waar hij
- * optioneel is. Het formulier zegt dat ook zo: de poster in ruil voor mail.
+ * Wie de poster downloadt laat naam, e-mail en bedrijf achter. Marketingtoestemming
+ * en de wens om over een BMAI-workshop te praten zijn optioneel: de server
+ * dwingt het vinkje niet meer af. Het formulier op www (Bmai.tsx) dwingt het
+ * zelf nog af en stuurt altijd `true`; ontwerp B maakt het optioneel, op
+ * verzoek van Yarmilla, en de poster komt er los van. Zonder toestemming krijgt
+ * de bezoeker dus gewoon de link.
  *
  * Het CRM krijgt een eigen signaal, `bmai_poster_download`, zodat downloads in
- * de leads-tab los staan van aanvragen. consentMarketing gaat mee in de
- * payload; daar leest het CRM de opt-in uit als een lead een contact wordt.
+ * de leads-tab los staan van aanvragen. consentMarketing (de echte waarde) en
+ * workshop gaan mee in de payload; daar leest het CRM de opt-in uit als een
+ * lead een contact wordt.
  *
  * Wanneer is een download binnen? Net als bij de aanvraag: zodra het CRM of de
  * mail lukt. Mislukken ze allebei, dan krijgt de bezoeker een fout en geen
  * link, want dan zijn we de lead kwijt.
+ *
+ * Inzendingen van de testsite (`site: "2027"`, 2027.eclectik.co) gaan niet naar
+ * het CRM, op besluit van Olivier. Dan is er alleen de melding, met
+ * "[2027 test]" in het onderwerp. Lukt die mail niet, dan is de inzending
+ * kwijt en volgt een 502 zonder link.
  *
  * Over de grendel: de PDF staat in client/public/downloads met een willekeurig
  * achtervoegsel in de naam. De client-bundle kent dat pad niet; alleen dit
@@ -34,7 +42,12 @@ const BodySchema = z.object({
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(200),
   company: z.string().trim().min(1).max(200),
-  consentMarketing: z.literal(true),
+  // Niet meer afgedwongen, zie het kopcommentaar.
+  consentMarketing: z.boolean().optional().default(false),
+  // "I would also like to talk about a BMAI workshop".
+  workshop: z.boolean().optional().default(false),
+  // Alleen het formulier van de testsite stuurt dit mee.
+  site: z.literal("2027").optional(),
   src: z.string().trim().max(100).optional(),
 });
 
@@ -68,6 +81,7 @@ async function sendCrmSignal(data: Body): Promise<boolean> {
         name: data.name,
         company: data.company,
         consentMarketing: data.consentMarketing,
+        workshop: data.workshop,
         src: data.src,
       }),
     });
@@ -91,6 +105,7 @@ async function sendCrmSignal(data: Body): Promise<boolean> {
 
 /** Interne melding. Geeft terug of de mail is aangenomen; gooit nooit. */
 async function sendNotification(data: Body, storedInCrm: boolean): Promise<boolean> {
+  const isTest = data.site === "2027";
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   const to = process.env.CONTACT_TO_EMAIL;
@@ -105,17 +120,24 @@ async function sendNotification(data: Body, storedInCrm: boolean): Promise<boole
       to,
       replyTo: data.email,
       // sanitizeSubject, niet escapeHtml: een onderwerp is een headerveld.
-      subject: sanitizeSubject(`BMAI poster download: ${data.name}, ${data.company}`),
+      subject: sanitizeSubject(
+        `${isTest ? "[2027 test] " : ""}BMAI poster download: ${data.name}, ${data.company}`
+      ),
       html: `
         <h2>BMAI poster downloaded</h2>
         <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
         <p><strong>Company:</strong> ${escapeHtml(data.company)}</p>
-        <p><strong>Marketing opt-in:</strong> yes</p>
+        <p><strong>Marketing opt-in:</strong> ${data.consentMarketing ? "yes" : "no"}</p>
+        <p><strong>Workshop:</strong> ${data.workshop ? "yes" : "no"}</p>
         ${data.src ? `<p><strong>Source:</strong> ${escapeHtml(data.src)}</p>` : ""}
-        <p><strong>In the leads tab:</strong> ${
-          storedInCrm ? "yes" : "no, the CRM did not take it. Add this one by hand."
-        }</p>
+        ${
+          isTest
+            ? "<p><strong>Test:</strong> submitted on 2027.eclectik.co, not stored in the CRM.</p>"
+            : `<p><strong>In the leads tab:</strong> ${
+                storedInCrm ? "yes" : "no, the CRM did not take it. Add this one by hand."
+              }</p>`
+        }
       `,
     });
     if (error) {
@@ -139,6 +161,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "Invalid request" });
   }
   const data = parsed.data;
+
+  // Testsite: geen CRM, alleen de mail. Lukt die niet, dan is er niets bewaard.
+  if (data.site === "2027") {
+    const notified = await sendNotification(data, false);
+    if (!notified) {
+      return res.status(502).json({ error: "Could not store the request" });
+    }
+    return res.status(200).json({ ok: true, url: POSTER_URL });
+  }
 
   const storedInCrm = await sendCrmSignal(data);
   const notified = await sendNotification(data, storedInCrm);

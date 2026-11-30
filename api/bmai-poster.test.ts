@@ -52,8 +52,23 @@ describe("api/bmai-poster: de poort", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("geeft geen poster zonder toestemming voor marketingmail", async () => {
+  it("geeft de poster ook zonder toestemming voor marketingmail", async () => {
     const res = await post(validBody({ consentMarketing: false }));
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true, url: POSTER_URL });
+    expect(crmBody(fetchMock.mock.calls[0]).consentMarketing).toBe(false);
+    expect(mail().html).toContain("Marketing opt-in:</strong> no");
+  });
+
+  it("neemt een ontbrekende toestemming als nee", async () => {
+    const { consentMarketing: _weg, ...zonder } = validBody();
+    const res = await post(zonder);
+    expect(res.status).toBe(200);
+    expect(crmBody(fetchMock.mock.calls[0]).consentMarketing).toBe(false);
+  });
+
+  it("weigert een site die niet 2027 is", async () => {
+    const res = await post(validBody({ site: "2026" }));
     expect(res.status).toBe(400);
     expect(res.body.url).toBeUndefined();
     expect(fetchMock).not.toHaveBeenCalled();
@@ -101,8 +116,19 @@ describe("api/bmai-poster: wat er naar het CRM gaat", () => {
       name: "Marco de Vries",
       company: "Acme BV",
       consentMarketing: true,
+      workshop: false,
       src: "linkedin",
     });
+  });
+
+  it("stuurt de workshopwens mee", async () => {
+    await post(validBody({ workshop: true }));
+    expect(crmBody(fetchMock.mock.calls[0]).workshop).toBe(true);
+  });
+
+  it("zet workshop standaard op false", async () => {
+    await post();
+    expect(crmBody(fetchMock.mock.calls[0]).workshop).toBe(false);
   });
 
   it("knipt spaties van de velden", async () => {
@@ -119,6 +145,15 @@ describe("api/bmai-poster: de mail", () => {
     expect(mail().subject).toBe("BMAI poster download: Marco de Vries, Acme BV");
     expect(mail().replyTo).toBe("marco@acme-corp.com");
     expect(mail().html).toContain("In the leads tab:</strong> yes");
+  });
+
+  it("zet opt-in en workshop in de mail", async () => {
+    await post(validBody({ workshop: true }));
+    expect(mail().html).toContain("Marketing opt-in:</strong> yes");
+    expect(mail().html).toContain("Workshop:</strong> yes");
+    sendMock.mockClear();
+    await post(validBody({ consentMarketing: false }));
+    expect(mail().html).toContain("Workshop:</strong> no");
   });
 
   it("zegt dat hij met de hand moet als het CRM hem niet nam", async () => {
@@ -160,5 +195,42 @@ describe("api/bmai-poster: wanneer is hij binnen", () => {
     const res = await post();
     expect(res.status).toBe(502);
     expect(res.body.url).toBeUndefined();
+  });
+});
+
+describe("api/bmai-poster: inzendingen van de testsite", () => {
+  const post2027 = (over: Record<string, unknown> = {}) =>
+    post(validBody({ site: "2027", ...over }));
+
+  it("roept het CRM niet aan en geeft de poster", async () => {
+    const res = await post2027();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true, url: POSTER_URL });
+  });
+
+  it("zet [2027 test] voor het onderwerp en een testregel in de mail", async () => {
+    await post2027({ workshop: true });
+    expect(mail().subject).toBe("[2027 test] BMAI poster download: Marco de Vries, Acme BV");
+    expect(mail().html).toContain(
+      "<p><strong>Test:</strong> submitted on 2027.eclectik.co, not stored in the CRM.</p>"
+    );
+    expect(mail().html).toContain("Workshop:</strong> yes");
+    expect(mail().html).not.toMatch(/[—–]/);
+    expect(mail().subject).not.toMatch(/[—–]/);
+  });
+
+  it("geeft 502 zonder link als de mail mislukt", async () => {
+    sendMock.mockResolvedValue({ data: null, error: { message: "nope" } });
+    const res = await post2027();
+    expect(res.status).toBe(502);
+    expect(res.body.url).toBeUndefined();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("zet de testregel niet in een mail van www", async () => {
+    await post();
+    expect(mail().subject).not.toContain("[2027 test]");
+    expect(mail().html).not.toContain("Test:");
   });
 });
