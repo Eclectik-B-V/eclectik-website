@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { initAttribution } from "@/lib/tracking";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -49,7 +49,10 @@ import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
 import { isSite2027 } from "@/site2027/host";
-import Router2027 from "@/site2027/Router2027";
+
+// Lazy, zodat de testsite niet in de bundle van www zit. Alleen host.ts (hierboven) is een
+// statische import uit site2027.
+const Router2027 = lazy(() => import("@/site2027/Router2027"));
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -145,10 +148,19 @@ function App() {
   // Analytics zit in client/index.html en wordt daar op dezelfde voorwaarde
   // overgeslagen.
   //
-  // De testsite (2027.eclectik.co) heeft ook geen tracking en dus geen banner.
-  // Gaat de nieuwe site later live, dan is de overstap deze voorwaarde omdraaien.
-  const site2027 = isSite2027();
-  const bare = site2027 || isSessionInvitePath(location) || isEventConfirmPath(location);
+  // Twee aparte beslissingen, bewust niet aan elkaar gekoppeld:
+  // 1. Tracking en banner: de testsite (2027.eclectik.co) heeft geen tracking en dus
+  //    geen banner. Die voorwaarde hoort bij de host en blijft bij de overstap staan:
+  //    op de productiehost moeten banner en LinkedIn-tag aan blijven.
+  // 2. Welke router: Router2027 kent alleen de testsite-pagina's. Het live-only werk
+  //    (/s/*, /e/*, /glint, /microsoft en de andere mail- en campagnelinks) zit alleen
+  //    in Router hieronder.
+  //
+  // Gaat de nieuwe site later naar www, kies dan de router apart (niet via isSite2027())
+  // en neem eerst die live-only routes over in de nieuwe router. De bare-voorwaarde
+  // hieronder verandert dan niet: die sluit de testhost, /s/* en /e/* van tracking uit.
+  const bare = isSite2027() || isSessionInvitePath(location) || isEventConfirmPath(location);
+  const useRouter2027 = isSite2027();
 
   useEffect(() => {
     initAttribution();
@@ -169,7 +181,13 @@ function App() {
                 de tabvolgorde te staan. */}
             {!bare && <CookieBanner />}
             {!bare && <LinkedInInsightTag />}
-            {site2027 ? <Router2027 /> : <Router />}
+            {useRouter2027 ? (
+              <Suspense fallback={null}>
+                <Router2027 />
+              </Suspense>
+            ) : (
+              <Router />
+            )}
           </TooltipProvider>
         </ConsentProvider>
       </ThemeProvider>

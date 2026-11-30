@@ -10,7 +10,7 @@ import { AGENDA, METHOD, ORGS, PROOFS, RECEIVE, RUNS, SPEAKERS } from "./proveIt
 // Prove it van ontwerp B, secties in de volgorde van de export.
 
 // Kleine kapitaaltjes-label in de grijze of lichte tint, maten per gebruik.
-const LABEL = "font-bold uppercase text-[#5a5f6b]";
+const LABEL = "font-bold uppercase text-ec-body";
 
 // Sectiekop: label met streep links, titel (en tekst) rechts.
 function SectionHead({
@@ -26,7 +26,7 @@ function SectionHead({
     <div className="mb-12 flex flex-wrap gap-x-16 gap-y-5">
       <div
         className={`min-w-0 flex-[0_0_200px] border-t-[3px] pt-3 text-[13px] font-bold uppercase tracking-[2.5px] ${
-          dark ? "border-t-ec-sky text-[#c9d3ea]" : "border-t-ec-navy text-[#5a5f6b]"
+          dark ? "border-t-ec-sky text-[#c9d3ea]" : "border-t-ec-navy text-ec-body"
         }`}
       >
         {label}
@@ -44,7 +44,7 @@ function H2({ children, dark }: { children: ReactNode; dark?: boolean }) {
 
 function Lead({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
-    <p className={`mb-0 mt-3.5 max-w-[640px] text-[19px] leading-[1.55] ${dark ? "text-[#c9d3ea]" : "text-[#5a5f6b]"}`}>
+    <p className={`mb-0 mt-3.5 max-w-[640px] text-[19px] leading-[1.55] ${dark ? "text-[#c9d3ea]" : "text-ec-body"}`}>
       {children}
     </p>
   );
@@ -53,8 +53,9 @@ function Lead({ children, dark }: { children: ReactNode; dark?: boolean }) {
 // Rij van kaarten: een rij vanaf 1024 px, twee kolommen van 768 tot 1023 px, gestapeld eronder.
 const RIJ3 = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
 
-function Portret({ foto, naam, maat }: { foto: string; naam: string; maat: string }) {
-  return <img src={foto} alt={naam} className={`block shrink-0 rounded-full object-cover ${maat}`} />;
+// Decoratief: de naam staat altijd als tekst naast de foto, dus een lege alt voorkomt dat hij dubbel wordt voorgelezen.
+function Portret({ foto, maat }: { foto: string; maat: string }) {
+  return <img src={foto} alt="" className={`block shrink-0 rounded-full object-cover ${maat}`} />;
 }
 
 export default function ProveIt2027() {
@@ -102,7 +103,7 @@ export default function ProveIt2027() {
             <div className="mt-2.5 text-2xl font-extrabold leading-tight">
               An independent, evidence-based value statement your CFO can interrogate
             </div>
-            <div className="mt-2.5 text-[15px] leading-normal text-[#5a5f6b]">
+            <div className="mt-2.5 text-[15px] leading-normal text-ec-body">
               Modelled on your available licence, usage, telemetry, operational and financial data.
             </div>
           </div>
@@ -148,7 +149,7 @@ export default function ProveIt2027() {
                 <div className={`${LABEL} text-xs tracking-[2.5px]`}>{p.label}</div>
                 <h3 className="m-0 break-words text-[30px] font-extrabold leading-[1.18]">{p.titel}</h3>
                 <p className="m-0 text-[17px] leading-[1.6]">{p.intro}</p>
-                <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{p.tekst}</p>
+                <p className="m-0 text-base leading-[1.6] text-ec-body">{p.tekst}</p>
                 <div className="mt-auto rounded bg-ec-cream px-[22px] py-5">
                   <div className={`${LABEL} text-xs tracking-[2px]`}>YOU RECEIVE</div>
                   <p className="mb-0 mt-2 text-base font-semibold leading-[1.55]">{p.ontvang}</p>
@@ -183,7 +184,7 @@ export default function ProveIt2027() {
               >
                 <div className="text-[44px] font-extrabold leading-none tabular-nums text-[#2f6f80]">{m.no}</div>
                 <h3 className="mb-2 mt-4 break-words text-[21px] font-extrabold">{m.titel}</h3>
-                <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{m.tekst}</p>
+                <p className="m-0 text-base leading-[1.6] text-ec-body">{m.tekst}</p>
               </div>
             ))}
           </div>
@@ -191,10 +192,10 @@ export default function ProveIt2027() {
           <div className="mt-11 flex flex-wrap items-center gap-x-14 gap-y-6">
             <div className={`${LABEL} min-w-0 flex-[0_0_200px] text-[13px] tracking-[2.5px]`}>OUR SPECIALIST EXPERTISE</div>
             <div className="flex min-w-0 flex-[1_1_280px] items-center gap-[18px]">
-              <Portret foto={IMG.portraitManishGoel} naam="Manish Goel" maat="size-[72px]" />
+              <Portret foto={IMG.portraitManishGoel} maat="size-[72px]" />
               <div>
                 <div className="text-lg font-extrabold">Manish Goel</div>
-                <div className="text-[15px] leading-[1.45] text-[#5a5f6b]">Senior Advisor, AI Insights &amp; Impact</div>
+                <div className="text-[15px] leading-[1.45] text-ec-body">Senior Advisor, AI Insights &amp; Impact</div>
               </div>
             </div>
             <div className="flex min-w-0 flex-[1_1_280px] items-center gap-[18px]">
@@ -206,7 +207,7 @@ export default function ProveIt2027() {
               </div>
               <div>
                 <div className="text-lg font-extrabold">{VOORLOPIG.eric.naam}</div>
-                <div className="text-[15px] leading-[1.45] text-[#5a5f6b]">{VOORLOPIG.eric.functie}</div>
+                <div className="text-[15px] leading-[1.45] text-ec-body">{VOORLOPIG.eric.functie}</div>
               </div>
             </div>
           </div>
@@ -227,7 +228,7 @@ export default function ProveIt2027() {
               </div>
             ))}
           </div>
-          <p className="mb-0 mt-7 text-[15px] leading-[1.6] text-[#5a5f6b]">
+          <p className="mb-0 mt-7 text-[15px] leading-[1.6] text-ec-body">
             Timelines depend on data availability, project scope and agreed delivery conditions.
           </p>
         </Container>
@@ -302,10 +303,10 @@ export default function ProveIt2027() {
               <div className="grid grid-cols-1 gap-x-8 gap-y-3.5 text-[15px] leading-[1.45] sm:grid-cols-2">
                 {SPEAKERS.map((s) => (
                   <div key={s.naam} className="flex min-w-0 items-center gap-3.5">
-                    <Portret foto={s.foto} naam={s.naam} maat="size-[52px]" />
+                    <Portret foto={s.foto} maat="size-[52px]" />
                     <div>
                       <div className="font-extrabold">{s.naam}</div>
-                      <div className="text-[#5a5f6b]">{s.rol}</div>
+                      <div className="text-ec-body">{s.rol}</div>
                     </div>
                   </div>
                 ))}
@@ -327,7 +328,7 @@ export default function ProveIt2027() {
             <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">
               How does your AI transformation compare with your peers?
             </h2>
-            <p className="mb-[22px] mt-3.5 max-w-[680px] text-lg leading-[1.6] text-[#5a5f6b]">
+            <p className="mb-[22px] mt-3.5 max-w-[680px] text-lg leading-[1.6] text-ec-body">
               We are developing an AI transformation benchmark based on standardised KPIs, process-level measurement and a
               consistent analytical methodology. The ambition is to enable meaningful peer comparison and support better AI
               investment decisions.

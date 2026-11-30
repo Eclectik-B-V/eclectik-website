@@ -56,13 +56,13 @@ function NextBody({ titel, tekst }: { titel: string; tekst: string }) {
   return (
     <>
       <div className="text-lg font-extrabold text-ec-navy">{titel}</div>
-      <div className="mt-1.5 text-[15px] leading-normal text-[#5a5f6b]">{tekst}</div>
+      <div className="mt-1.5 text-[15px] leading-normal text-ec-body">{tekst}</div>
     </>
   );
 }
 
 const STAP_LABEL = "self-start rounded-full px-3.5 py-1.5 text-sm font-extrabold";
-const STAP_KAART = "flex flex-1 basis-[260px] flex-col gap-3.5 rounded-xl border border-[#e4e2da] bg-white p-8";
+const STAP_KAART = "flex flex-1 basis-[260px] flex-col gap-3.5 rounded-xl border border-ec-line-3 bg-white p-8";
 
 export default function MeasureIt2027() {
   return (
@@ -104,7 +104,7 @@ export default function MeasureIt2027() {
           <div className="mb-12 max-w-[760px]">
             <Eyebrow>WHAT WE MEASURE</Eyebrow>
             <h2 className="mb-4 mt-3.5 max-w-[700px] text-[42px] font-extrabold leading-[1.12]">Three things worth knowing, per group</h2>
-            <p className="m-0 text-[19px] leading-[1.55] text-[#5a5f6b]">
+            <p className="m-0 text-[19px] leading-[1.55] text-ec-body">
               Rollout numbers tell you what was implemented. They do not tell you which group it helps and which group it
               burdens.
             </p>
@@ -113,11 +113,11 @@ export default function MeasureIt2027() {
             {MEASURES.map((m) => (
               <div
                 key={m.no}
-                className="flex-1 basis-[300px] rounded-xl border border-t-8 border-[#e4e2da] border-t-ec-yellow p-[30px]"
+                className="flex-1 basis-[300px] rounded-xl border border-t-8 border-ec-line-3 border-t-ec-yellow p-[30px]"
               >
-                <div className="text-[15px] font-extrabold tracking-[2px] text-[#5a5f6b]">{m.no}</div>
+                <div className="text-[15px] font-extrabold tracking-[2px] text-ec-body">{m.no}</div>
                 <h3 className="mb-3 mt-2.5 text-[26px] font-extrabold">{m.titel}</h3>
-                <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{m.tekst}</p>
+                <p className="m-0 text-base leading-[1.6] text-ec-body">{m.tekst}</p>
               </div>
             ))}
           </div>
@@ -191,9 +191,9 @@ export default function MeasureIt2027() {
           <div className="flex flex-wrap gap-7">
             {DISCIPLINES.map((d) => (
               <div key={d.label} className="flex-1 basis-[440px] rounded-xl bg-ec-cream p-9">
-                <div className="text-xs font-bold tracking-[2px] text-[#5a5f6b]">{d.label}</div>
+                <div className="text-xs font-bold tracking-[2px] text-ec-body">{d.label}</div>
                 <h3 className="mb-3 mt-2.5 text-[26px] font-extrabold leading-[1.2]">{d.titel}</h3>
-                <p className="m-0 text-[17px] leading-[1.6] text-[#5a5f6b]">{d.tekst}</p>
+                <p className="m-0 text-[17px] leading-[1.6] text-ec-body">{d.tekst}</p>
               </div>
             ))}
           </div>
@@ -236,14 +236,14 @@ export default function MeasureIt2027() {
             <div className={STAP_KAART}>
               <div className={`${STAP_LABEL} bg-ec-cream text-ec-navy`}>Step 2</div>
               <h3 className="m-0 text-[26px] font-extrabold">Collect</h3>
-              <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">
+              <p className="m-0 text-base leading-[1.6] text-ec-body">
                 Gather the data on the platform you already run. A targeted pulse rather than the annual survey.
               </p>
             </div>
             <div className={STAP_KAART}>
               <div className={`${STAP_LABEL} bg-ec-cream text-ec-navy`}>Step 3</div>
               <h3 className="m-0 text-[26px] font-extrabold">Read</h3>
-              <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">
+              <p className="m-0 text-base leading-[1.6] text-ec-body">
                 We read the results per group and tell you where things are heading, and what the data cannot tell you.
               </p>
             </div>

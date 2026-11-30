@@ -136,7 +136,7 @@ export default function SteerIt2027() {
         <Container>
           <Eyebrow tone="purple">THE GAP</Eyebrow>
           <h2 className="mb-4 mt-3.5 max-w-[760px] text-[44px] font-extrabold leading-[1.1]">Feedback given. Change seen?</h2>
-          <p className="mb-12 mt-0 max-w-[700px] text-[19px] leading-[1.55] text-[#5a5f6b]">
+          <p className="mb-12 mt-0 max-w-[700px] text-[19px] leading-[1.55] text-ec-body">
             Organisations collect more employee feedback than ever, yet many workers do not feel the impact (Workvivo, The
             Listening Gap). During an AI rollout that gap decides whether people move with you.
           </p>
@@ -146,7 +146,7 @@ export default function SteerIt2027() {
                 key={g.no}
                 className={`flex flex-1 basis-[300px] flex-col gap-3.5 rounded-xl border-t-8 bg-ec-cream p-8 ${g.rand}`}
               >
-                <div className="text-[15px] font-extrabold tracking-[2px] text-[#5a5f6b]">{g.no}</div>
+                <div className="text-[15px] font-extrabold tracking-[2px] text-ec-body">{g.no}</div>
                 <h3 className="m-0 text-[26px] font-extrabold leading-[1.15]">{g.titel}</h3>
                 <p className="m-0 text-[17px] leading-[1.55] text-ec-navy">{g.tekst}</p>
                 <div className="mt-auto border-t border-[#dcd8cc] pt-3.5 text-[15px] font-bold text-ec-navy">{g.voet}</div>
@@ -184,13 +184,13 @@ export default function SteerIt2027() {
           <h2 className="mb-11 mt-3.5 text-[44px] font-extrabold leading-[1.1]">For the people who carry the change</h2>
           <div className={`${RIJ} gap-7`}>
             {WHO.map((w) => (
-              <div key={w.titel} className={`${RIJ_KAART} rounded-xl border border-t-8 border-[#e4e2da] p-[30px] ${w.rand}`}>
+              <div key={w.titel} className={`${RIJ_KAART} rounded-xl border border-t-8 border-ec-line-3 p-[30px] ${w.rand}`}>
                 <h3 className="mb-3 mt-0 break-words text-[22px] font-extrabold">{w.titel}</h3>
-                <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{w.tekst}</p>
+                <p className="m-0 text-base leading-[1.6] text-ec-body">{w.tekst}</p>
               </div>
             ))}
           </div>
-          <p className="mb-0 mt-10 max-w-[760px] text-base leading-[1.6] text-[#5a5f6b]">
+          <p className="mb-0 mt-10 max-w-[760px] text-base leading-[1.6] text-ec-body">
             <strong className="text-ec-navy">Agnostic by design.</strong> Copilot, Viva Glint, Workvivo Seer or something
             you built yourself: the method does not change.
           </p>

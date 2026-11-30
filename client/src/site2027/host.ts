@@ -1,5 +1,5 @@
 // Schakelaar tussen de huidige site en de testsite (ontwerp B).
-// Alleen op deze hosts (of met VITE_SITE=2027 in de dev-server) toont de app
+// Alleen op deze hosts (of met VITE_SITE=2027 in de dev-server, nooit in een productiebuild) toont de app
 // de nieuwe site. Overal elders, dus ook www.eclectik.co, blijft alles zoals het was.
 // De lijst staat bewust ook met de hand in client/index.html (analytics en robots-meta).
 export const SITE2027_HOSTS = ["2027.eclectik.co", "www.2027.eclectik.co"] as const;
@@ -12,6 +12,7 @@ export function isSite2027Host(hostname: string): boolean {
 // Bewust geen queryparameter: met ?site=2027 zouden de nog niet goedgekeurde
 // partnerlogo's op het geindexeerde domein te zien zijn.
 export function isSite2027(): boolean {
-  if (import.meta.env.VITE_SITE === "2027") return true;
+  // VITE_SITE telt alleen in de dev-server: een losse env-var op Vercel mag www niet omzetten.
+  if (import.meta.env.DEV && import.meta.env.VITE_SITE === "2027") return true;
   return typeof window !== "undefined" && isSite2027Host(window.location.hostname);
 }

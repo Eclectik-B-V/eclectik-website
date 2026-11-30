@@ -9,6 +9,8 @@ export const SITE2027_PAGES = {
 
 // Bestaande pagina's die de testsite ook moet kunnen tonen, omdat knoppen ernaar wijzen.
 export const SITE2027_SHARED_ROUTES = [
+  "/consulting",
+  "/hrtechservices",
   "/scorecard",
   "/contact",
   "/privacy-policy",

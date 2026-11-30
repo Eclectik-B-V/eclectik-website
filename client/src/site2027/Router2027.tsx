@@ -2,6 +2,8 @@ import type { ComponentType } from "react";
 import { Route, Switch, Redirect } from "wouter";
 import NotFound from "@/pages/NotFound";
 import AboutUs from "@/pages/AboutUs";
+import Consulting from "@/pages/Consulting";
+import HRTechServices from "@/pages/HRTechServices";
 import Contact from "@/pages/Contact";
 import TermsOfService from "@/pages/TermsOfService";
 import CookieSettings from "@/pages/CookieSettings";
@@ -24,6 +26,8 @@ import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
 // Bestaande pagina's die de testsite deelt, met hetzelfde component als in App.tsx.
 const SHARED: Record<(typeof SITE2027_SHARED_ROUTES)[number], ComponentType> = {
+  "/consulting": Consulting,
+  "/hrtechservices": HRTechServices,
   "/scorecard": Scorecard,
   "/contact": Contact,
   "/privacy-policy": PrivacyPolicy,

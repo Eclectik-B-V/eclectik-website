@@ -54,7 +54,7 @@ export const RUNS = [
   {
     stijl: "border border-[#d9d6cc]",
     kop: "text-[#2f6f80]",
-    tekst: "text-[#5a5f6b]",
+    tekst: "text-ec-body",
     label: "TYPICALLY 4 TO 6 WEEKS",
     titel: "Analysis",
     uitleg: "Financial and human impact analysis, based on the agreed methodology and available data.",
@@ -62,7 +62,7 @@ export const RUNS = [
   {
     stijl: "border border-[#d9d6cc]",
     kop: "text-[#2f6f80]",
-    tekst: "text-[#5a5f6b]",
+    tekst: "text-ec-body",
     label: "DELIVERY",
     titel: "Value statement",
     uitleg: "Evidence, findings, limitations and implications for future investment decisions.",

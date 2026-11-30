@@ -82,14 +82,14 @@ const TRACKS: Track[] = [
 
 const FeitRegel = ({ label, tekst }: { label: string; tekst: string }) => (
   <div>
-    <div className="text-xs font-bold tracking-[1.5px] text-[#5a5f6b]">{label}</div>
+    <div className="text-xs font-bold tracking-[1.5px] text-ec-body">{label}</div>
     <div className="mt-[3px] text-[15px] font-semibold">{tekst}</div>
   </div>
 );
 
 function TrackKaart({ t }: { t: Track }) {
   return (
-    <article className="relative flex flex-[1_1_320px] flex-col overflow-hidden rounded-xl border border-[#e4e2da] bg-white">
+    <article className="relative flex flex-[1_1_320px] flex-col overflow-hidden rounded-xl border border-ec-line-3 bg-white">
       <div className={`h-2.5 ${t.kleur}`} />
       {t.label && (
         <div className="absolute right-[22px] top-[30px] rotate-[4deg] rounded-md bg-ec-yellow px-3 py-[7px] text-[13px] font-extrabold text-ec-navy">
@@ -97,11 +97,11 @@ function TrackKaart({ t }: { t: Track }) {
         </div>
       )}
       <div className="flex grow flex-col gap-[18px] px-[30px] pb-[30px] pt-8">
-        <div className="text-[15px] font-extrabold tracking-[2px] text-[#5a5f6b]">{t.no}</div>
+        <div className="text-[15px] font-extrabold tracking-[2px] text-ec-body">{t.no}</div>
         <h3 className="m-0 text-[34px] font-extrabold">{t.naam}</h3>
         <p className="m-0 text-xl font-bold leading-[1.35]">{t.vraag}</p>
-        <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{t.tekst}</p>
-        <div className="mt-auto flex flex-col gap-3 border-t border-[#eceae2] pt-[18px]">
+        <p className="m-0 text-base leading-[1.6] text-ec-body">{t.tekst}</p>
+        <div className="mt-auto flex flex-col gap-3 border-t border-ec-line pt-[18px]">
           <FeitRegel label="FOR" tekst={t.voor} />
           <FeitRegel label={t.metLabel} tekst={t.met} />
           <FeitRegel label="FIRST STEP" tekst={t.eerste} />
@@ -184,7 +184,7 @@ export default function Home2027() {
           <div className="mb-12 flex max-w-[720px] flex-col gap-3.5">
             <Eyebrow>ONE QUESTION, THREE WAYS IN</Eyebrow>
             <h2 className="m-0 text-[44px] font-extrabold leading-[1.1]">Measure it. Steer it. Prove it.</h2>
-            <p className="m-0 text-[19px] leading-[1.55] text-[#5a5f6b]">
+            <p className="m-0 text-[19px] leading-[1.55] text-ec-body">
               Start where your question is. Each track has one clear first step, and they build on each other.
             </p>
           </div>
@@ -205,7 +205,7 @@ export default function Home2027() {
             {SAMEN.map((s) => (
               <div key={s.naam} className={`flex-[1_1_160px] rounded-xl border-t-[6px] bg-white px-[22px] py-5 ${s.kleur}`}>
                 <div className="text-lg font-extrabold">{s.naam}</div>
-                <div className="mt-1.5 text-[15px] leading-normal text-[#5a5f6b]">{s.tekst}</div>
+                <div className="mt-1.5 text-[15px] leading-normal text-ec-body">{s.tekst}</div>
               </div>
             ))}
           </div>
@@ -234,9 +234,9 @@ export default function Home2027() {
           <div className="flex flex-wrap gap-7">
             {WAAROM.map((w) => (
               <div key={w.label} className="flex-[1_1_300px] rounded-xl bg-ec-cream p-[30px]">
-                <div className="text-xs font-bold tracking-[2px] text-[#5a5f6b]">{w.label}</div>
+                <div className="text-xs font-bold tracking-[2px] text-ec-body">{w.label}</div>
                 <h3 className="mx-0 mb-3 mt-2.5 text-[22px] font-extrabold">{w.kop}</h3>
-                <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{w.tekst}</p>
+                <p className="m-0 text-base leading-[1.6] text-ec-body">{w.tekst}</p>
               </div>
             ))}
           </div>

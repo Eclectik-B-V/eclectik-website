@@ -114,27 +114,27 @@ export default function Header2027({ page }: { page: PageKey }) {
       <div className="mx-auto w-full max-w-[1200px] px-8">
         <nav
           aria-label="Main"
-          className={`flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-[22px] ${
+          className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-4 py-[22px] xl:gap-x-8 ${
             nav.line ? "border-b border-[rgba(234,240,255,0.18)]" : ""
           }`}
         >
-          <div className="flex items-center gap-3.5">
-            <SmartLink href={LINKS.home} className="flex items-center" aria-label="Eclectik">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3.5">
+            <SmartLink href={LINKS.home} className="flex shrink-0 items-center" aria-label="Eclectik">
               <img
                 src={cream ? IMG.eclectikLogoDark : IMG.eclectikLogoWhite}
                 alt="Eclectik"
-                className="block h-10 w-auto"
+                className="block h-8 w-auto sm:h-10 lg:h-9 xl:h-10"
               />
             </SmartLink>
             {nav.badge && (
-              <span className="-rotate-3 rounded-full bg-ec-navy px-3.5 py-[7px] text-sm font-extrabold text-ec-yellow">
+              <span className="-rotate-3 rounded-full bg-ec-navy px-2.5 py-[5px] text-xs font-extrabold sm:px-3.5 sm:py-[7px] sm:text-sm text-ec-yellow">
                 {nav.badge}
               </span>
             )}
           </div>
 
           {/* Desktop: zoals in de export drie kinderen (logo, links, knoppen) in een wrappende flex met space-between */}
-          <div className={`hidden flex-wrap items-center gap-x-7 gap-y-1 text-base lg:flex ${text}`}>
+          <div className={`hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] lg:flex xl:gap-x-7 xl:text-base ${text}`}>
             {items.map((item) =>
               item.kind === "platform" ? (
                 <PlatformMenu key={item.label} label={item.label} cream={cream} />

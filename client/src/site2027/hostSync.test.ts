@@ -1,0 +1,32 @@
+// @vitest-environment node
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { SITE2027_HOSTS } from "./host";
+
+// De hostlijst staat op drie plekken: host.ts, de twee inline scripts in client/index.html
+// en de twee headerregels in vercel.json. Deze test houdt ze gelijk.
+const root = resolve(__dirname, "../../..");
+const html = readFileSync(resolve(root, "client/index.html"), "utf8");
+const vercel = JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")) as {
+  headers: { source: string; has?: { type: string; value: string }[]; headers: { key: string; value: string }[] }[];
+};
+
+describe("SITE2027_HOSTS blijft gelijk in index.html en vercel.json", () => {
+  it.each([...SITE2027_HOSTS])("%s staat in beide inline scripts van index.html", (host) => {
+    const treffers = html.split(`'${host}'`).length - 1;
+    expect(treffers).toBeGreaterThanOrEqual(2);
+  });
+
+  it.each([...SITE2027_HOSTS])("%s heeft een noindex-regel met hostvoorwaarde in vercel.json", (host) => {
+    const regel = vercel.headers.find((h) => h.has?.some((c) => c.type === "host" && c.value === host));
+    expect(regel).toBeDefined();
+    const robots = regel!.headers.find((h) => h.key === "X-Robots-Tag");
+    expect(robots?.value).toContain("noindex");
+  });
+
+  it("index.html noemt geen host die niet in SITE2027_HOSTS staat", () => {
+    const gevonden = new Set(html.match(/'(?:www\.)?2027\.eclectik\.co'/g)?.map((m) => m.slice(1, -1)));
+    expect([...gevonden].sort()).toEqual([...SITE2027_HOSTS].sort());
+  });
+});
