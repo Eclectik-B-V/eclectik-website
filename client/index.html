@@ -80,6 +80,12 @@
          Wijzig je daar de vorm van het pad, wijzig het hier ook. -->
     <script>
     (function () {
+      // De testsite op 2027.eclectik.co krijgt geen analytics. De hostlijst
+      // dupliceert bewust SITE2027_HOSTS uit client/src/site2027/host.ts, om
+      // dezelfde reden als de padtoets hieronder: dit draait voor de bundle.
+      var host = window.location.hostname.toLowerCase();
+      if (host === '2027.eclectik.co' || host === 'www.2027.eclectik.co') return;
+
       var path = window.location.pathname;
       if (path === '/s' || path.indexOf('/s/') === 0) return;
       if (path === '/e' || path.indexOf('/e/') === 0) return;
@@ -131,6 +137,18 @@
     <!-- Additional SEO Meta Tags -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
+    <!-- Reserve voor de testsite: op 2027.eclectik.co staat de robots-meta op
+         noindex. De echte grendel is de X-Robots-Tag-header in vercel.json. -->
+    <script>
+    (function () {
+      var host = window.location.hostname.toLowerCase();
+      if (host !== '2027.eclectik.co' && host !== 'www.2027.eclectik.co') return;
+      ['robots', 'googlebot'].forEach(function (name) {
+        var meta = document.querySelector('meta[name="' + name + '"]');
+        if (meta) meta.setAttribute('content', 'noindex, nofollow');
+      });
+    })();
+    </script>
     <!-- No canonical here on purpose. A hardcoded one applies to every route, so
          it told crawlers that /workvivo, /glint-support and the rest were all the
          homepage. Pages set their own via React 19's native metadata; React does

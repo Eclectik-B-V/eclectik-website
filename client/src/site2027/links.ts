@@ -1,0 +1,25 @@
+// Alle links van de testsite staan hier. Pagina's gebruiken alleen LINKS.
+export const LINKS = {
+  home: "/",
+  measureIt: "/measure-it",
+  steerIt: "/steer-it",
+  proveIt: "/prove-it",
+  bmai: "/bmai",
+  scorecard: "/scorecard",
+  contact: "/contact",
+  privacy: "/privacy-policy",
+  glintSupport: "/glint-support",
+  seerSupport: "/workvivo",
+  benchmark: "/benchmark",
+  insights: "/insights",
+  about: "/about",
+  sectors: "/sectors",
+  careers: "/careers",
+  zurichEvent: "/events/zurich-2027",
+  // "Start with a feasibility check" gaat naar het contactformulier (besluit Olivier).
+  feasibilityCheck: "/contact",
+  // Voorlopig: de Action Gap Scan bestaat nog niet, dus tijdelijk naar het contactformulier.
+  actionGapScan: "/contact",
+  // Voorlopig: de workshopgids is er nog niet, dus naar het postergedeelte op de BMAI-pagina.
+  workshopGuide: "/bmai#poster",
+} as const;

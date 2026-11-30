@@ -48,6 +48,8 @@ import { isSessionInvitePath } from "@/data/sessionInvite";
 import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
+import { isSite2027 } from "@/site2027/host";
+import Router2027 from "@/site2027/Router2027";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -142,7 +144,11 @@ function App() {
   // mee te kijken met wie op een knop in een persoonlijke mail klikte. Google
   // Analytics zit in client/index.html en wordt daar op dezelfde voorwaarde
   // overgeslagen.
-  const bare = isSessionInvitePath(location) || isEventConfirmPath(location);
+  //
+  // De testsite (2027.eclectik.co) heeft ook geen tracking en dus geen banner.
+  // Gaat de nieuwe site later live, dan is de overstap deze voorwaarde omdraaien.
+  const site2027 = isSite2027();
+  const bare = site2027 || isSessionInvitePath(location) || isEventConfirmPath(location);
 
   useEffect(() => {
     initAttribution();
@@ -163,7 +169,7 @@ function App() {
                 de tabvolgorde te staan. */}
             {!bare && <CookieBanner />}
             {!bare && <LinkedInInsightTag />}
-            <Router />
+            {site2027 ? <Router2027 /> : <Router />}
           </TooltipProvider>
         </ConsentProvider>
       </ThemeProvider>
