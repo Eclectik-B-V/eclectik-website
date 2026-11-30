@@ -89,9 +89,9 @@ const WHO = [
   },
 ];
 
-// Vier kaarten op een rij: onder 768 px mogen ze wrappen, vanaf 768 px nooit (md:flex-nowrap).
-const RIJ = "flex flex-wrap md:flex-nowrap";
-const RIJ_KAART = "min-w-0 flex-1 basis-[190px]";
+// Vier kaarten: een rij vanaf 1024 px, twee kolommen van 768 tot 1023 px, gestapeld eronder.
+const RIJ = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4";
+const RIJ_KAART = "min-w-0";
 
 export default function SteerIt2027() {
   return (
@@ -164,10 +164,11 @@ export default function SteerIt2027() {
             {LOOP.map((l) => (
               <div key={l.no} className={`${RIJ_KAART} flex flex-col gap-3 rounded-xl bg-[#223250] p-7`}>
                 <div className={`text-[44px] font-extrabold leading-none ${l.kleur}`}>{l.no}</div>
-                <h3 className="m-0 text-2xl font-extrabold">{l.titel}</h3>
+                <h3 className="m-0 break-words text-2xl font-extrabold">{l.titel}</h3>
                 <p className="m-0 text-base leading-[1.55] text-[#d5dbea]">{l.tekst}</p>
+                {/* Export: 13 px. Figtree is breder dan Aptos, dus 12 px, anders breekt "Viva Glint · Seer · Other platforms" op 1440 af. */}
                 <div
-                  className={`mt-auto self-start rounded-full px-[11px] py-[5px] text-[13px] font-extrabold ${l.labelKleur}`}
+                  className={`mt-auto self-start xl:whitespace-nowrap rounded-full px-[11px] py-[5px] text-xs font-extrabold ${l.labelKleur}`}
                 >
                   {l.label}
                 </div>
@@ -184,7 +185,7 @@ export default function SteerIt2027() {
           <div className={`${RIJ} gap-7`}>
             {WHO.map((w) => (
               <div key={w.titel} className={`${RIJ_KAART} rounded-xl border border-t-8 border-[#e4e2da] p-[30px] ${w.rand}`}>
-                <h3 className="mb-3 mt-0 text-[22px] font-extrabold">{w.titel}</h3>
+                <h3 className="mb-3 mt-0 break-words text-[22px] font-extrabold">{w.titel}</h3>
                 <p className="m-0 text-base leading-[1.6] text-[#5a5f6b]">{w.tekst}</p>
               </div>
             ))}
