@@ -9,6 +9,10 @@ import { Pill, SmartLink } from "./ui";
 // over de hero heen, dus de hero van elke pagina moet minstens zoveel extra padding bovenaan hebben.
 export const HEADER_OFFSET_PX = 84;
 
+// Enige manier om een hero onder de header te schuiven: style={{ paddingTop: heroPaddingTop(88) }}
+// met de bovenpadding uit de export als argument.
+export const heroPaddingTop = (extraPx = 0) => HEADER_OFFSET_PX + extraPx;
+
 const Chevron = ({ open }: { open: boolean }) => (
   <svg
     width="14"
@@ -110,7 +114,7 @@ export default function Header2027({ page }: { page: PageKey }) {
       <div className="mx-auto w-full max-w-[1200px] px-8">
         <nav
           aria-label="Main"
-          className={`flex items-center justify-between gap-x-8 gap-y-4 py-[22px] ${
+          className={`flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-[22px] ${
             nav.line ? "border-b border-[rgba(234,240,255,0.18)]" : ""
           }`}
         >
@@ -129,33 +133,31 @@ export default function Header2027({ page }: { page: PageKey }) {
             )}
           </div>
 
-          {/* Desktop: items en knoppen, op een regel of gewikkeld zoals in de export */}
-          <div className="hidden flex-1 flex-wrap items-center justify-end gap-x-7 gap-y-2 text-base lg:flex">
-            <div className={`flex flex-wrap items-center gap-x-7 gap-y-1 ${text}`}>
-              {items.map((item) =>
-                item.kind === "platform" ? (
-                  <PlatformMenu key={item.label} label={item.label} cream={cream} />
-                ) : (
-                  <SmartLink
-                    key={item.label}
-                    href={item.href}
-                    aria-current={item.current ? "page" : undefined}
-                    className={`py-3 no-underline hover:opacity-80 ${
-                      item.current ? `border-b-[3px] font-bold text-white ${underline[item.current]}` : ""
-                    } ${item.strong ? "font-extrabold" : ""}`}
-                  >
-                    {item.label}
-                  </SmartLink>
-                ),
-              )}
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {nav.buttons.map((b) => (
-                <Pill key={b.label} href={b.href} tone={b.tone} size="md">
-                  {b.label}
-                </Pill>
-              ))}
-            </div>
+          {/* Desktop: zoals in de export drie kinderen (logo, links, knoppen) in een wrappende flex met space-between */}
+          <div className={`hidden flex-wrap items-center gap-x-7 gap-y-1 text-base lg:flex ${text}`}>
+            {items.map((item) =>
+              item.kind === "platform" ? (
+                <PlatformMenu key={item.label} label={item.label} cream={cream} />
+              ) : (
+                <SmartLink
+                  key={item.label}
+                  href={item.href}
+                  aria-current={item.current ? "page" : undefined}
+                  className={`py-3 no-underline hover:opacity-80 ${
+                    item.current ? `border-b-[3px] font-bold text-white ${underline[item.current]}` : ""
+                  } ${item.strong ? "font-extrabold" : ""}`}
+                >
+                  {item.label}
+                </SmartLink>
+              ),
+            )}
+          </div>
+          <div className="hidden flex-wrap gap-3 lg:flex">
+            {nav.buttons.map((b) => (
+              <Pill key={b.label} href={b.href} tone={b.tone} size="md">
+                {b.label}
+              </Pill>
+            ))}
           </div>
 
           {/* Mobiel: hamburger */}

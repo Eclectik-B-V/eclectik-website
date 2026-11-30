@@ -54,6 +54,7 @@ export function Pill({
   href,
   tone,
   size = "lg",
+  className,
   children,
   ...rest
 }: {
@@ -65,8 +66,13 @@ export function Pill({
   return (
     <SmartLink
       href={href}
-      className={cx(PILL_BASE, TONE[tone], size === "md" ? "px-[22px] py-[13px] text-[15px]" : "px-7 py-4 text-base")}
       {...rest}
+      className={cx(
+        PILL_BASE,
+        TONE[tone],
+        size === "md" ? "px-[22px] py-[13px] text-[15px]" : "px-7 py-4 text-base",
+        className,
+      )}
     >
       {children}
     </SmartLink>
