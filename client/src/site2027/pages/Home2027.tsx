@@ -1,7 +1,7 @@
+import HeroVideo from "@/components/site/HeroVideo";
 import { heroPaddingTop } from "../components/Header2027";
 import Shell2027 from "../components/Shell2027";
 import { Container, Eyebrow, Pill, SmartLink, TrackPill } from "../components/ui";
-import { IMG } from "../assets";
 import { LINKS } from "../links";
 import { VOORLOPIG } from "../voorlopig";
 
@@ -154,15 +154,22 @@ export default function Home2027() {
     <Shell2027 page="home">
       <title>Eclectik</title>
 
-      {/* Hero: navy achtergrond met foto en verloop, de header ligt er absoluut overheen */}
+      {/* Hero: de video van www met het verloop van ontwerp B erover, de header
+          ligt er absoluut overheen. De export had hier een stilstaand beeld uit
+          de video, omdat die geen scripts kende; Olivier koos op 1 december 2026
+          voor B met de video. Geen z-index op de sectie, anders schuift hij over
+          de header. */}
       <section
-        className="bg-ec-navy bg-cover bg-center text-ec-on-dark"
-        style={{
-          backgroundImage: `linear-gradient(rgba(10,15,31,.5),rgba(10,15,31,.86)),url(${IMG.heroHome})`,
-          paddingTop: heroPaddingTop(88),
-        }}
+        className="relative overflow-hidden bg-ec-navy text-ec-on-dark"
+        style={{ paddingTop: heroPaddingTop(88) }}
       >
-        <Container className="flex flex-col items-center gap-[22px] pb-[72px] text-center">
+        <HeroVideo />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(rgba(10,15,31,.5),rgba(10,15,31,.86))" }}
+        />
+        <Container className="relative flex flex-col items-center gap-[22px] pb-[72px] text-center">
           <div className="text-sm font-semibold tracking-[3px] text-ec-sky">INDEPENDENT AI TRANSFORMATION ASSURANCE</div>
           <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.05] tracking-[-1.4px] text-ec-on-dark">
             Is your AI transformation

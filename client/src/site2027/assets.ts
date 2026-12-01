@@ -5,7 +5,6 @@ export const IMG = {
   eclectikLogoDark: "/images/eclectik-logo-dark.svg",
   eclectikLogoWhite: "/images/eclectik-logo-white.svg",
   glintLogoWhite: "/images/site2027/glint-logo-white.png",
-  heroHome: "/images/site2027/hero-home.jpg",
   heroMeasure: "/images/site2027/hero-measure-duotone.jpg",
   heroProve: "/images/site2027/hero-prove-duotone.jpg",
   heroSteer: "/images/site2027/hero-steer-duotone.jpg",
