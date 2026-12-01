@@ -16,4 +16,8 @@ export const VOORLOPIG = {
   // Blijft hier staan omdat de methodeteksten op Prove it nog door Manish en
   // Eric gevalideerd worden.
   eric: { naam: "Eric Quintane", functie: "Associate Professor of Organizational Behavior at ESMT Berlin" },
+  // Scorecard en benchmark staan op inactief (Olivier, 1 december 2026). De
+  // pagina's bestaan nog; zet dit op true om ze op Prove it weer te tonen.
+  scorecardActief: false,
+  benchmarkActief: false,
 } as const;

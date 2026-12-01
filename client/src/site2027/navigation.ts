@@ -72,7 +72,8 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
     ],
     buttons: [
       { label: "Jan 28 Zurich event", href: LINKS.zurichEvent, tone: "cyan" },
-      { label: "Take the scorecard", href: LINKS.scorecard, tone: "yellow" },
+      // De scorecard staat op inactief; Olivier koos op 1 december 2026 voor deze knop.
+      { label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" },
     ],
     footer: { kind: "full" },
   },
@@ -86,7 +87,7 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
       link("BMAI", LINKS.bmai),
       platform,
     ],
-    buttons: [{ label: "Take the scorecard", href: LINKS.scorecard, tone: "yellow" }],
+    buttons: [{ label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" }],
     footer: { kind: "short", iso: true, tracks: ["steerIt", "proveIt"] },
   },
   bmai: {
@@ -121,7 +122,7 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
       link("Method", "#method"),
       link("Zurich roundtable", "#zurich"),
     ],
-    buttons: [{ label: "Take the scorecard", href: LINKS.scorecard, tone: "yellow" }],
+    buttons: [{ label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" }],
     footer: { kind: "short", iso: true, tracks: ["measureIt", "steerIt"] },
   },
 };

@@ -20,6 +20,8 @@ export const LINKS = {
   feasibilityCheck: "/contact",
   // Voorlopig: de Action Gap Scan bestaat nog niet, dus tijdelijk naar het contactformulier.
   actionGapScan: "/contact",
+  // De gele knop in de header, in plaats van de scorecard (Olivier, 1 december 2026).
+  bmaiPoster: "/bmai#poster",
   // Voorlopig: de workshopgids is er nog niet, dus naar het postergedeelte op de BMAI-pagina.
   workshopGuide: "/bmai#poster",
 } as const;

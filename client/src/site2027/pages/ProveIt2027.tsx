@@ -311,50 +311,57 @@ export default function ProveIt2027() {
         </Container>
       </section>
 
-      <section className="bg-white py-[88px]">
-        <Container className="flex flex-wrap gap-x-16 gap-y-5">
-          <div
-            className={`${LABEL} min-w-0 flex-[0_0_200px] self-start border-t-[3px] border-t-ec-navy pt-3 text-[13px] tracking-[2.5px]`}
-          >
-            05 · THE BENCHMARK
-          </div>
-          {/* Vanaf xl ligt de afbeelding direct tegen de tekstkolom en houdt de kolom rechts 24 px lucht, zodat de kop op twee regels breekt zoals in de schermafbeelding (de export geeft met Figtree drie regels). */}
-          <div className="min-w-0 flex-[1_1_420px] xl:pr-6">
-            <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">
-              How does your AI transformation compare with your peers?
-            </h2>
-            <p className="mb-[22px] mt-3.5 max-w-[680px] text-lg leading-[1.6] text-ec-body">
-              We are developing an AI transformation benchmark based on standardised KPIs, process-level measurement and a
-              consistent analytical methodology. The ambition is to enable meaningful peer comparison and support better AI
-              investment decisions.
-            </p>
-            <SmartLink href={LINKS.benchmark} className="text-base font-bold">
-              Explore the benchmark initiative
-            </SmartLink>
-          </div>
-          <img
-            src={IMG.benchmark}
-            alt="Standardised charts and tables on a printed sheet, seen through a magnifying glass"
-            className="block h-[230px] w-[290px] max-w-full flex-[0_1_290px] rounded xl:-ml-16 object-cover"
-          />
-        </Container>
-      </section>
+      {/* Benchmark staat op inactief, zie VOORLOPIG.benchmarkActief. */}
+      {VOORLOPIG.benchmarkActief && (
+        <section className="bg-white py-[88px]">
+          <Container className="flex flex-wrap gap-x-16 gap-y-5">
+            <div
+              className={`${LABEL} min-w-0 flex-[0_0_200px] self-start border-t-[3px] border-t-ec-navy pt-3 text-[13px] tracking-[2.5px]`}
+            >
+              05 · THE BENCHMARK
+            </div>
+            {/* Vanaf xl ligt de afbeelding direct tegen de tekstkolom en houdt de kolom rechts 24 px lucht, zodat de kop op twee regels breekt zoals in de schermafbeelding (de export geeft met Figtree drie regels). */}
+            <div className="min-w-0 flex-[1_1_420px] xl:pr-6">
+              <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">
+                How does your AI transformation compare with your peers?
+              </h2>
+              <p className="mb-[22px] mt-3.5 max-w-[680px] text-lg leading-[1.6] text-ec-body">
+                We are developing an AI transformation benchmark based on standardised KPIs, process-level measurement and a
+                consistent analytical methodology. The ambition is to enable meaningful peer comparison and support better AI
+                investment decisions.
+              </p>
+              <SmartLink href={LINKS.benchmark} className="text-base font-bold">
+                Explore the benchmark initiative
+              </SmartLink>
+            </div>
+            <img
+              src={IMG.benchmark}
+              alt="Standardised charts and tables on a printed sheet, seen through a magnifying glass"
+              className="block h-[230px] w-[290px] max-w-full flex-[0_1_290px] rounded xl:-ml-16 object-cover"
+            />
+          </Container>
+        </section>
+      )}
 
       <section id="start" className="bg-ec-sky py-20">
         <Container className="flex flex-wrap items-center justify-between gap-x-14 gap-y-7">
           <div className="min-w-0 flex-[1_1_480px]">
             <h2 className="m-0 text-[40px] font-extrabold leading-[1.12]">Start with a two-week feasibility check.</h2>
-            <p className="mb-0 mt-3.5 max-w-[600px] text-[19px] leading-[1.55]">
-              Or take the scorecard first. It takes three to four minutes.
-            </p>
+            {VOORLOPIG.scorecardActief && (
+              <p className="mb-0 mt-3.5 max-w-[600px] text-[19px] leading-[1.55]">
+                Or take the scorecard first. It takes three to four minutes.
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-3.5">
             <Pill href={LINKS.contact} tone="navy" size="cta">
               Talk to us
             </Pill>
-            <Pill href={LINKS.scorecard} tone="white" size="cta">
-              Take the scorecard
-            </Pill>
+            {VOORLOPIG.scorecardActief && (
+              <Pill href={LINKS.scorecard} tone="white" size="cta">
+                Take the scorecard
+              </Pill>
+            )}
           </div>
         </Container>
       </section>
