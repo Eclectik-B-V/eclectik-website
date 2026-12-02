@@ -8,8 +8,10 @@ import { LINKS } from "../links";
 // Glint support: nieuw jasje van de oude pagina (client/src/pages/GlintSupport.tsx). Zelfde secties,
 // volgorde en tekst, met de bouwstenen en maatvoering van ontwerp B. Olivier kort de tekst later zelf in.
 
-// Kop van een sectie en de tekst eronder, in de maat van de B-pagina's.
-const H2 = "mb-4 mt-3.5 text-[42px] font-extrabold leading-[1.12]";
+// Kop van een sectie en de tekst eronder, in de maat van de B-pagina's. De koppen hier zijn langer
+// dan op de B-pagina's, dus op een telefoon 28 px (zoals de oude pagina) en pas vanaf md de 42 px van B.
+// break-words zodat een lang woord op 320 px niet buiten beeld valt.
+const H2 = "mb-4 mt-3.5 break-words text-[28px] font-extrabold leading-[1.12] md:text-[42px]";
 const LEAD = "m-0 text-[19px] leading-[1.55] text-ec-body";
 
 // Witte kaart met gekleurde bovenrand, zoals op Measure it.
@@ -229,7 +231,7 @@ export default function GlintSupport2027() {
       <section className="bg-ec-navy py-[88px] text-ec-on-dark">
         <Container>
           <div className="max-w-[820px]">
-            <h2 className="m-0 text-[42px] font-extrabold leading-[1.12] text-white">
+            <h2 className="m-0 break-words text-[28px] font-extrabold leading-[1.12] text-white md:text-[42px]">
               Standard programmes focus on structure and communication. Behaviour does not travel that way.
             </h2>
             <p className="mb-0 mt-5 text-[19px] leading-[1.55] text-[#c9d3ea]">
@@ -433,7 +435,9 @@ export default function GlintSupport2027() {
       <section className="bg-ec-sky py-20">
         <Container className="flex flex-wrap items-center justify-between gap-x-14 gap-y-7">
           <div className="min-w-0 flex-[1_1_480px]">
-            <h2 className="m-0 text-[40px] font-extrabold leading-[1.12]">Your next cycle is already close.</h2>
+            <h2 className="m-0 break-words text-[28px] font-extrabold leading-[1.12] md:text-[40px]">
+              Your next cycle is already close.
+            </h2>
             <p className="mb-0 mt-3.5 max-w-[600px] text-[19px] leading-[1.55]">
               Tell us where you are in it, and we will tell you honestly whether we can help before it launches or whether
               it is better to start with the one after.
