@@ -51,4 +51,12 @@ export const SEO = {
     titel: "Contact | Eclectik",
     omschrijving: "Get in touch with Eclectik. Contact us directly to start your AI transformation.",
   },
+  // Kop en de eerste twee zinnen van de intro. De omschrijving van de oude pagina
+  // (client/src/pages/GlintSupport.tsx) is met 184 tekens te lang.
+  glintSupport: {
+    pad: "/glint-support",
+    titel: "Glint Support | Eclectik",
+    omschrijving:
+      "The results are in. That is when the hard part starts. Your challenge was never finding out what needs attention. Glint tells you that.",
+  },
 } satisfies Record<string, PaginaSeo>;
