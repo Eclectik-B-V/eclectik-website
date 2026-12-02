@@ -4,6 +4,7 @@ import { IMG } from "../assets";
 import { LINKS } from "../links";
 import { NAVIGATION, PLATFORM_LINKS, type NavItem, type PageKey } from "../navigation";
 import { VOORLOPIG } from "../voorlopig";
+import { zichtbaar } from "../zurich";
 import { Pill, SmartLink } from "./ui";
 
 // Hoogte van de balk op desktop, op een regel: 18 px padding rond knoppen en links van hoogstens 48 px,
@@ -105,7 +106,9 @@ export default function Header2027({ page }: { page: PageKey }) {
   const cream = nav.tone === "cream" || light;
   const [menuOpen, setMenuOpen] = useState(false);
   const panelId = useId();
-  const items: NavItem[] = nav.items.filter((i) => i.kind !== "platform" || VOORLOPIG.toonPlatformServices);
+  const nu = new Date();
+  const items: NavItem[] = zichtbaar(nav.items, nu).filter((i) => i.kind !== "platform" || VOORLOPIG.toonPlatformServices);
+  const knoppen = zichtbaar(nav.buttons, nu);
   const sluit = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -174,7 +177,7 @@ export default function Header2027({ page }: { page: PageKey }) {
             )}
           </div>
           <div className="hidden flex-wrap gap-2 lg:flex xl:gap-3">
-            {nav.buttons.map((b) => (
+            {knoppen.map((b) => (
               <Pill key={b.label} href={b.href} tone={b.tone} size="nav" onClick={() => trackCTAClick(b.label, "header")}>
                 {b.label}
               </Pill>
@@ -227,7 +230,7 @@ export default function Header2027({ page }: { page: PageKey }) {
               ),
             )}
             <div className="mt-3 flex flex-col items-start gap-3">
-              {nav.buttons.map((b) => (
+              {knoppen.map((b) => (
                 <Pill
                   key={b.label}
                   href={b.href}

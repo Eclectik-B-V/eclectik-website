@@ -10,12 +10,13 @@ export type PageKey = keyof typeof SITE2027_PAGES | "standaard";
 export type PillTone = "yellow" | "cyan" | "teal" | "navy" | "orange";
 
 export type NavItem =
-  | { kind: "link"; label: string; href: string; current?: "yellow" | "cyan"; strong?: boolean }
+  | { kind: "link"; label: string; href: string; current?: "yellow" | "cyan"; strong?: boolean; totZurich?: true }
   // Link naar de pagina Platform Services met een eigen knop voor het uitklapmenu met de
   // platformdiensten, alleen getoond als VOORLOPIG.toonPlatformServices.
-  | { kind: "platform"; label: string; href: string };
+  | { kind: "platform"; label: string; href: string; totZurich?: true };
 
-export type NavButton = { label: string; href: string; tone: PillTone };
+// `totZurich`: verdwijnt na 28 januari 2027, zie zurich.ts.
+export type NavButton = { label: string; href: string; tone: PillTone; totZurich?: true };
 
 export type FooterConfig =
   | { kind: "full" }
@@ -72,7 +73,7 @@ export const HOOFDNAVIGATIE: NavItem[] = [
 ];
 
 export const HOOFDKNOPPEN: NavButton[] = [
-  { label: "Jan 28 Zurich event", href: LINKS.zurichEvent, tone: "cyan" },
+  { label: "Jan 28 Zurich event", href: LINKS.zurichEvent, tone: "cyan", totZurich: true },
   // De scorecard staat op inactief; Olivier koos op 1 december 2026 voor deze knop.
   { label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" },
 ];
@@ -128,7 +129,7 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
       link("Steer it", LINKS.steerIt),
       link("Prove it", LINKS.proveIt, { current: "cyan" }),
       link("Method", "#method"),
-      link("Zurich roundtable", "#zurich"),
+      link("Zurich roundtable", "#zurich", { totZurich: true }),
     ],
     buttons: [{ label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" }],
     footer: { kind: "short", iso: true, tracks: ["measureIt", "steerIt"] },

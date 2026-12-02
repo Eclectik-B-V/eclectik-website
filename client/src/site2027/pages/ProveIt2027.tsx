@@ -6,6 +6,7 @@ import { Container, Pill, SmartLink } from "../components/ui";
 import { IMG } from "../assets";
 import { LINKS } from "../links";
 import { VOORLOPIG } from "../voorlopig";
+import { zurichVoorbij } from "../zurich";
 import { AGENDA, METHOD, ORGS, PROOFS, RECEIVE, RUNS, SPEAKERS } from "./proveIt/data";
 
 // Prove it van ontwerp B, secties in de volgorde van de export.
@@ -255,62 +256,64 @@ export default function ProveIt2027() {
         </Container>
       </section>
 
-      <section id="zurich" className="bg-ec-cream py-24">
-        <Container>
-          <div className="grid grid-cols-1 overflow-hidden rounded border border-[#d9d6cc] bg-white lg:grid-cols-2">
-            <div
-              className="flex min-w-0 flex-col gap-4 bg-ec-navy bg-cover bg-[right_center] p-11 text-ec-on-dark"
-              style={{
-                backgroundImage: `linear-gradient(rgba(25,39,61,.84),rgba(25,39,61,.93)),url(${IMG.zurichVisual})`,
-              }}
-            >
-              <div className="text-[13px] font-semibold tracking-[3px] text-ec-sky">ROUNDTABLE IN ZURICH</div>
-              <h2 className="m-0 text-4xl font-extrabold leading-[1.12] text-white">
-                AI and agents are reshaping the workplace
-              </h2>
-              <p className="m-0 text-lg leading-normal text-ec-yellow">What's next, what's real, and how do people actually feel?</p>
-              <div className="mt-2 text-base leading-[1.6]">
-                <div className="font-bold text-white">Thursday, 28 January 2027</div>
-                <div>14:00 arrival, programme 14:30 to 17:00, apéro afterwards</div>
-                <div>PwC's Experience Center, Birchstrasse 160, 8050 Zürich</div>
-              </div>
-              <div className="text-[15px] leading-normal text-[#c9d3ea]">
-                {`A roundtable by Eclectik, ${VOORLOPIG.partnerNamenZurich}. Free to attend, in person, limited to around 15 seats.`}
-              </div>
-              <Pill href={LINKS.zurichEvent} tone="cyan" size="lg" className="mt-2.5 self-start">
-                Confirm your place
-              </Pill>
-            </div>
-            <div className="flex min-w-0 flex-col p-11">
-              <div className={`${LABEL} mb-2 text-xs tracking-[2.5px]`}>THE AFTERNOON</div>
-              {AGENDA.map((a, i) => (
-                <div
-                  key={a.tijd}
-                  className={`flex gap-5 border-t border-[#d9d6cc] py-3.5 text-base ${
-                    i === AGENDA.length - 1 ? "border-b" : ""
-                  }`}
-                >
-                  <span className="flex-[0_0_56px] font-extrabold tabular-nums">{a.tijd}</span>
-                  <span className="min-w-0 flex-1 font-bold">{a.titel}</span>
-                  {a.wie && <span className={`${LABEL} shrink-0 text-xs tracking-[2px]`}>{a.wie}</span>}
+      {!zurichVoorbij(new Date()) && (
+        <section id="zurich" className="bg-ec-cream py-24">
+          <Container>
+            <div className="grid grid-cols-1 overflow-hidden rounded border border-[#d9d6cc] bg-white lg:grid-cols-2">
+              <div
+                className="flex min-w-0 flex-col gap-4 bg-ec-navy bg-cover bg-[right_center] p-11 text-ec-on-dark"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(25,39,61,.84),rgba(25,39,61,.93)),url(${IMG.zurichVisual})`,
+                }}
+              >
+                <div className="text-[13px] font-semibold tracking-[3px] text-ec-sky">ROUNDTABLE IN ZURICH</div>
+                <h2 className="m-0 text-4xl font-extrabold leading-[1.12] text-white">
+                  AI and agents are reshaping the workplace
+                </h2>
+                <p className="m-0 text-lg leading-normal text-ec-yellow">What's next, what's real, and how do people actually feel?</p>
+                <div className="mt-2 text-base leading-[1.6]">
+                  <div className="font-bold text-white">Thursday, 28 January 2027</div>
+                  <div>14:00 arrival, programme 14:30 to 17:00, apéro afterwards</div>
+                  <div>PwC's Experience Center, Birchstrasse 160, 8050 Zürich</div>
                 </div>
-              ))}
-              <div className={`${LABEL} mb-3 mt-7 text-xs tracking-[2.5px]`}>SPEAKERS</div>
-              <div className="grid grid-cols-1 gap-x-8 gap-y-3.5 text-[15px] leading-[1.45] sm:grid-cols-2">
-                {SPEAKERS.map((s) => (
-                  <div key={s.naam} className="flex min-w-0 items-center gap-3.5">
-                    <Portret foto={s.foto} maat="size-[52px]" />
-                    <div>
-                      <div className="font-extrabold">{s.naam}</div>
-                      <div className="text-ec-body">{s.rol}</div>
-                    </div>
+                <div className="text-[15px] leading-normal text-[#c9d3ea]">
+                  {`A roundtable by Eclectik, ${VOORLOPIG.partnerNamenZurich}. Free to attend, in person, limited to around 15 seats.`}
+                </div>
+                <Pill href={LINKS.zurichEvent} tone="cyan" size="lg" className="mt-2.5 self-start">
+                  Confirm your place
+                </Pill>
+              </div>
+              <div className="flex min-w-0 flex-col p-11">
+                <div className={`${LABEL} mb-2 text-xs tracking-[2.5px]`}>THE AFTERNOON</div>
+                {AGENDA.map((a, i) => (
+                  <div
+                    key={a.tijd}
+                    className={`flex gap-5 border-t border-[#d9d6cc] py-3.5 text-base ${
+                      i === AGENDA.length - 1 ? "border-b" : ""
+                    }`}
+                  >
+                    <span className="flex-[0_0_56px] font-extrabold tabular-nums">{a.tijd}</span>
+                    <span className="min-w-0 flex-1 font-bold">{a.titel}</span>
+                    {a.wie && <span className={`${LABEL} shrink-0 text-xs tracking-[2px]`}>{a.wie}</span>}
                   </div>
                 ))}
+                <div className={`${LABEL} mb-3 mt-7 text-xs tracking-[2.5px]`}>SPEAKERS</div>
+                <div className="grid grid-cols-1 gap-x-8 gap-y-3.5 text-[15px] leading-[1.45] sm:grid-cols-2">
+                  {SPEAKERS.map((s) => (
+                    <div key={s.naam} className="flex min-w-0 items-center gap-3.5">
+                      <Portret foto={s.foto} maat="size-[52px]" />
+                      <div>
+                        <div className="font-extrabold">{s.naam}</div>
+                        <div className="text-ec-body">{s.rol}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
       {/* Benchmark staat op inactief, zie VOORLOPIG.benchmarkActief. */}
       {VOORLOPIG.benchmarkActief && (

@@ -5,6 +5,7 @@ import Shell2027 from "../components/Shell2027";
 import { Container, Eyebrow, Pill, SmartLink, TrackPill } from "../components/ui";
 import { LINKS } from "../links";
 import { VOORLOPIG } from "../voorlopig";
+import { zurichVoorbij } from "../zurich";
 
 // Homepage van ontwerp B, secties in de volgorde van de export.
 
@@ -251,19 +252,21 @@ export default function Home2027() {
         </Container>
       </section>
 
-      <section id="event" className="bg-ec-yellow py-[72px]">
-        <Container className="flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
-          <div className="flex-[1_1_480px]">
-            <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">Is your AI transformation actually working?</h2>
-            <p className="m-0 mt-3.5 max-w-[620px] text-lg leading-[1.55]">
-              Come and find out on 28 January in Zurich, at a roundtable with {VOORLOPIG.partnerNamenZurich}. Places are limited.
-            </p>
-          </div>
-          <Pill href={LINKS.zurichEvent} tone="navy" size="xl">
-            Join the Jan 28 Zurich event
-          </Pill>
-        </Container>
-      </section>
+      {!zurichVoorbij(new Date()) && (
+        <section id="event" className="bg-ec-yellow py-[72px]">
+          <Container className="flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
+            <div className="flex-[1_1_480px]">
+              <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">Is your AI transformation actually working?</h2>
+              <p className="m-0 mt-3.5 max-w-[620px] text-lg leading-[1.55]">
+                Come and find out on 28 January in Zurich, at a roundtable with {VOORLOPIG.partnerNamenZurich}. Places are limited.
+              </p>
+            </div>
+            <Pill href={LINKS.zurichEvent} tone="navy" size="xl">
+              Join the Jan 28 Zurich event
+            </Pill>
+          </Container>
+        </section>
+      )}
     </Shell2027>
   );
 }
