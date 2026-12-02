@@ -70,7 +70,7 @@ Al het andere gaat live met een tussenoplossing als de inhoud nog niet klaar is.
 | `/about` | Live met de huidige tekst in de nieuwe stijl |
 | `/careers` | Blijft zoals hij is, in de nieuwe schil |
 | Methodeteksten op Prove it | Gaan live zoals ze er staan, tenzij Manish en Eric ze voor die tijd aanpassen |
-| Case studies, Amsterdam-inschrijvingen | Blijven bereikbaar zoals nu tot Olivier besluit |
+| Amsterdam-inschrijvingen | Blijft bereikbaar zoals nu tot Olivier besluit |
 
 ## De stijl van B voor pagina's zonder ontwerp
 
@@ -105,7 +105,7 @@ Status: **besloten** door Olivier, **voorstel** (Olivier heeft niet bezwaard, ge
 | `/events/amsterdam-2026` | 301 naar `/steer-it` (event was 17 november 2026) | Voorstel |
 | `/events/amsterdam-2026/registrations` | Weg, tenzij Olivier de lijst nog nodig heeft | Open |
 | `/e/*`, `/s/*` | Weg, 301 naar `/` (campagnes zijn voorbij) | Voorstel |
-| `/case-studies/*` | Vier Microsoft-klantverhalen weg (301 naar `/prove-it`). De Copilot-ROI-case is eigen werk: mogelijk naar `/customers` | Open |
+| `/case-studies/*` | Verwijzen al sinds de H2-lancering met een 301 naar `/` (`vercel.json`), op elke host. Blijft zo. De Copilot-ROI-case is eigen werk: mogelijk als inhoud op `/customers` | Open: alleen de Copilot-case |
 | `/glint`, `/microsoft` | Verhuizen zoals ze zijn, met eigen opmaak en `noindex` | Voorstel |
 | `/about-us`, `/seer-support` | Bestaande doorverwijzingen blijven | Voorstel |
 
@@ -187,7 +187,7 @@ Olivier levert inhoud aan met collega's. Wat niet op tijd is, gaat met de tussen
 4. `/about`: inhoudscontrole.
 5. `/glint-support`: goedkeuring van de ingekorte tekst.
 6. `/careers`: houden en herschrijven, of weg.
-7. Case studies: mogen de vier Microsoft-klantverhalen weg, en gaat de Copilot-ROI-case naar `/customers`?
+7. Case studies: gaat de Copilot-ROI-case als inhoud naar `/customers`? (De pagina's zelf zijn al offline.)
 8. `/events/amsterdam-2026/registrations`: nog nodig?
 9. Overige punten in `voorlopig.ts`: "We do not sell what we measure" en de plek van Platform Services in de navigatie.
 
