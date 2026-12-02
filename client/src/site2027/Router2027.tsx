@@ -1,11 +1,9 @@
 import type { ComponentType } from "react";
 import { Route, Switch, Redirect } from "wouter";
 import NotFound from "@/pages/NotFound";
-import AboutUs from "@/pages/AboutUs";
 import TermsOfService from "@/pages/TermsOfService";
 import CookieSettings from "@/pages/CookieSettings";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import Sectors from "@/pages/Sectors";
 import Careers from "@/pages/Careers";
 import EventZurich2026 from "@/pages/EventZurich2026";
 import GlintValue from "@/pages/GlintValue";
@@ -20,6 +18,8 @@ import PlatformServices2027 from "./pages/PlatformServices2027";
 import Contact2027 from "./pages/Contact2027";
 import GlintSupport2027 from "./pages/GlintSupport2027";
 import WorkvivoSeer2027 from "./pages/WorkvivoSeer2027";
+import Sectors2027 from "./pages/Sectors2027";
+import AboutUs2027 from "./pages/AboutUs2027";
 import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
@@ -33,8 +33,8 @@ const SHARED: Record<(typeof SITE2027_SHARED_ROUTES)[number], ComponentType> = {
   "/cookie-settings": CookieSettings,
   "/glint-support": GlintSupport2027,
   "/workvivo": WorkvivoSeer2027,
-  "/about": AboutUs,
-  "/sectors": Sectors,
+  "/about": AboutUs2027,
+  "/sectors": Sectors2027,
   "/careers": Careers,
   "/events/zurich-2027": EventZurich2026,
   "/glint": GlintValue,

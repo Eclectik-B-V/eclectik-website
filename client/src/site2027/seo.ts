@@ -67,4 +67,19 @@ export const SEO = {
     omschrijving:
       "Eclectik is a Workvivo and Seer partner for organisations that want their employee experience investment to show up in the numbers.",
   },
+  // Omschrijving van de oude pagina (client/src/pages/Sectors.tsx), die al binnen de maat valt.
+  sectors: {
+    pad: "/sectors",
+    titel: "Sectors we serve | Eclectik",
+    omschrijving:
+      "Workplace signals and AI measurement across manufacturing, agriculture, telecommunications, utilities, transport, retail, finance and life sciences.",
+  },
+  // Eerste en laatste zin van de intro. De omschrijving van de oude pagina (client/src/pages/AboutUs.tsx)
+  // is met 164 tekens te lang.
+  about: {
+    pad: "/about",
+    titel: "About us | Eclectik",
+    omschrijving:
+      "Eclectik is an independent AI transformation measurement specialist. Partners deliver the transformation; we prove whether it works.",
+  },
 } satisfies Record<string, PaginaSeo>;
