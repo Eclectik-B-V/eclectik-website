@@ -59,4 +59,12 @@ export const SEO = {
     omschrijving:
       "The results are in. That is when the hard part starts. Your challenge was never finding out what needs attention. Glint tells you that.",
   },
+  // Eerste twee zinnen van de intro. De omschrijving van de oude pagina
+  // (client/src/pages/WorkvivoSeer.tsx) is met 275 tekens te lang.
+  workvivo: {
+    pad: "/workvivo",
+    titel: "Workvivo and Seer | Eclectik",
+    omschrijving:
+      "Eclectik is a Workvivo and Seer partner for organisations that want their employee experience investment to show up in the numbers.",
+  },
 } satisfies Record<string, PaginaSeo>;
