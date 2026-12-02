@@ -101,20 +101,24 @@ const PILL_BASE =
   "inline-flex items-center justify-center rounded-full font-bold no-underline transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
 // Padding per maat; bij "ghost" 2 px minder, zodat de rand de maat niet vergroot.
+// "nav" is de headerknop op desktop: tussen lg en xl compacter (14 px, 40 px hoog), vanaf xl de maat
+// van "md" met een vaste regelhoogte (48 px hoog), zodat de balk op een regel past.
 const SIZE = {
   md: "px-[22px] py-[13px] text-[15px]",
+  nav: "px-3.5 py-2.5 text-sm leading-5 xl:px-[22px] xl:py-[13px] xl:text-[15px] xl:leading-[22px]",
   lg: "px-7 py-4 text-base",
   xl: "px-[30px] py-[18px] text-base",
   cta: "px-[30px] py-[18px] text-[17px]",
 } as const;
 const SIZE_GHOST = {
   md: "px-5 py-[11px] text-[15px]",
+  nav: "px-3 py-2 text-sm leading-5 xl:px-5 xl:py-[11px] xl:text-[15px] xl:leading-[22px]",
   lg: "px-[26px] py-3.5 text-base",
   xl: "px-7 py-4 text-base",
   cta: "px-7 py-4 text-[17px]",
 } as const;
 
-// Pilknop in navy, geel, teal, cyaan, oranje, wit of ghost. "md" is de headerknop, "lg" de herobutton, "xl" en "cta" de grote bandknoppen (16 en 17 px).
+// Pilknop in navy, geel, teal, cyaan, oranje, wit of ghost. "nav" is de headerknop op desktop, "md" de kleine knop (onder meer in het mobiele menu), "lg" de herobutton, "xl" en "cta" de grote bandknoppen (16 en 17 px).
 export function Pill({
   href,
   tone,

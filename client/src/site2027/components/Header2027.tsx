@@ -6,8 +6,9 @@ import { NAVIGATION, PLATFORM_LINKS, type NavItem, type PageKey } from "../navig
 import { VOORLOPIG } from "../voorlopig";
 import { Pill, SmartLink } from "./ui";
 
-// Hoogte van de balk op mobiel en desktop op een regel (22 px padding, 40 px logo). De header ligt
-// over de hero heen, dus de hero van elke pagina moet minstens zoveel extra padding bovenaan hebben.
+// Hoogte van de balk op desktop, op een regel: 18 px padding rond knoppen en links van hoogstens 48 px,
+// zodat het logo van 40 px op 22 px van de bovenkant staat. De header ligt over de hero heen, dus de
+// hero van elke pagina moet minstens zoveel extra padding bovenaan hebben.
 export const HEADER_OFFSET_PX = 84;
 
 // Enige manier om een hero onder de header te schuiven: style={{ paddingTop: heroPaddingTop(88) }}
@@ -69,7 +70,7 @@ function PlatformMenu({ label, href, cream }: { label: string; href: string; cre
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center justify-center px-1.5 py-3 hover:opacity-80"
+        className="flex items-center justify-center px-2 py-3 hover:opacity-80 xl:px-2.5"
       >
         <Chevron open={open} />
       </button>
@@ -126,10 +127,12 @@ export default function Header2027({ page }: { page: PageKey }) {
         light ? "relative border-b border-ec-navy/10 bg-white text-ec-navy" : `absolute inset-x-0 top-0 ${cream ? "text-ec-navy" : "text-ec-on-dark"}`
       }`}
     >
-      <div className="mx-auto w-full max-w-[1200px] px-8">
+      {/* Vanaf lg moet alles op een regel. Daarvoor is de container van de header breder dan de
+          Container van de pagina's: tussen lg en xl 8 px minder zijmarge, vanaf xl 1280 px breed. */}
+      <div className="mx-auto w-full max-w-[1200px] px-8 lg:px-6 xl:max-w-[1280px] xl:px-8">
         <nav
           aria-label="Main"
-          className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-4 py-[22px] xl:gap-x-8 ${
+          className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-4 py-[22px] lg:py-[18px] xl:gap-x-6 ${
             nav.line ? "border-b border-[rgba(234,240,255,0.18)]" : ""
           }`}
         >
@@ -148,8 +151,9 @@ export default function Header2027({ page }: { page: PageKey }) {
             )}
           </div>
 
-          {/* Desktop: zoals in de export drie kinderen (logo, links, knoppen) in een wrappende flex met space-between */}
-          <div className={`hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] lg:flex xl:gap-x-7 xl:text-base ${text}`}>
+          {/* Desktop: zoals in de export drie kinderen (logo, links, knoppen) in een flex met space-between.
+              Wrappen blijft alleen als vangnet, bijvoorbeeld als het lettertype niet laadt. */}
+          <div className={`hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] lg:flex xl:gap-x-6 xl:text-base ${text}`}>
             {items.map((item) =>
               item.kind === "platform" ? (
                 <PlatformMenu key={item.label} label={item.label} href={item.href} cream={cream} />
@@ -158,8 +162,10 @@ export default function Header2027({ page }: { page: PageKey }) {
                   key={item.label}
                   href={item.href}
                   aria-current={item.current ? "page" : undefined}
+                  // De onderstreping van de huidige pagina valt met -mb-[3px] in de padding van de balk,
+                  // zodat de balk er niet hoger van wordt en de tekst gelijk staat met de andere links.
                   className={`py-3 no-underline hover:opacity-80 ${
-                    item.current ? `border-b-[3px] font-bold text-white ${underline[item.current]}` : ""
+                    item.current ? `-mb-[3px] border-b-[3px] font-bold text-white ${underline[item.current]}` : ""
                   } ${item.strong ? "font-extrabold" : ""}`}
                 >
                   {item.label}
@@ -167,9 +173,9 @@ export default function Header2027({ page }: { page: PageKey }) {
               ),
             )}
           </div>
-          <div className="hidden flex-wrap gap-3 lg:flex">
+          <div className="hidden flex-wrap gap-2 lg:flex xl:gap-3">
             {nav.buttons.map((b) => (
-              <Pill key={b.label} href={b.href} tone={b.tone} size="md" onClick={() => trackCTAClick(b.label, "header")}>
+              <Pill key={b.label} href={b.href} tone={b.tone} size="nav" onClick={() => trackCTAClick(b.label, "header")}>
                 {b.label}
               </Pill>
             ))}
