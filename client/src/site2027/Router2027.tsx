@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import { Route, Switch, Redirect } from "wouter";
-import NotFound from "@/pages/NotFound";
 import TermsOfService from "@/pages/TermsOfService";
 import CookieSettings from "@/pages/CookieSettings";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -20,6 +19,7 @@ import GlintSupport2027 from "./pages/GlintSupport2027";
 import WorkvivoSeer2027 from "./pages/WorkvivoSeer2027";
 import Sectors2027 from "./pages/Sectors2027";
 import AboutUs2027 from "./pages/AboutUs2027";
+import NotFound2027 from "./pages/NotFound2027";
 import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
@@ -60,7 +60,7 @@ export default function Router2027() {
           {() => <Redirect to={naar} />}
         </Route>
       ))}
-      <Route component={NotFound} />
+      <Route component={NotFound2027} />
     </Switch>
   );
 }
