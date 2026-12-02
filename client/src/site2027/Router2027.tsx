@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import { Route, Switch, Redirect } from "wouter";
 import NotFound from "@/pages/NotFound";
 import AboutUs from "@/pages/AboutUs";
-import Contact from "@/pages/Contact";
 import TermsOfService from "@/pages/TermsOfService";
 import CookieSettings from "@/pages/CookieSettings";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -20,6 +19,7 @@ import SteerIt2027 from "./pages/SteerIt2027";
 import ProveIt2027 from "./pages/ProveIt2027";
 import Bmai2027 from "./pages/Bmai2027";
 import PlatformServices2027 from "./pages/PlatformServices2027";
+import Contact2027 from "./pages/Contact2027";
 import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
@@ -27,7 +27,7 @@ import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 // plus de pagina's in de schil "standaard" die alleen de nieuwe site heeft.
 const SHARED: Record<(typeof SITE2027_SHARED_ROUTES)[number], ComponentType> = {
   "/platform-services": PlatformServices2027,
-  "/contact": Contact,
+  "/contact": Contact2027,
   "/privacy-policy": PrivacyPolicy,
   "/terms-of-service": TermsOfService,
   "/cookie-settings": CookieSettings,

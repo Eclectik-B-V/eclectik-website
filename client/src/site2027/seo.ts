@@ -45,4 +45,10 @@ export const SEO = {
     omschrijving:
       "Independent support for the platform you already run. We run Customer Success and People Science for organisations on Viva Glint and on Workvivo Seer.",
   },
+  // Omschrijving van de oude pagina (client/src/pages/Contact.tsx) zonder de zin over de nieuwsbrief.
+  contact: {
+    pad: "/contact",
+    titel: "Contact | Eclectik",
+    omschrijving: "Get in touch with Eclectik. Contact us directly to start your AI transformation.",
+  },
 } satisfies Record<string, PaginaSeo>;
