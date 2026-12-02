@@ -1,3 +1,4 @@
+import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
 import { Container, HANDWRITTEN } from "../components/ui";
 import Hero from "./bmai/Hero";
@@ -8,7 +9,7 @@ import { Canvas, Luisteren, Starten, Vragen, Zitplaatsen } from "./bmai/Sections
 export default function Bmai2027() {
   return (
     <Shell2027 page="bmai">
-      <title>BMAI, the canvas</title>
+      <PaginaMeta pagina="bmai" />
       <Hero />
       <Vragen />
       <Canvas />

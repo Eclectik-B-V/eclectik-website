@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { heroPaddingTop } from "../components/Header2027";
+import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
 import { Container, Pill, SmartLink } from "../components/ui";
 import { IMG } from "../assets";
@@ -61,7 +62,7 @@ function Portret({ foto, maat }: { foto: string; maat: string }) {
 export default function ProveIt2027() {
   return (
     <Shell2027 page="proveIt">
-      <title>{`Prove it, independent evidence with ${VOORLOPIG.partnerNamen}`}</title>
+      <PaginaMeta pagina="proveIt" />
 
       {/* Hero: donker met foto, verloop van links naar rechts, de header ligt er absoluut overheen */}
       <section

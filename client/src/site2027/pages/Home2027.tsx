@@ -1,5 +1,6 @@
 import HeroVideo from "@/components/site/HeroVideo";
 import { heroPaddingTop } from "../components/Header2027";
+import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
 import { Container, Eyebrow, Pill, SmartLink, TrackPill } from "../components/ui";
 import { LINKS } from "../links";
@@ -152,7 +153,7 @@ const WAAROM = [
 export default function Home2027() {
   return (
     <Shell2027 page="home">
-      <title>Eclectik</title>
+      <PaginaMeta pagina="home" />
 
       {/* Hero: de video van www met het verloop van ontwerp B erover, de header
           ligt er absoluut overheen. De export had hier een stilstaand beeld uit

@@ -1,4 +1,5 @@
 import { heroPaddingTop } from "../components/Header2027";
+import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
 import { Container, Eyebrow, Pill } from "../components/ui";
 import { IMG } from "../assets";
@@ -96,7 +97,7 @@ const RIJ_KAART = "min-w-0";
 export default function SteerIt2027() {
   return (
     <Shell2027 page="steerIt">
-      <title>Steer it, Eclectik with Workvivo and Seer</title>
+      <PaginaMeta pagina="steerIt" />
 
       {/* Hero: donker met foto en verloop van boven naar onder, de header ligt er absoluut overheen */}
       <section

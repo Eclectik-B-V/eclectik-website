@@ -1,0 +1,41 @@
+// Titel, omschrijving en canonical per pagina van de nieuwe site. Platte data,
+// zodat de test dit zonder React kan lezen. Omschrijvingen komen uit zinnen die
+// al op de pagina staan.
+import { VOORLOPIG } from "./voorlopig";
+
+export type PaginaSeo = { pad: string; titel: string; omschrijving: string };
+
+export const CANONICAL_ORIGIN = "https://www.eclectik.co";
+
+export const SEO = {
+  home: {
+    pad: "/",
+    titel: "Eclectik | Independent AI Transformation Assurance",
+    omschrijving:
+      "Is your AI transformation actually working? Measure it. Steer it. Prove it. Three ways to find out, in your people and in the P&L.",
+  },
+  measureIt: {
+    pad: "/measure-it",
+    titel: "Measure it, what AI is doing to the work | Eclectik",
+    omschrijving:
+      "For some groups AI is a resource. For others it is one more demand. Which one dominates differs per group, so it has to be measured, not assumed.",
+  },
+  steerIt: {
+    pad: "/steer-it",
+    titel: "Steer it, Eclectik with Workvivo and Seer | Eclectik",
+    omschrijving:
+      "Employee insights only create value when they lead to action. Eclectik connects employee listening, communication, manager enablement and action planning.",
+  },
+  proveIt: {
+    pad: "/prove-it",
+    titel: `Prove it, independent evidence with ${VOORLOPIG.partnerNamen} | Eclectik`,
+    omschrijving:
+      "We combine econometric modelling, people science and business insights to provide evidence that supports better investment decisions.",
+  },
+  bmai: {
+    pad: "/bmai",
+    titel: "BMAI, the canvas | Eclectik",
+    omschrijving:
+      "BMAI (Business Model AI) is a practical framework that connects people, process and technology to business value.",
+  },
+} satisfies Record<string, PaginaSeo>;

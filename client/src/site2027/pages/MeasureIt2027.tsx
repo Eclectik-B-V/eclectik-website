@@ -1,4 +1,5 @@
 import { heroPaddingTop } from "../components/Header2027";
+import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
 import { Container, Eyebrow, HANDWRITTEN, Pill, SmartLink } from "../components/ui";
 import { IMG } from "../assets";
@@ -67,7 +68,7 @@ const STAP_KAART = "flex flex-1 basis-[260px] flex-col gap-3.5 rounded-xl border
 export default function MeasureIt2027() {
   return (
     <Shell2027 page="measureIt">
-      <title>Measure it, what AI is doing to the work</title>
+      <PaginaMeta pagina="measureIt" />
 
       {/* Hero: navy met foto en verloop van links naar rechts, de header ligt er absoluut overheen */}
       <section
