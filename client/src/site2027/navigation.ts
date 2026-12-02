@@ -4,7 +4,8 @@ import { SITE2027_PAGES } from "./routes";
 // Navigatie, knoppen en footervariant per pagina van de testsite, als data.
 // Hrefs komen uit LINKS of zijn een #anker op dezelfde pagina.
 
-export type PageKey = keyof typeof SITE2027_PAGES;
+// "standaard" is de schil van de gedeelde pagina's (Contact, Privacy, About, enzovoort).
+export type PageKey = keyof typeof SITE2027_PAGES | "standaard";
 
 export type PillTone = "yellow" | "cyan" | "teal" | "navy" | "orange";
 
@@ -27,7 +28,8 @@ export type FooterConfig =
 
 export type PageNavigation = {
   // "dark" is witte tekst over een donkere hero, "cream" is navy tekst op het crème van BMAI.
-  tone: "dark" | "cream";
+  // "light" staat in de documentflow op wit, voor de gedeelde pagina's zonder hero.
+  tone: "dark" | "cream" | "light";
   // Voor de footer: kleur van de achtergrond.
   footerBg: "navy" | "ink";
   // Rond het logo: bij BMAI het gele BMAI-stickertje.
@@ -56,25 +58,30 @@ const link = (label: string, href: string, extra: Partial<Extract<NavItem, { kin
   ...extra,
 });
 
+// Items en knoppen van de homepage, ook gebruikt door de gedeelde pagina's.
+export const HOOFDNAVIGATIE: NavItem[] = [
+  link("Measure it", LINKS.measureIt),
+  link("Steer it", LINKS.steerIt),
+  link("Prove it", LINKS.proveIt),
+  // Op verzoek van Olivier (30 november 2026): BMAI als directe link, en
+  // Insights en About uit de balk. About blijft bereikbaar via de footer.
+  link("BMAI", LINKS.bmai),
+  platform,
+  link("Contact", LINKS.contact),
+];
+
+export const HOOFDKNOPPEN: NavButton[] = [
+  { label: "Jan 28 Zurich event", href: LINKS.zurichEvent, tone: "cyan" },
+  // De scorecard staat op inactief; Olivier koos op 1 december 2026 voor deze knop.
+  { label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" },
+];
+
 export const NAVIGATION: Record<PageKey, PageNavigation> = {
   home: {
     tone: "dark",
     footerBg: "navy",
-    items: [
-      link("Measure it", LINKS.measureIt),
-      link("Steer it", LINKS.steerIt),
-      link("Prove it", LINKS.proveIt),
-      // Op verzoek van Olivier (30 november 2026): BMAI als directe link, en
-      // Insights en About uit de balk. About blijft bereikbaar via de footer.
-      link("BMAI", LINKS.bmai),
-      platform,
-      link("Contact", LINKS.contact),
-    ],
-    buttons: [
-      { label: "Jan 28 Zurich event", href: LINKS.zurichEvent, tone: "cyan" },
-      // De scorecard staat op inactief; Olivier koos op 1 december 2026 voor deze knop.
-      { label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" },
-    ],
+    items: HOOFDNAVIGATIE,
+    buttons: HOOFDKNOPPEN,
     footer: { kind: "full" },
   },
   measureIt: {
@@ -124,6 +131,13 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
     ],
     buttons: [{ label: "Download BMAI", href: LINKS.bmaiPoster, tone: "yellow" }],
     footer: { kind: "short", iso: true, tracks: ["measureIt", "steerIt"] },
+  },
+  standaard: {
+    tone: "light",
+    footerBg: "navy",
+    items: HOOFDNAVIGATIE,
+    buttons: HOOFDKNOPPEN,
+    footer: { kind: "full" },
   },
 };
 

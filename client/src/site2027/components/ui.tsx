@@ -69,6 +69,19 @@ export function Eyebrow({
   );
 }
 
+// Kop van een gedeelde pagina: crème band met eyebrow, h1 in de maat van de BMAI-hero en optionele introtekst.
+export function PageIntro({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <section className="bg-ec-cream py-[88px] text-ec-navy">
+      <Container>
+        {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
+        <h1 className="m-0 break-words text-[clamp(42px,5.6vw,72px)] font-black leading-[1.04] tracking-[-1.5px]">{title}</h1>
+        {children && <div className="mt-6 max-w-[720px] text-lg leading-relaxed">{children}</div>}
+      </Container>
+    </section>
+  );
+}
+
 // Pil-tonen: de headertonen plus "ghost" (doorzichtig met witte rand) en "white".
 export type PillButtonTone = PillTone | "ghost" | "ghostSky" | "white" | "ink";
 

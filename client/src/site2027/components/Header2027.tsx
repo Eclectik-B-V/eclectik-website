@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { trackCTAClick } from "@/lib/tracking";
 import { IMG } from "../assets";
 import { LINKS } from "../links";
 import { NAVIGATION, PLATFORM_LINKS, type NavItem, type PageKey } from "../navigation";
@@ -90,7 +91,9 @@ function PlatformMenu({ label, cream }: { label: string; cream: boolean }) {
 
 export default function Header2027({ page }: { page: PageKey }) {
   const nav = NAVIGATION[page];
-  const cream = nav.tone === "cream";
+  // "cream" en "light" hebben navy tekst en het donkere logo; "light" staat bovendien in de documentflow.
+  const light = nav.tone === "light";
+  const cream = nav.tone === "cream" || light;
   const [menuOpen, setMenuOpen] = useState(false);
   const panelId = useId();
   const items: NavItem[] = nav.items.filter((i) => i.kind !== "platform" || VOORLOPIG.toonPlatformServices);
@@ -106,11 +109,15 @@ export default function Header2027({ page }: { page: PageKey }) {
   }, [menuOpen]);
 
   const text = cream ? "text-ec-navy font-semibold" : "text-ec-on-dark font-medium";
-  const panelBg = cream ? "bg-[#fff3cc]" : nav.footerBg === "ink" ? "bg-[#00031f]" : "bg-ec-navy";
+  const panelBg = light ? "bg-white" : cream ? "bg-[#fff3cc]" : nav.footerBg === "ink" ? "bg-[#00031f]" : "bg-ec-navy";
   const underline = { yellow: "border-ec-yellow", cyan: "border-ec-sky" };
 
   return (
-    <header className={`absolute inset-x-0 top-0 z-30 font-brand ${cream ? "text-ec-navy" : "text-ec-on-dark"}`}>
+    <header
+      className={`z-30 font-brand ${
+        light ? "relative border-b border-ec-navy/10 bg-white text-ec-navy" : `absolute inset-x-0 top-0 ${cream ? "text-ec-navy" : "text-ec-on-dark"}`
+      }`}
+    >
       <div className="mx-auto w-full max-w-[1200px] px-8">
         <nav
           aria-label="Main"
@@ -154,7 +161,7 @@ export default function Header2027({ page }: { page: PageKey }) {
           </div>
           <div className="hidden flex-wrap gap-3 lg:flex">
             {nav.buttons.map((b) => (
-              <Pill key={b.label} href={b.href} tone={b.tone} size="md">
+              <Pill key={b.label} href={b.href} tone={b.tone} size="md" onClick={() => trackCTAClick(b.label, "header")}>
                 {b.label}
               </Pill>
             ))}
@@ -205,7 +212,16 @@ export default function Header2027({ page }: { page: PageKey }) {
             )}
             <div className="mt-3 flex flex-col items-start gap-3">
               {nav.buttons.map((b) => (
-                <Pill key={b.label} href={b.href} tone={b.tone} size="md" onClick={sluit}>
+                <Pill
+                  key={b.label}
+                  href={b.href}
+                  tone={b.tone}
+                  size="md"
+                  onClick={() => {
+                    trackCTAClick(b.label, "mobile-menu");
+                    sluit();
+                  }}
+                >
                   {b.label}
                 </Pill>
               ))}

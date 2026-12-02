@@ -8,7 +8,14 @@ const isOk = (href: string) => href.startsWith("#") || toegestaan.has(href);
 
 describe("navigatie", () => {
   it("heeft een configuratie voor elke pagina", () => {
-    expect(Object.keys(NAVIGATION).sort()).toEqual(Object.keys(SITE2027_PAGES).sort());
+    expect(Object.keys(NAVIGATION).sort()).toEqual([...Object.keys(SITE2027_PAGES), "standaard"].sort());
+  });
+
+  it("standaard (gedeelde pagina's) heeft de items en knoppen van home, een lichte header en de volledige footer", () => {
+    expect(NAVIGATION.standaard.items).toEqual(NAVIGATION.home.items);
+    expect(NAVIGATION.standaard.buttons).toEqual(NAVIGATION.home.buttons);
+    expect(NAVIGATION.standaard.tone).toBe("light");
+    expect(NAVIGATION.standaard.footer.kind).toBe("full");
   });
 
   it.each(Object.entries(NAVIGATION))("%s: elke href is een LINKS-waarde of een anker", (_pagina, nav) => {
