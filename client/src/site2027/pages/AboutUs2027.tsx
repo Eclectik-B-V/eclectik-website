@@ -1,7 +1,7 @@
 import { trackCTAClick } from "@/lib/tracking";
 import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
-import { Container, Eyebrow, PageIntro, Pill } from "../components/ui";
+import { Container, PageIntro, Pill } from "../components/ui";
 import { LINKS } from "../links";
 
 // About us: nieuw jasje van de oude pagina (client/src/pages/AboutUs.tsx). Zelfde secties, volgorde en
