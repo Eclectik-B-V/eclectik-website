@@ -4,7 +4,7 @@ import Hero from "./bmai/Hero";
 import PosterForm from "./bmai/PosterForm";
 import { Canvas, Luisteren, Starten, Vragen, Zitplaatsen } from "./bmai/Sections";
 
-// BMAI van ontwerp B, secties in de volgorde van de export. Geen trackingaanroepen op deze pagina.
+// BMAI van ontwerp B, secties in de volgorde van de export.
 export default function Bmai2027() {
   return (
     <Shell2027 page="bmai">

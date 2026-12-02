@@ -16,3 +16,17 @@ export function isSite2027(): boolean {
   if (import.meta.env.DEV && import.meta.env.VITE_SITE === "2027") return true;
   return typeof window !== "undefined" && isSite2027Host(window.location.hostname);
 }
+
+// Schakelaar voor de overstap: zet op de overstapdag op true, dan toont www de nieuwe site.
+// Tracking en noindex lezen de host (isSite2027), niet deze schakelaar.
+export const NIEUWE_SITE_OP_WWW = false;
+
+export function isNieuweSiteVoor(hostname: string, opWww: boolean): boolean {
+  return opWww || isSite2027Host(hostname);
+}
+
+// Bepaalt de router (en later de shell). Dezelfde dev-regel als isSite2027().
+export function isNieuweSite(): boolean {
+  if (import.meta.env.DEV && import.meta.env.VITE_SITE === "2027") return true;
+  return typeof window !== "undefined" && isNieuweSiteVoor(window.location.hostname, NIEUWE_SITE_OP_WWW);
+}

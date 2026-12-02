@@ -3,6 +3,8 @@ import { toast } from "sonner";
 import { bouwPosterBody, valideerPosterVelden } from "../../bmaiForm";
 import { LINKS } from "../../links";
 import { SmartLink } from "../../components/ui";
+import { isSite2027 } from "../../host";
+import { trackBmaiPosterDownload } from "@/lib/tracking";
 
 // Naam van het bestand bij de download, zoals op www (client/src/pages/Bmai.tsx).
 const POSTER_FILENAME = "BMAI Model A3 Poster.pdf";
@@ -47,7 +49,7 @@ export default function PosterForm() {
       const res = await fetch("/api/bmai-poster", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bouwPosterBody(velden)),
+        body: JSON.stringify(bouwPosterBody(velden, isSite2027())),
       });
       const body = await res.json().catch(() => null);
       if (!res.ok || typeof body?.url !== "string") throw new Error(String(res.status));
@@ -61,6 +63,7 @@ export default function PosterForm() {
 
     setPosterUrl(url);
     startDownload(url);
+    trackBmaiPosterDownload();
   }
 
   const kader =

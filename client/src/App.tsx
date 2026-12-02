@@ -48,7 +48,7 @@ import { isSessionInvitePath } from "@/data/sessionInvite";
 import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
-import { isSite2027 } from "@/site2027/host";
+import { isNieuweSite, isSite2027 } from "@/site2027/host";
 
 // Lazy, zodat de testsite niet in de bundle van www zit. Alleen host.ts (hierboven) is een
 // statische import uit site2027.
@@ -156,11 +156,11 @@ function App() {
   //    (/s/*, /e/*, /glint, /microsoft en de andere mail- en campagnelinks) zit alleen
   //    in Router hieronder.
   //
-  // Gaat de nieuwe site later naar www, kies dan de router apart (niet via isSite2027())
-  // en neem eerst die live-only routes over in de nieuwe router. De bare-voorwaarde
-  // hieronder verandert dan niet: die sluit de testhost, /s/* en /e/* van tracking uit.
+  // De routerkeuze volgt isNieuweSite() (schakelaar NIEUWE_SITE_OP_WWW), de bare-voorwaarde
+  // blijft de host lezen via isSite2027(): die sluit de testhost, /s/* en /e/* van tracking uit.
+  // Zet de schakelaar pas om als de live-only routes in de nieuwe router zitten.
   const bare = isSite2027() || isSessionInvitePath(location) || isEventConfirmPath(location);
-  const useRouter2027 = isSite2027();
+  const useRouter2027 = isNieuweSite();
 
   useEffect(() => {
     initAttribution();
