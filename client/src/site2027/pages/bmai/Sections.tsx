@@ -160,7 +160,7 @@ export function Luisteren() {
             </p>
           </div>
           <SmartLink
-            href={LINKS.measureIt}
+            href={LINKS.platformServices}
             className="flex-none rounded-xl bg-ec-navy px-[26px] py-4 text-base font-extrabold text-white no-underline hover:opacity-90"
           >
             See Platform Services

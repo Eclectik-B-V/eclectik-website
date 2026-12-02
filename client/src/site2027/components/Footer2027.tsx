@@ -6,10 +6,27 @@ import { Container, SmartLink, TrackPill } from "./ui";
 // Zin links in de footers met de ISO-regel, samengesteld uit de tekst van de export en de voorlopige claim.
 const ISO_LINE = `Independent AI transformation assurance. ${VOORLOPIG.isoClaim}`;
 
-function Column({ title, links, id }: { title: string; links: ReadonlyArray<{ label: string; href: string }>; id?: string }) {
+// Kolom met kop en links. Met titleHref wordt de kop zelf ook een link.
+function Column({
+  title,
+  titleHref,
+  links,
+  id,
+}: {
+  title: string;
+  titleHref?: string;
+  links: ReadonlyArray<{ label: string; href: string }>;
+  id?: string;
+}) {
   return (
     <div id={id} className="flex flex-[1_1_160px] flex-col">
-      <div className="mb-1.5 font-bold text-white">{title}</div>
+      {titleHref ? (
+        <SmartLink href={titleHref} className="mb-1.5 self-start font-bold text-white hover:underline">
+          {title}
+        </SmartLink>
+      ) : (
+        <div className="mb-1.5 font-bold text-white">{title}</div>
+      )}
       {links.map((l) => (
         <SmartLink key={l.label} href={l.href} className="py-1.5 text-[#c9d3ea] hover:text-white hover:underline">
           {l.label}
@@ -31,7 +48,12 @@ function FullFooter() {
         </div>
         <Column title="Tracks" links={FOOTER_COLUMNS.tracks} />
         {VOORLOPIG.toonPlatformServices && (
-          <Column id="platform" title="Platform Services" links={FOOTER_COLUMNS.platform} />
+          <Column
+            id="platform"
+            title="Platform Services"
+            titleHref={LINKS.platformServices}
+            links={FOOTER_COLUMNS.platform}
+          />
         )}
         <Column title="Company" links={FOOTER_COLUMNS.company} />
       </Container>

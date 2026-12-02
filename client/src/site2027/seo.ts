@@ -38,4 +38,11 @@ export const SEO = {
     omschrijving:
       "BMAI (Business Model AI) is a practical framework that connects people, process and technology to business value.",
   },
+  // Kop en eerste zin van de intro van de pagina (tekst van de oude pagina HR Tech Services).
+  platformServices: {
+    pad: "/platform-services",
+    titel: "Platform Services | Eclectik",
+    omschrijving:
+      "Independent support for the platform you already run. We run Customer Success and People Science for organisations on Viva Glint and on Workvivo Seer.",
+  },
 } satisfies Record<string, PaginaSeo>;

@@ -19,8 +19,14 @@ describe("navigatie", () => {
   });
 
   it.each(Object.entries(NAVIGATION))("%s: elke href is een LINKS-waarde of een anker", (_pagina, nav) => {
-    for (const item of nav.items) if (item.kind === "link") expect(isOk(item.href)).toBe(true);
+    for (const item of nav.items) expect(isOk(item.href)).toBe(true);
     for (const knop of nav.buttons) expect(isOk(knop.href)).toBe(true);
+  });
+
+  it("Platform Services linkt in elke navigatie naar de pagina", () => {
+    const platform = Object.values(NAVIGATION).flatMap((nav) => nav.items.filter((i) => i.kind === "platform"));
+    expect(platform.length).toBeGreaterThan(0);
+    for (const item of platform) expect(item.href).toBe(LINKS.platformServices);
   });
 
   it("footerlinks zijn LINKS-waarden", () => {

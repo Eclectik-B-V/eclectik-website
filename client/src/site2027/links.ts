@@ -5,6 +5,8 @@ export const LINKS = {
   steerIt: "/steer-it",
   proveIt: "/prove-it",
   bmai: "/bmai",
+  // Opvolger van /hrtechservices (besluit Olivier).
+  platformServices: "/platform-services",
   scorecard: "/scorecard",
   contact: "/contact",
   privacy: "/privacy-policy",

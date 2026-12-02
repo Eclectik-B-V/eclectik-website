@@ -22,12 +22,15 @@ import MeasureIt2027 from "./pages/MeasureIt2027";
 import SteerIt2027 from "./pages/SteerIt2027";
 import ProveIt2027 from "./pages/ProveIt2027";
 import Bmai2027 from "./pages/Bmai2027";
+import PlatformServices2027 from "./pages/PlatformServices2027";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
-// Bestaande pagina's die de testsite deelt, met hetzelfde component als in App.tsx.
+// Bestaande pagina's die de testsite deelt, met hetzelfde component als in App.tsx,
+// plus de pagina's in de schil "standaard" die alleen de nieuwe site heeft.
 const SHARED: Record<(typeof SITE2027_SHARED_ROUTES)[number], ComponentType> = {
   "/consulting": Consulting,
   "/hrtechservices": HRTechServices,
+  "/platform-services": PlatformServices2027,
   "/scorecard": Scorecard,
   "/contact": Contact,
   "/privacy-policy": PrivacyPolicy,

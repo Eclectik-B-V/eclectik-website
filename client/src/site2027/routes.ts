@@ -7,10 +7,12 @@ export const SITE2027_PAGES = {
   bmai: "/bmai",
 } as const;
 
-// Bestaande pagina's die de testsite ook moet kunnen tonen, omdat knoppen ernaar wijzen.
+// Bestaande pagina's die de testsite ook moet kunnen tonen, omdat knoppen ernaar wijzen,
+// plus de pagina's in de schil "standaard" zonder eigen navigatie (zoals Platform Services).
 export const SITE2027_SHARED_ROUTES = [
   "/consulting",
   "/hrtechservices",
+  "/platform-services",
   "/scorecard",
   "/contact",
   "/privacy-policy",

@@ -11,8 +11,9 @@ export type PillTone = "yellow" | "cyan" | "teal" | "navy" | "orange";
 
 export type NavItem =
   | { kind: "link"; label: string; href: string; current?: "yellow" | "cyan"; strong?: boolean }
-  // Uitklapmenu met de platformdiensten, alleen getoond als VOORLOPIG.toonPlatformServices.
-  | { kind: "platform"; label: string };
+  // Link naar de pagina Platform Services met een eigen knop voor het uitklapmenu met de
+  // platformdiensten, alleen getoond als VOORLOPIG.toonPlatformServices.
+  | { kind: "platform"; label: string; href: string };
 
 export type NavButton = { label: string; href: string; tone: PillTone };
 
@@ -50,7 +51,7 @@ export const TRACKS: Record<TrackKey, { no: string; label: string; href: string;
   proveIt: { no: "03", label: "Prove it", href: LINKS.proveIt, tone: "cyan" },
 };
 
-const platform: NavItem = { kind: "platform", label: "Platform Services" };
+const platform: NavItem = { kind: "platform", label: "Platform Services", href: LINKS.platformServices };
 const link = (label: string, href: string, extra: Partial<Extract<NavItem, { kind: "link" }>> = {}): NavItem => ({
   kind: "link",
   label,
@@ -141,7 +142,7 @@ export const NAVIGATION: Record<PageKey, PageNavigation> = {
   },
 };
 
-// Footer van de homepage: kolommen met links.
+// Footer van de homepage: kolommen met links. De kop van de kolom Platform Services linkt naar LINKS.platformServices.
 export const FOOTER_COLUMNS = {
   tracks: [
     { label: "Measure it", href: LINKS.measureIt },

@@ -31,10 +31,12 @@ const Chevron = ({ open }: { open: boolean }) => (
   </svg>
 );
 
-// Uitklapmenu Platform Services: knop met aria-expanded, sluit op Escape, buitenklik en na een keuze.
-function PlatformMenu({ label, cream }: { label: string; cream: boolean }) {
+// Platform Services: de tekst is een link naar de pagina, de chevron ernaast een eigen knop met
+// aria-expanded voor het uitklapmenu. Sluit op Escape (focus terug naar de chevron), buitenklik en na een keuze.
+function PlatformMenu({ label, href, cream }: { label: string; href: string; cream: boolean }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
+  const knop = useRef<HTMLButtonElement>(null);
   const id = useId();
 
   useEffect(() => {
@@ -43,7 +45,9 @@ function PlatformMenu({ label, cream }: { label: string; cream: boolean }) {
       if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
     };
     const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      knop.current?.focus();
     };
     document.addEventListener("mousedown", buiten);
     document.addEventListener("keydown", escape);
@@ -54,15 +58,19 @@ function PlatformMenu({ label, cream }: { label: string; cream: boolean }) {
   }, [open]);
 
   return (
-    <div ref={wrap} className="relative">
+    <div ref={wrap} className="relative flex items-center">
+      <SmartLink href={href} onClick={() => setOpen(false)} className="py-3 no-underline hover:opacity-80">
+        {label}
+      </SmartLink>
       <button
+        ref={knop}
         type="button"
+        aria-label={`${label} menu`}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 py-3 font-[inherit] text-[length:inherit]"
+        className="flex items-center justify-center px-1.5 py-3 hover:opacity-80"
       >
-        {label}
         <Chevron open={open} />
       </button>
       {open && (
@@ -144,7 +152,7 @@ export default function Header2027({ page }: { page: PageKey }) {
           <div className={`hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] lg:flex xl:gap-x-7 xl:text-base ${text}`}>
             {items.map((item) =>
               item.kind === "platform" ? (
-                <PlatformMenu key={item.label} label={item.label} cream={cream} />
+                <PlatformMenu key={item.label} label={item.label} href={item.href} cream={cream} />
               ) : (
                 <SmartLink
                   key={item.label}
@@ -191,7 +199,9 @@ export default function Header2027({ page }: { page: PageKey }) {
             {items.map((item) =>
               item.kind === "platform" ? (
                 <div key={item.label} className="py-2">
-                  <div className="py-2 text-base font-semibold opacity-80">{item.label}</div>
+                  <SmartLink href={item.href} onClick={sluit} className="block py-2 text-base font-semibold no-underline">
+                    {item.label}
+                  </SmartLink>
                   {PLATFORM_LINKS.map((l) => (
                     <SmartLink key={l.href} href={l.href} onClick={sluit} className="block py-3 pl-4 text-base no-underline">
                       {l.label}

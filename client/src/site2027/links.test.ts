@@ -8,6 +8,11 @@ describe("LINKS", () => {
   it.each(Object.entries(LINKS))("%s wijst naar een route van de testsite", (_naam, pad) => {
     expect(bekend.has(pad.split("#")[0])).toBe(true);
   });
+
+  it("platformServices is /platform-services en een route van de testsite", () => {
+    expect(LINKS.platformServices).toBe("/platform-services");
+    expect(bekend.has(LINKS.platformServices)).toBe(true);
+  });
 });
 
 describe("www-header en -footer op de testsite", () => {
