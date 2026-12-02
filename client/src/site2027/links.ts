@@ -13,7 +13,6 @@ export const LINKS = {
   glintSupport: "/glint-support",
   seerSupport: "/workvivo",
   benchmark: "/benchmark",
-  insights: "/insights",
   about: "/about",
   sectors: "/sectors",
   careers: "/careers",

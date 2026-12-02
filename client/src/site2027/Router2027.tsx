@@ -2,8 +2,6 @@ import type { ComponentType } from "react";
 import { Route, Switch, Redirect } from "wouter";
 import NotFound from "@/pages/NotFound";
 import AboutUs from "@/pages/AboutUs";
-import Consulting from "@/pages/Consulting";
-import HRTechServices from "@/pages/HRTechServices";
 import Contact from "@/pages/Contact";
 import TermsOfService from "@/pages/TermsOfService";
 import CookieSettings from "@/pages/CookieSettings";
@@ -12,39 +10,36 @@ import GlintSupport from "@/pages/GlintSupport";
 import WorkvivoSeer from "@/pages/WorkvivoSeer";
 import Sectors from "@/pages/Sectors";
 import Careers from "@/pages/Careers";
-import Benchmark from "@/pages/Benchmark";
-import Insights from "@/pages/Insights";
-import Scorecard from "@/pages/Scorecard";
-import ProofOfValue from "@/pages/ProofOfValue";
 import EventZurich2026 from "@/pages/EventZurich2026";
+import GlintValue from "@/pages/GlintValue";
+import MicrosoftSellers from "@/pages/MicrosoftSellers";
+import EventAmsterdam2026Registrations from "@/pages/EventAmsterdam2026Registrations";
 import Home2027 from "./pages/Home2027";
 import MeasureIt2027 from "./pages/MeasureIt2027";
 import SteerIt2027 from "./pages/SteerIt2027";
 import ProveIt2027 from "./pages/ProveIt2027";
 import Bmai2027 from "./pages/Bmai2027";
 import PlatformServices2027 from "./pages/PlatformServices2027";
+import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
 // Bestaande pagina's die de testsite deelt, met hetzelfde component als in App.tsx,
 // plus de pagina's in de schil "standaard" die alleen de nieuwe site heeft.
 const SHARED: Record<(typeof SITE2027_SHARED_ROUTES)[number], ComponentType> = {
-  "/consulting": Consulting,
-  "/hrtechservices": HRTechServices,
   "/platform-services": PlatformServices2027,
-  "/scorecard": Scorecard,
   "/contact": Contact,
   "/privacy-policy": PrivacyPolicy,
   "/terms-of-service": TermsOfService,
   "/cookie-settings": CookieSettings,
   "/glint-support": GlintSupport,
   "/workvivo": WorkvivoSeer,
-  "/benchmark": Benchmark,
-  "/insights": Insights,
   "/about": AboutUs,
   "/sectors": Sectors,
   "/careers": Careers,
-  "/proof-of-value": ProofOfValue,
   "/events/zurich-2027": EventZurich2026,
+  "/glint": GlintValue,
+  "/microsoft": MicrosoftSellers,
+  "/events/amsterdam-2026/registrations": EventAmsterdam2026Registrations,
 };
 
 export default function Router2027() {
@@ -59,6 +54,12 @@ export default function Router2027() {
         <Route key={path} path={path} component={SHARED[path]} />
       ))}
       <Route path="/about-us">{() => <Redirect to="/about" />}</Route>
+      {/* Terugval voor lokaal gebruik zonder Vercel: dezelfde doorverwijzingen als in vercel.json. */}
+      {OVERSTAP_REDIRECTS.map(({ van, naar }) => (
+        <Route key={van} path={van.replace("/:pad*", "/*")}>
+          {() => <Redirect to={naar} />}
+        </Route>
+      ))}
       <Route component={NotFound} />
     </Switch>
   );

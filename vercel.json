@@ -5,6 +5,166 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/scorecard",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/scorecard",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/benchmark",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/benchmark",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/hrtechservices",
+      "destination": "/platform-services",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/hrtechservices",
+      "destination": "/platform-services",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/consulting",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/consulting",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/proof-of-value",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/proof-of-value",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/proof-of-change",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/proof-of-change",
+      "destination": "/prove-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/insights",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/insights",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/events/amsterdam-2026",
+      "destination": "/steer-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/events/amsterdam-2026",
+      "destination": "/steer-it",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/e/:pad*",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/e/:pad*",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/s/:pad*",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "2027.eclectik.co" }
+      ]
+    },
+    {
+      "source": "/s/:pad*",
+      "destination": "/",
+      "permanent": true,
+      "has": [
+        { "type": "host", "value": "www.2027.eclectik.co" }
+      ]
+    },
+    {
       "source": "/about-us",
       "destination": "/about",
       "permanent": true
