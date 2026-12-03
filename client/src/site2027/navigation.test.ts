@@ -49,7 +49,7 @@ describe("navigatie", () => {
     expect(FOOTER_COLUMNS.company.map((l) => l.label)).toEqual(["About us", "Customers", "Sectors", "Careers", "Contact"]);
   });
 
-  it("het hoofdmenu heeft Company als uitklapmenu met de footerlinks, en Contact apart ernaast", () => {
+  it("het hoofdmenu heeft Company als uitklapmenu met de footerlinks (ook Contact), en Contact apart ernaast", () => {
     expect(HOOFDNAVIGATIE.map((i) => i.label)).toEqual([
       "Measure it",
       "Steer it",
@@ -61,8 +61,14 @@ describe("navigatie", () => {
     ]);
     const company = HOOFDNAVIGATIE.find((i) => i.label === "Company");
     expect(company?.kind).toBe("menu");
-    const zonderContact = FOOTER_COLUMNS.company.filter((l) => l.href !== LINKS.contact);
-    expect(company?.kind === "menu" && company.links).toEqual(zonderContact);
+    expect(company?.kind === "menu" && company.links.map((l) => l.label)).toEqual([
+      "About us",
+      "Customers",
+      "Sectors",
+      "Careers",
+      "Contact",
+    ]);
+    expect(company?.kind === "menu" && company.links).toEqual(FOOTER_COLUMNS.company);
     const contact = HOOFDNAVIGATIE.find((i) => i.label === "Contact");
     expect(contact?.kind === "link" && contact.href).toBe(LINKS.contact);
   });

@@ -62,12 +62,13 @@ const link = (label: string, href: string, extra: Partial<Extract<NavItem, { kin
   ...extra,
 });
 
-// Uitklapmenu Company in de header; de footerkolom Company is dezelfde lijst plus Contact.
+// Uitklapmenu Company in de header en de footerkolom Company: dezelfde lijst.
 export const COMPANY_LINKS = [
   { label: "About us", href: LINKS.about },
   { label: "Customers", href: LINKS.customers },
   { label: "Sectors", href: LINKS.sectors },
   { label: "Careers", href: LINKS.careers },
+  { label: "Contact", href: LINKS.contact },
 ] as const;
 
 // Items en knoppen van de homepage, ook gebruikt door de gedeelde pagina's.
@@ -79,7 +80,7 @@ export const HOOFDNAVIGATIE: NavItem[] = [
   link("BMAI", LINKS.bmai),
   platform,
   // Op verzoek van Olivier (3 december 2026): Company als uitklapmenu met de links uit de
-  // footerkolom Company, en Contact als eigen item ernaast.
+  // footerkolom Company, Contact daarin en ook als eigen item ernaast.
   { kind: "menu", label: "Company", links: COMPANY_LINKS },
   link("Contact", LINKS.contact),
 ];
@@ -166,7 +167,7 @@ export const FOOTER_COLUMNS = {
     { label: "Microsoft Viva Glint", href: LINKS.glintSupport },
     { label: "Workvivo Seer", href: LINKS.seerSupport },
   ],
-  company: [...COMPANY_LINKS, { label: "Contact", href: LINKS.contact }],
+  company: COMPANY_LINKS,
 } as const;
 
 // Uitklapmenu Platform Services (header).
