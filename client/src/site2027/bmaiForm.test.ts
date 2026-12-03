@@ -54,4 +54,13 @@ describe("bouwPosterBody", () => {
       ["company", "consentMarketing", "email", "name", "workshop"],
     );
   });
+
+  it("stuurt voor de poster geen document mee", () => {
+    expect("document" in bouwPosterBody(geldig, false)).toBe(false);
+    expect("document" in bouwPosterBody(geldig, false, "poster")).toBe(false);
+  });
+
+  it("stuurt voor de gids document guide mee", () => {
+    expect(bouwPosterBody(geldig, true, "guide")).toEqual({ ...geldig, site: "2027", document: "guide" });
+  });
 });

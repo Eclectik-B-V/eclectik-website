@@ -154,6 +154,17 @@ export function trackWaitlistJoined() {
 }
 
 /**
+ * Track a BMAI workshop guide download, same as the poster but with its own event.
+ */
+export function trackBmaiGuideDownload() {
+  trackEvent("bmai_guide_download", {
+    event_category: "conversion",
+    src: getAttribution(),
+  });
+  trackLinkedInConversion();
+}
+
+/**
  * Track a BMAI poster download, after the details were stored. Like the
  * contact form, it records that someone downloaded, never who.
  */

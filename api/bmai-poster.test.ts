@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import handler, { POSTER_URL } from "./bmai-poster.js";
+import handler, { GUIDE_URL, POSTER_URL } from "./bmai-poster.js";
 import { invoke, stubConsole, crmOk, crmFail, XSS, XSS_ESCAPED } from "./_test-helpers.js";
 
 const { sendMock } = vi.hoisted(() => ({ sendMock: vi.fn() }));
@@ -232,5 +232,63 @@ describe("api/bmai-poster: inzendingen van de testsite", () => {
     await post();
     expect(mail().subject).not.toContain("[2027 test]");
     expect(mail().html).not.toContain("Test:");
+  });
+});
+
+describe("api/bmai-poster: de workshop guide", () => {
+  const guide = (over: Record<string, unknown> = {}) => post(validBody({ document: "guide", ...over }));
+
+  it("geeft de link naar de gids terug", async () => {
+    const res = await guide();
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true, url: GUIDE_URL });
+  });
+
+  it("wijst naar een eigen PDF die echt in client/public staat", () => {
+    expect(GUIDE_URL).toMatch(/^\/downloads\/.+\.pdf$/);
+    expect(GUIDE_URL).not.toBe(POSTER_URL);
+    expect(existsSync(new URL(`../client/public${GUIDE_URL}`, import.meta.url))).toBe(true);
+  });
+
+  it("stuurt een bmai_guide_download-signaal met dezelfde velden", async () => {
+    await guide({ src: "linkedin" });
+    expect(crmBody(fetchMock.mock.calls[0])).toEqual({
+      source: "website",
+      event: "bmai_guide_download",
+      email: "marco@acme-corp.com",
+      name: "Marco de Vries",
+      company: "Acme BV",
+      consentMarketing: true,
+      workshop: false,
+      src: "linkedin",
+    });
+  });
+
+  it("noemt de gids in onderwerp en kop van de mail", async () => {
+    await guide();
+    expect(mail().subject).toBe("BMAI workshop guide download: Marco de Vries, Acme BV");
+    expect(mail().html).toContain("BMAI workshop guide downloaded");
+  });
+
+  it("slaat op de testhost het CRM over en geeft toch de gids", async () => {
+    const res = await guide({ site: "2027" });
+    expect(res.body).toEqual({ ok: true, url: GUIDE_URL });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(mail().subject).toBe("[2027 test] BMAI workshop guide download: Marco de Vries, Acme BV");
+  });
+
+  it("weigert een onbekend document", async () => {
+    const res = await guide({ document: "slides" });
+    expect(res.status).toBe(400);
+    expect(res.body.url).toBeUndefined();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it("behandelt een expliciet poster-document als zonder veld", async () => {
+    const res = await guide({ document: "poster" });
+    expect(res.body).toEqual({ ok: true, url: POSTER_URL });
+    expect(crmBody(fetchMock.mock.calls[0]).event).toBe("bmai_poster_download");
+    expect(mail().subject).toBe("BMAI poster download: Marco de Vries, Acme BV");
   });
 });

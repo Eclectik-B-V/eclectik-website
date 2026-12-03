@@ -1,20 +1,23 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { bouwPosterBody, valideerPosterVelden } from "../../bmaiForm";
+import { bouwPosterBody, valideerPosterVelden, type BmaiDocument } from "../../bmaiForm";
 import { LINKS } from "../../links";
 import { SmartLink } from "../../components/ui";
 import { isSite2027 } from "../../host";
-import { trackBmaiPosterDownload } from "@/lib/tracking";
+import { trackBmaiGuideDownload, trackBmaiPosterDownload } from "@/lib/tracking";
 
-// Naam van het bestand bij de download, zoals op www (client/src/pages/Bmai.tsx).
-const POSTER_FILENAME = "BMAI Model A3 Poster.pdf";
+// Alles wat per document verschilt. De poster volgt www (client/src/pages/Bmai.tsx).
+const PER_DOCUMENT = {
+  poster: { label: "Download the canvas", filename: "BMAI Model A3 Poster.pdf", track: trackBmaiPosterDownload },
+  guide: { label: "Download the guide", filename: "BMAI Workshop Guide.pdf", track: trackBmaiGuideDownload },
+} as const;
 
 // Start de download via een tijdelijk anker, net als startDownload op www.
-function startDownload(url: string) {
-  const link = document.createElement("a");
+function startDownload(url: string, filename: string) {
+  const link = window.document.createElement("a");
   link.href = url;
-  link.download = POSTER_FILENAME;
-  document.body.appendChild(link);
+  link.download = filename;
+  window.document.body.appendChild(link);
   link.click();
   link.remove();
 }
@@ -25,7 +28,8 @@ const INPUT =
   "rounded-[10px] border-2 border-ec-navy bg-white p-3.5 font-[inherit] text-base text-ec-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ec-navy";
 const VINKJE = "mt-0.5 h-[22px] w-[22px] shrink-0 accent-ec-navy";
 
-export default function PosterForm() {
+export default function PosterForm({ document = "poster" }: { document?: BmaiDocument }) {
+  const { label, filename, track } = PER_DOCUMENT[document];
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -49,7 +53,7 @@ export default function PosterForm() {
       const res = await fetch("/api/bmai-poster", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bouwPosterBody(velden, isSite2027())),
+        body: JSON.stringify(bouwPosterBody(velden, isSite2027(), document)),
       });
       const body = await res.json().catch(() => null);
       if (!res.ok || typeof body?.url !== "string") throw new Error(String(res.status));
@@ -62,8 +66,8 @@ export default function PosterForm() {
     }
 
     setPosterUrl(url);
-    startDownload(url);
-    trackBmaiPosterDownload();
+    startDownload(url, filename);
+    track();
   }
 
   const kader =
@@ -77,17 +81,17 @@ export default function PosterForm() {
         </p>
         <a
           href={posterUrl}
-          download={POSTER_FILENAME}
+          download={filename}
           className="rounded-xl bg-ec-navy p-[18px] text-center text-[17px] font-extrabold text-white no-underline hover:opacity-90"
         >
-          Download the canvas
+          {label}
         </a>
       </div>
     );
   }
 
   return (
-    <form onSubmit={verstuur} noValidate aria-label="Download the canvas" className={kader}>
+    <form onSubmit={verstuur} noValidate aria-label={label} className={kader}>
       <div className={VELD}>
         <label htmlFor="m-name" className={LABEL}>
           Name
@@ -124,7 +128,7 @@ export default function PosterForm() {
         disabled={sending}
         className="cursor-pointer rounded-xl border-0 bg-ec-navy p-[18px] font-[inherit] text-[17px] font-extrabold text-white hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
       >
-        Download the canvas
+        {label}
       </button>
       <p className="m-0 text-sm leading-[1.45] text-[#4a5568]">
         You get the download whether or not you tick the box. Read our{" "}

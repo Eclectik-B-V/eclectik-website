@@ -8,7 +8,9 @@ export type PosterVelden = {
   consentMarketing: boolean;
 };
 
-export type PosterBody = PosterVelden & { site?: "2027" };
+export type BmaiDocument = "poster" | "guide";
+
+export type PosterBody = PosterVelden & { site?: "2027"; document?: "guide" };
 
 // Naam, e-mail en bedrijf zijn verplicht; alleen spaties telt als leeg. De vinkjes zijn optioneel.
 export function valideerPosterVelden(v: PosterVelden): boolean {
@@ -18,7 +20,8 @@ export function valideerPosterVelden(v: PosterVelden): boolean {
 // Body voor POST /api/bmai-poster: tekstvelden weggeknipt, vinkjes als booleans.
 // Alleen op de testhost gaat site "2027" mee (dan slaat het endpoint de inzending over in het CRM);
 // op www ontbreekt het veld, zodat de download in het CRM komt.
-export function bouwPosterBody(v: PosterVelden, opTesthost: boolean): PosterBody {
+// Alleen voor de gids gaat document "guide" mee; zonder veld geeft het endpoint de poster.
+export function bouwPosterBody(v: PosterVelden, opTesthost: boolean, document: BmaiDocument = "poster"): PosterBody {
   const body: PosterBody = {
     name: v.name.trim(),
     email: v.email.trim(),
@@ -27,5 +30,6 @@ export function bouwPosterBody(v: PosterVelden, opTesthost: boolean): PosterBody
     consentMarketing: v.consentMarketing === true,
   };
   if (opTesthost) body.site = "2027";
+  if (document === "guide") body.document = "guide";
   return body;
 }
