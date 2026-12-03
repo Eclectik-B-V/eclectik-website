@@ -13,7 +13,9 @@ export type NavItem =
   | { kind: "link"; label: string; href: string; current?: "yellow" | "cyan"; strong?: boolean; totZurich?: true }
   // Link naar de pagina Platform Services met een eigen knop voor het uitklapmenu met de
   // platformdiensten, alleen getoond als VOORLOPIG.toonPlatformServices.
-  | { kind: "platform"; label: string; href: string; totZurich?: true };
+  | { kind: "platform"; label: string; href: string; totZurich?: true }
+  // Uitklapmenu zonder eigen pagina: de kop is alleen een knop (Company).
+  | { kind: "menu"; label: string; links: ReadonlyArray<{ label: string; href: string }>; totZurich?: true };
 
 // `totZurich`: verdwijnt na 28 januari 2027, zie zurich.ts.
 export type NavButton = { label: string; href: string; tone: PillTone; totZurich?: true };
@@ -60,15 +62,25 @@ const link = (label: string, href: string, extra: Partial<Extract<NavItem, { kin
   ...extra,
 });
 
+// Uitklapmenu Company in de header; de footerkolom Company is dezelfde lijst plus Contact.
+export const COMPANY_LINKS = [
+  { label: "About us", href: LINKS.about },
+  { label: "Customers", href: LINKS.customers },
+  { label: "Sectors", href: LINKS.sectors },
+  { label: "Careers", href: LINKS.careers },
+] as const;
+
 // Items en knoppen van de homepage, ook gebruikt door de gedeelde pagina's.
 export const HOOFDNAVIGATIE: NavItem[] = [
   link("Measure it", LINKS.measureIt),
   link("Steer it", LINKS.steerIt),
   link("Prove it", LINKS.proveIt),
-  // Op verzoek van Olivier (30 november 2026): BMAI als directe link, en
-  // Insights en About uit de balk. About blijft bereikbaar via de footer.
+  // Op verzoek van Olivier (30 november 2026): BMAI als directe link en Insights uit de balk.
   link("BMAI", LINKS.bmai),
   platform,
+  // Op verzoek van Olivier (3 december 2026): Company als uitklapmenu met de links uit de
+  // footerkolom Company, en Contact als eigen item ernaast.
+  { kind: "menu", label: "Company", links: COMPANY_LINKS },
   link("Contact", LINKS.contact),
 ];
 
@@ -154,13 +166,7 @@ export const FOOTER_COLUMNS = {
     { label: "Microsoft Viva Glint", href: LINKS.glintSupport },
     { label: "Workvivo Seer", href: LINKS.seerSupport },
   ],
-  company: [
-    { label: "About us", href: LINKS.about },
-    { label: "Customers", href: LINKS.customers },
-    { label: "Sectors", href: LINKS.sectors },
-    { label: "Careers", href: LINKS.careers },
-    { label: "Contact", href: LINKS.contact },
-  ],
+  company: [...COMPANY_LINKS, { label: "Contact", href: LINKS.contact }],
 } as const;
 
 // Uitklapmenu Platform Services (header).

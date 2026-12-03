@@ -19,7 +19,10 @@ describe("navigatie", () => {
   });
 
   it.each(Object.entries(NAVIGATION))("%s: elke href is een LINKS-waarde of een anker", (_pagina, nav) => {
-    for (const item of nav.items) expect(isOk(item.href)).toBe(true);
+    for (const item of nav.items) {
+      if (item.kind === "menu") for (const l of item.links) expect(isOk(l.href)).toBe(true);
+      else expect(isOk(item.href)).toBe(true);
+    }
     for (const knop of nav.buttons) expect(isOk(knop.href)).toBe(true);
   });
 
@@ -42,9 +45,26 @@ describe("navigatie", () => {
     }
   });
 
-  it("Customers staat alleen in de footer, bij Company na About us", () => {
+  it("de footerkolom Company is About us, Customers, Sectors, Careers en Contact", () => {
     expect(FOOTER_COLUMNS.company.map((l) => l.label)).toEqual(["About us", "Customers", "Sectors", "Careers", "Contact"]);
-    expect(HOOFDNAVIGATIE.some((i) => i.href === LINKS.customers)).toBe(false);
+  });
+
+  it("het hoofdmenu heeft Company als uitklapmenu met de footerlinks, en Contact apart ernaast", () => {
+    expect(HOOFDNAVIGATIE.map((i) => i.label)).toEqual([
+      "Measure it",
+      "Steer it",
+      "Prove it",
+      "BMAI",
+      "Platform Services",
+      "Company",
+      "Contact",
+    ]);
+    const company = HOOFDNAVIGATIE.find((i) => i.label === "Company");
+    expect(company?.kind).toBe("menu");
+    const zonderContact = FOOTER_COLUMNS.company.filter((l) => l.href !== LINKS.contact);
+    expect(company?.kind === "menu" && company.links).toEqual(zonderContact);
+    const contact = HOOFDNAVIGATIE.find((i) => i.label === "Contact");
+    expect(contact?.kind === "link" && contact.href).toBe(LINKS.contact);
   });
 
   it("geen em dash of en dash in de labels", () => {

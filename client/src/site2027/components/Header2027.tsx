@@ -33,9 +33,20 @@ const Chevron = ({ open }: { open: boolean }) => (
   </svg>
 );
 
-// Platform Services: de tekst is een link naar de pagina, de chevron ernaast een eigen knop met
-// aria-expanded voor het uitklapmenu. Sluit op Escape (focus terug naar de chevron), buitenklik en na een keuze.
-function PlatformMenu({ label, href, cream }: { label: string; href: string; cream: boolean }) {
+// Uitklapmenu in de balk. Met href (Platform Services) is de tekst een link naar de pagina en de chevron
+// ernaast een eigen knop; zonder href (Company) zijn tekst en chevron samen een knop. De knop heeft
+// aria-expanded. Sluit op Escape (focus terug naar de knop), buitenklik en na een keuze.
+function Uitklapmenu({
+  label,
+  href,
+  links,
+  cream,
+}: {
+  label: string;
+  href?: string;
+  links: ReadonlyArray<{ label: string; href: string }>;
+  cream: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const knop = useRef<HTMLButtonElement>(null);
@@ -61,18 +72,21 @@ function PlatformMenu({ label, href, cream }: { label: string; href: string; cre
 
   return (
     <div ref={wrap} className="relative flex items-center">
-      <SmartLink href={href} onClick={() => setOpen(false)} className="py-3 no-underline hover:opacity-80">
-        {label}
-      </SmartLink>
+      {href && (
+        <SmartLink href={href} onClick={() => setOpen(false)} className="py-3 no-underline hover:opacity-80">
+          {label}
+        </SmartLink>
+      )}
       <button
         ref={knop}
         type="button"
-        aria-label={`${label} menu`}
+        aria-label={href ? `${label} menu` : undefined}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center justify-center px-2 py-3 hover:opacity-80 xl:px-2.5"
+        className={`flex items-center justify-center py-3 hover:opacity-80 ${href ? "px-2 xl:px-2.5" : "gap-1.5"}`}
       >
+        {!href && label}
         <Chevron open={open} />
       </button>
       {open && (
@@ -82,7 +96,7 @@ function PlatformMenu({ label, href, cream }: { label: string; href: string; cre
             cream ? "bg-white text-ec-navy" : "bg-ec-navy text-ec-on-dark ring-1 ring-white/15"
           }`}
         >
-          {PLATFORM_LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.href}>
               <SmartLink
                 href={l.href}
@@ -156,10 +170,12 @@ export default function Header2027({ page }: { page: PageKey }) {
 
           {/* Desktop: zoals in de export drie kinderen (logo, links, knoppen) in een flex met space-between.
               Wrappen blijft alleen als vangnet, bijvoorbeeld als het lettertype niet laadt. */}
-          <div className={`hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] lg:flex xl:gap-x-6 xl:text-base ${text}`}>
+          <div className={`hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] lg:flex xl:gap-x-4 ${text}`}>
             {items.map((item) =>
               item.kind === "platform" ? (
-                <PlatformMenu key={item.label} label={item.label} href={item.href} cream={cream} />
+                <Uitklapmenu key={item.label} label={item.label} href={item.href} links={PLATFORM_LINKS} cream={cream} />
+              ) : item.kind === "menu" ? (
+                <Uitklapmenu key={item.label} label={item.label} links={item.links} cream={cream} />
               ) : (
                 <SmartLink
                   key={item.label}
@@ -178,9 +194,13 @@ export default function Header2027({ page }: { page: PageKey }) {
           </div>
           <div className="hidden flex-wrap gap-2 lg:flex xl:gap-3">
             {knoppen.map((b) => (
-              <Pill key={b.label} href={b.href} tone={b.tone} size="nav" onClick={() => trackCTAClick(b.label, "header")}>
-                {b.label}
-              </Pill>
+              // Tussen lg en xl past de tijdelijke eventknop niet naast het menu met Company op een regel;
+              // vanaf xl en in het mobiele menu staat hij er wel.
+              <span key={b.label} className={b.totZurich ? "hidden xl:flex" : "flex"}>
+                <Pill href={b.href} tone={b.tone} size="nav" onClick={() => trackCTAClick(b.label, "header")}>
+                  {b.label}
+                </Pill>
+              </span>
             ))}
           </div>
 
@@ -212,6 +232,15 @@ export default function Header2027({ page }: { page: PageKey }) {
                     {item.label}
                   </SmartLink>
                   {PLATFORM_LINKS.map((l) => (
+                    <SmartLink key={l.href} href={l.href} onClick={sluit} className="block py-3 pl-4 text-base no-underline">
+                      {l.label}
+                    </SmartLink>
+                  ))}
+                </div>
+              ) : item.kind === "menu" ? (
+                <div key={item.label} className="py-2">
+                  <div className="py-2 text-base font-semibold">{item.label}</div>
+                  {item.links.map((l) => (
                     <SmartLink key={l.href} href={l.href} onClick={sluit} className="block py-3 pl-4 text-base no-underline">
                       {l.label}
                     </SmartLink>
