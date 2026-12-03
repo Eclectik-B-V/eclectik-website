@@ -77,7 +77,7 @@ Copilot (sectie `bg-ec-cream`)
 - Tekstlink: `How we measure this: Prove it` plus pijl, naar `LINKS.proveIt`
 
 Logo's (sectie wit)
-- h2: `Organisations we have worked with`
+- h2: `Organisations we are proud to work with`
 - In deze volgorde, bestanden in `client/public/images/clients/`: Alex Lee (`alex-lee.png`), EFTA (`EFTA.png`), IMC (`imc.png`), Almirall (`Almirall.png`), TD Industries (`TDIndustries.png`), Warburtons (`warburtons.png`), Westfalen (`westfalen.png`), Breitling (`breitling.png`, zoals op de oude homepage iets groter geschaald), Pepkor (`Pepkor.png`). Alt is de naam. Grijs en gedempt, allemaal even groot vak, geen links.
 
 Afsluiter (`bg-ec-sky`)

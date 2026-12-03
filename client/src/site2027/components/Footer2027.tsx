@@ -1,3 +1,4 @@
+import { IMG } from "../assets";
 import { LINKS } from "../links";
 import { FOOTER_COLUMNS, NAVIGATION, TRACKS, type PageKey } from "../navigation";
 import { VOORLOPIG } from "../voorlopig";
@@ -42,7 +43,8 @@ function FullFooter() {
     <footer className="bg-ec-navy pb-10 pt-14 font-brand text-[#c9d3ea]">
       <Container className="flex flex-wrap gap-x-16 gap-y-9 text-[15px] leading-[1.7]">
         <div className="flex-[2_1_300px]">
-          <div className="text-2xl font-extrabold text-white">Eclectik</div>
+          {/* Het logo van www (zie IMG), even hoog als in SiteFooter zodat de ondertitel leesbaar blijft. */}
+          <img src={IMG.eclectikLogoWhite} alt="Eclectik" className="block h-16 w-auto" />
           <p className="mt-2.5">{ISO_LINE}</p>
           <p className="mt-2.5">Eclectik B.V., Helmbrekersteeg 4, 2011 DE Haarlem, The Netherlands</p>
         </div>

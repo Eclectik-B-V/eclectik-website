@@ -176,7 +176,7 @@ export default function Customers2027() {
       <section className="bg-white py-[88px]">
         <Container>
           <h2 className="mb-10 mt-0 break-words text-[28px] font-extrabold leading-[1.12] md:text-[42px]">
-            Organisations we have worked with
+            Organisations we are proud to work with
           </h2>
           <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 lg:grid-cols-5">
             {KLANTLOGOS.map((l) => (
