@@ -88,4 +88,10 @@ export const SEO = {
     omschrijving:
       "How Warburtons and a Fortune Global 500 staffing company used independent evidence on Viva Glint and Microsoft 365 Copilot.",
   },
+  bmaiGuide: {
+    pad: "/bmai/workshop-guide",
+    titel: "BMAI workshop guide | Eclectik",
+    omschrijving:
+      "A practical guide for the person who runs a BMAI workshop with colleagues: preparation, agenda, questions per part of the canvas and what to do afterwards.",
+  },
 } satisfies Record<string, PaginaSeo>;

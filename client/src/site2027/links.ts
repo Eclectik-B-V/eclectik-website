@@ -24,8 +24,8 @@ export const LINKS = {
   actionGapScan: "/contact",
   // De gele knop in de header, in plaats van de scorecard (Olivier, 1 december 2026).
   bmaiPoster: "/bmai#poster",
-  // Voorlopig: de workshopgids is er nog niet, dus naar het postergedeelte op de BMAI-pagina.
-  workshopGuide: "/bmai#poster",
+  // De downloadpagina van de BMAI workshop guide.
+  workshopGuide: "/bmai/workshop-guide",
   // "Plan a workshop" gaat naar het contactformulier.
   planWorkshop: "/contact",
   // De sectie over de workshopapp op de BMAI-pagina.

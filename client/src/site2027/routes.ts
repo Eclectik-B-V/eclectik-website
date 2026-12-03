@@ -8,7 +8,8 @@ export const SITE2027_PAGES = {
 } as const;
 
 // Bestaande pagina's die de testsite ook moet kunnen tonen, omdat knoppen ernaar wijzen,
-// plus de pagina's in de schil "standaard" zonder eigen navigatie (zoals Platform Services).
+// plus de pagina's in de schil "standaard" zonder eigen navigatie (zoals Platform Services
+// en de BMAI workshop guide).
 export const SITE2027_SHARED_ROUTES = [
   "/platform-services",
   "/contact",
@@ -20,6 +21,7 @@ export const SITE2027_SHARED_ROUTES = [
   "/about",
   "/sectors",
   "/customers",
+  "/bmai/workshop-guide",
   "/careers",
   "/events/zurich-2027",
   "/glint",
