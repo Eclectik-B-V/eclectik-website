@@ -19,6 +19,7 @@ import GlintSupport2027 from "./pages/GlintSupport2027";
 import WorkvivoSeer2027 from "./pages/WorkvivoSeer2027";
 import Sectors2027 from "./pages/Sectors2027";
 import AboutUs2027 from "./pages/AboutUs2027";
+import Customers2027 from "./pages/Customers2027";
 import NotFound2027 from "./pages/NotFound2027";
 import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
@@ -35,6 +36,7 @@ const SHARED: Record<(typeof SITE2027_SHARED_ROUTES)[number], ComponentType> = {
   "/workvivo": WorkvivoSeer2027,
   "/about": AboutUs2027,
   "/sectors": Sectors2027,
+  "/customers": Customers2027,
   "/careers": Careers,
   "/events/zurich-2027": EventZurich2026,
   "/glint": GlintValue,

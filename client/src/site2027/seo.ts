@@ -82,4 +82,10 @@ export const SEO = {
     omschrijving:
       "Eclectik is an independent AI transformation measurement specialist. Partners deliver the transformation; we prove whether it works.",
   },
+  customers: {
+    pad: "/customers",
+    titel: "Customers | Eclectik",
+    omschrijving:
+      "How Warburtons and a Fortune Global 500 staffing company used independent evidence on Viva Glint and Microsoft 365 Copilot.",
+  },
 } satisfies Record<string, PaginaSeo>;

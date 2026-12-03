@@ -19,6 +19,7 @@ export const SITE2027_SHARED_ROUTES = [
   "/workvivo",
   "/about",
   "/sectors",
+  "/customers",
   "/careers",
   "/events/zurich-2027",
   "/glint",

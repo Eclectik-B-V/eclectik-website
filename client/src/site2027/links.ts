@@ -15,6 +15,7 @@ export const LINKS = {
   benchmark: "/benchmark",
   about: "/about",
   sectors: "/sectors",
+  customers: "/customers",
   careers: "/careers",
   zurichEvent: "/events/zurich-2027",
   // "Start with a feasibility check" gaat naar het contactformulier (besluit Olivier).

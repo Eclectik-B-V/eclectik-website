@@ -156,6 +156,7 @@ export const FOOTER_COLUMNS = {
   ],
   company: [
     { label: "About us", href: LINKS.about },
+    { label: "Customers", href: LINKS.customers },
     { label: "Sectors", href: LINKS.sectors },
     { label: "Careers", href: LINKS.careers },
     { label: "Contact", href: LINKS.contact },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LINKS } from "./links";
-import { FOOTER_COLUMNS, NAVIGATION, TRACKS } from "./navigation";
+import { FOOTER_COLUMNS, HOOFDNAVIGATIE, NAVIGATION, TRACKS } from "./navigation";
 import { SITE2027_PAGES } from "./routes";
 
 const toegestaan = new Set<string>(Object.values(LINKS));
@@ -40,6 +40,11 @@ describe("navigatie", () => {
       const f = NAVIGATION[pagina as keyof typeof NAVIGATION].footer;
       expect(f.kind === "short" && f.tracks.includes(key)).toBe(false);
     }
+  });
+
+  it("Customers staat alleen in de footer, bij Company na About us", () => {
+    expect(FOOTER_COLUMNS.company.map((l) => l.label)).toEqual(["About us", "Customers", "Sectors", "Careers", "Contact"]);
+    expect(HOOFDNAVIGATIE.some((i) => i.href === LINKS.customers)).toBe(false);
   });
 
   it("geen em dash of en dash in de labels", () => {

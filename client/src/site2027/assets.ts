@@ -20,6 +20,7 @@ export const IMG = {
   portraitRoxanneLorimer: "/images/events/zurich-2026/roxanne-lorimer.jpg",
   pwcLogo: "/images/site2027/pwc-logo.png",
   seerLogoWhite: "/images/site2027/seer-logo-white.png",
+  warburtonsTruck: "/images/site2027/warburtons-truck.jpg",
   zurichVisual: "/images/site2027/zurich-visual.jpg",
   // Logo's en iconen van de contactpagina, dezelfde bestanden als op www (client/src/pages/Contact.tsx).
   brandComplianceLogo: "/images/brand-compliance-logo-final.png",
@@ -37,4 +38,14 @@ export const IMG = {
   onelakeIcon: "/images/onelake.png",
   dataFactoryIcon: "/images/data-factory.png",
   databasesIcon: "/images/databases.png",
+  // Klantlogo's van de pagina Customers, dezelfde bestanden als op de oude homepage.
+  clientAlexLee: "/images/clients/alex-lee.png",
+  clientEfta: "/images/clients/EFTA.png",
+  clientImc: "/images/clients/imc.png",
+  clientAlmirall: "/images/clients/Almirall.png",
+  clientTdIndustries: "/images/clients/TDIndustries.png",
+  clientWarburtons: "/images/clients/warburtons.png",
+  clientWestfalen: "/images/clients/westfalen.png",
+  clientBreitling: "/images/clients/breitling.png",
+  clientPepkor: "/images/clients/Pepkor.png",
 } as const;
