@@ -14,7 +14,7 @@ export default function WorkshopApp() {
         <div className="inline-block rounded-full bg-ec-yellow px-3.5 py-1.5 text-[15px] font-black text-ec-navy">
           {T.pil}
         </div>
-        <h2 className="mb-0 mt-5 max-w-[760px] break-words text-[44px] font-black leading-[1.1]">{T.kop}</h2>
+        <h2 className="mb-0 mt-5 max-w-[760px] break-words text-[34px] font-black leading-[1.1] md:text-[44px]">{T.kop}</h2>
         <p className="mb-0 mt-5 max-w-[720px] text-[19px] leading-[1.55] text-ec-on-dark">{T.intro}</p>
 
         <div className="relative mt-12 lg:pb-16">
@@ -28,6 +28,7 @@ export default function WorkshopApp() {
               className="block h-auto w-full"
             />
           </div>
+          <p className="mb-0 mt-5 text-sm text-ec-on-dark lg:pr-[300px]">{T.bijschrift}</p>
           <div
             className={`${KADER} mx-auto mt-8 w-full max-w-[260px] lg:absolute lg:bottom-0 lg:right-8 lg:mt-0 lg:w-[220px]`}
           >
@@ -41,7 +42,6 @@ export default function WorkshopApp() {
             />
           </div>
         </div>
-        <p className="mb-0 mt-5 text-sm text-ec-on-dark">{T.bijschrift}</p>
 
         <div className="mt-14 flex flex-wrap items-start gap-x-14 gap-y-10">
           <div className="grid min-w-0 flex-[1_1_380px] gap-7">
