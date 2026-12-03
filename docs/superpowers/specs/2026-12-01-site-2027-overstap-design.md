@@ -86,7 +86,7 @@ Status: **besloten** door Olivier, **voorstel** (Olivier heeft niet bezwaard, ge
 | `/measure-it`, `/steer-it`, `/prove-it` | Pagina's van B | Klaar |
 | `/bmai` | BMAI van B vervangt de huidige pagina | Besloten. Nieuwe knoppen en verkoop in project 2 |
 | `/platform-services` | Nieuwe pagina, opvolger van `/hrtechservices` | Besloten. Inhoud: zie open punten |
-| `/customers` | Nieuwe pagina, onder andere met Warburtons | Besloten. Inhoud: open |
+| `/customers` | Nieuwe pagina met Warburtons, een anonieme Copilot-case en negen klantlogo's | Besloten. Inhoud goedgekeurd op 3 december 2026, zie `docs/superpowers/plans/2026-12-03-customers.md` |
 | `/glint-support` | Blijft, met veel minder tekst | Besloten. Ingekorte tekst eerst ter goedkeuring |
 | `/workvivo` | Blijft, nieuwe stijl | Besloten |
 | `/contact` | Blijft, nieuwe stijl. Meta-omschrijving belooft nog een nieuwsbrief: aanpassen | Voorstel |
@@ -182,12 +182,12 @@ Een checklist, af te werken op één moment:
 Olivier levert inhoud aan met collega's. Wat niet op tijd is, gaat met de tussenoplossing uit "Wat de overstap tegenhoudt".
 
 1. Partnerlogo's en partnernamen van Microsoft en PwC: goedkeuring, of verbergen op www. Blokkeert de overstap.
-2. `/customers`: welke klanten, met naam of logo, en per klant een regel over het werk of alleen een logo. Toestemming per klant.
+2. `/customers`: besloten op 3 december 2026 (Warburtons met foto, Copilot-case anoniem, negen logo's).
 3. `/platform-services`: nieuwe tekst, of de tekst van `/hrtechservices`.
 4. `/about`: inhoudscontrole.
 5. `/glint-support`: goedkeuring van de ingekorte tekst.
 6. `/careers`: houden en herschrijven, of weg.
-7. Case studies: gaat de Copilot-ROI-case als inhoud naar `/customers`? (De pagina's zelf zijn al offline.)
+7. Case studies: de Copilot-ROI-case gaat anoniem naar `/customers` (besloten op 3 december 2026).
 8. `/events/amsterdam-2026/registrations`: nog nodig?
 9. Overige punten in `voorlopig.ts`: "We do not sell what we measure" en de plek van Platform Services in de navigatie.
 
