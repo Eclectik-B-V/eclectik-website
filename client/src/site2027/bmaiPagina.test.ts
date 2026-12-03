@@ -34,6 +34,6 @@ describe("BMAI-pagina", () => {
   });
 
   it("bevat geen em dash, en dash of euroteken", () => {
-    expect(JSON.stringify(WORKSHOP_APP)).not.toMatch(/[–—€]/);
+    expect(JSON.stringify(WORKSHOP_APP)).not.toMatch(/[\u2013\u2014\u20ac]/);
   });
 });
