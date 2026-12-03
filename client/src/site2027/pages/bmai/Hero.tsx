@@ -49,7 +49,7 @@ export default function Hero() {
               </svg>
             </SmartLink>
             <a
-              href={LINKS.workshopGuide}
+              href={LINKS.planWorkshop}
               className="rounded-[14px] border-2 border-ec-navy bg-white px-[26px] py-4 text-[17px] font-extrabold text-ec-navy no-underline hover:opacity-90"
             >
               Plan a workshop

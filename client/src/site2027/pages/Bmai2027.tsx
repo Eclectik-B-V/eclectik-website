@@ -3,6 +3,7 @@ import Shell2027 from "../components/Shell2027";
 import { Container, HANDWRITTEN } from "../components/ui";
 import Hero from "./bmai/Hero";
 import PosterForm from "./bmai/PosterForm";
+import WorkshopApp from "./bmai/WorkshopApp";
 import { Canvas, Luisteren, Starten, Vragen, Zitplaatsen } from "./bmai/Sections";
 
 // BMAI van ontwerp B, secties in de volgorde van de export.
@@ -14,6 +15,7 @@ export default function Bmai2027() {
       <Vragen />
       <Canvas />
       <Starten />
+      <WorkshopApp />
       <Zitplaatsen />
       <Luisteren />
 

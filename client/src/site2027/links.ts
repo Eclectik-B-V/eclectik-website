@@ -26,6 +26,10 @@ export const LINKS = {
   bmaiPoster: "/bmai#poster",
   // Voorlopig: de workshopgids is er nog niet, dus naar het postergedeelte op de BMAI-pagina.
   workshopGuide: "/bmai#poster",
+  // "Plan a workshop" gaat naar het contactformulier.
+  planWorkshop: "/contact",
+  // De sectie over de workshopapp op de BMAI-pagina.
+  bmaiApp: "/bmai#app",
   // Geen pagina maar het e-mailadres van de contactpagina.
   email: "mailto:info@eclectik.co",
 } as const;

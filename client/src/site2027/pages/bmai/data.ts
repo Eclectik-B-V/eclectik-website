@@ -73,7 +73,7 @@ export const STAPPEN = [
     tekst:
       "Work with Eclectik to map your AI initiatives, identify value opportunities, clarify ownership and agree on next steps.",
     knop: "Plan a workshop",
-    href: LINKS.workshopGuide,
+    href: LINKS.planWorkshop,
     kaart: "bg-ec-navy text-white shadow-[8px_8px_0_#ffc000]",
     pilKleur: "bg-ec-yellow text-ec-navy",
     tekstKleur: "text-ec-on-dark",
@@ -109,3 +109,40 @@ export const ZITPLAATSEN = [
       "A structured view of investment, expected outcomes and measurable value drivers, supporting better investment decisions.",
   },
 ];
+
+// De sectie over de BMAI-workshopapp.
+export const WORKSHOP_APP = {
+  pil: "Coming soon \u00b7 BMAI workshop app",
+  kop: "Run the workshop on screens instead of sticky notes",
+  intro:
+    "The BMAI workshop app takes the agenda from the workshop guide and runs it in the room. The facilitator puts the shared canvas on the big screen. Everyone else writes on their own laptop or phone, in silence, one idea per note.",
+  punten: [
+    {
+      titel: "Silent writing rounds",
+      tekst:
+        "Each step opens with a few minutes of silent writing, with questions for each role. Notes stay hidden until the facilitator shows them all at once.",
+    },
+    {
+      titel: "Notes land where they belong",
+      tekst:
+        "Every note appears in its band and step, in the colour of the writer's seat. Empty cells show up under Discuss first. The facilitator stacks duplicates and marks clashes.",
+    },
+    {
+      titel: "A result you can act on",
+      tekst:
+        "The session ends with an owner for each band, actions with owners and dates, the three riskiest assumptions and what to measure.",
+    },
+    {
+      titel: "Only your team can read it",
+      tekst: "Notes are encrypted in the browser before they are sent. Eclectik cannot read your workshop.",
+    },
+  ],
+  bijschrift: "Screens from the app, filled in with Kestrel Insurance, the fictional example in the workshop guide.",
+  alt: {
+    begeleider: "The facilitator's screen: the BMAI canvas with the group's notes",
+    deelnemer: "A participant writing a note on a phone",
+    resultaat: "The result screen with owners, actions, assumptions and measures",
+  },
+  knop: "Ask about early access",
+  regel: "The app is not available yet. Ask us if you want to run your first workshop with it.",
+};
