@@ -47,7 +47,7 @@ export default function BmaiGuide2027() {
             />
           </div>
           <div className="min-w-0">
-            <h2 className="m-0 break-words text-[32px] font-black leading-[1.1] md:text-[42px]">{BMAI_GUIDE.inhoudKop}</h2>
+            <h2 className="m-0 break-words text-[34px] font-black leading-[1.1] md:text-[44px]">{BMAI_GUIDE.inhoudKop}</h2>
             <div className="mt-8 grid gap-8">
               {BMAI_GUIDE.inhoud.map((b) => (
                 <div key={b.titel}>
@@ -75,7 +75,7 @@ export default function BmaiGuide2027() {
 
       <section className="bg-ec-sky py-20">
         <Container className="flex flex-wrap items-center justify-between gap-x-14 gap-y-7">
-          <h2 className="m-0 min-w-0 flex-[1_1_300px] break-words text-[28px] font-extrabold leading-[1.12] md:text-[40px]">
+          <h2 className="m-0 min-w-0 flex-[1_1_300px] break-words text-[34px] font-black leading-[1.1] md:text-[44px]">
             {BMAI_GUIDE.afsluiter}
           </h2>
           <div className="flex flex-wrap gap-3">

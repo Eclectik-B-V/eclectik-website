@@ -51,9 +51,9 @@ export const IMG = {
   clientBreitling: "/images/clients/breitling.png",
   clientPepkor: "/images/clients/Pepkor.png",
   // Schermen van de BMAI-workshopapp, lokaal gemaakt met het voorbeeld Kestrel Insurance uit de gids.
-  // Omslag van de BMAI workshop guide, pagina 1 van de pdf op 110 dpi.
-  bmaiGuideCover: "/images/site2027/bmai-guide-cover.jpg",
   bmaiAppBegeleider: "/images/site2027/bmai-app/begeleider.jpg",
   bmaiAppDeelnemer: "/images/site2027/bmai-app/deelnemer.jpg",
   bmaiAppResultaat: "/images/site2027/bmai-app/resultaat.jpg",
+  // Omslag van de BMAI workshop guide, pagina 1 van de pdf op 110 dpi.
+  bmaiGuideCover: "/images/site2027/bmai-guide-cover.jpg",
 } as const;
