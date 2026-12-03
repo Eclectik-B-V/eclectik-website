@@ -17,6 +17,15 @@ const normaliseer = (s: string) => {
   return t.replace(/\s+/g, " ").trim();
 };
 
+// Breedte en hoogte uit de kop van het bestand. Breitling en Pepkor zijn WebP met de extensie .png.
+const afmetingen = (b: Buffer): [number, number] => {
+  // PNG: IHDR-chunk, breedte op byte 16 en hoogte op byte 20.
+  if (b.toString("latin1", 1, 4) === "PNG") return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  // WebP met VP8X-kop: breedte min 1 en hoogte min 1 als 24-bits getallen op byte 24 en 27.
+  if (b.toString("latin1", 8, 16) === "WEBPVP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  throw new Error("onbekend beeldformaat");
+};
+
 const GLINT = normaliseer(readFileSync(new URL("../pages/GlintValue.tsx", import.meta.url), "utf8"));
 const PUBLIC = new URL("../../public", import.meta.url).pathname;
 
@@ -53,6 +62,17 @@ describe("customers", () => {
       "Breitling",
       "Pepkor",
     ]);
+  });
+
+  it.each(KLANTLOGOS)("logo $naam past met lucht in het vak van 2 bij 1", (l) => {
+    expect(l.breedte).toBeLessThanOrEqual(80);
+    // Hoogte als percentage van de vakhoogte: het vak is twee keer zo breed als hoog.
+    expect((l.breedte * 2) / l.verhouding).toBeLessThanOrEqual(70);
+  });
+
+  it.each(KLANTLOGOS)("bestand van $naam heeft de gemeten verhouding, zonder grote lege rand", (l) => {
+    const [breedte, hoogte] = afmetingen(readFileSync(`${PUBLIC}${l.src}`));
+    expect(Math.abs(breedte / hoogte / l.verhouding - 1)).toBeLessThan(0.06);
   });
 
   it("alle beelden bestaan onder client/public", () => {

@@ -2,8 +2,9 @@
 // bestaande pad, de rest staat in client/public/images/site2027/.
 export const IMG = {
   benchmark: "/images/site2027/benchmark.jpg",
-  eclectikLogoDark: "/images/eclectik-logo-dark.svg",
-  eclectikLogoWhite: "/images/eclectik-logo-white.svg",
+  // Het logo van www (SiteHeader, SiteFooter): de variant met de foto en dikkere cirkellijnen.
+  eclectikLogoDark: "/images/eclectik-logo-dark-photo.svg",
+  eclectikLogoWhite: "/images/eclectik-logo-white-photo.svg",
   glintLogoWhite: "/images/site2027/glint-logo-white.png",
   heroMeasure: "/images/site2027/hero-measure-duotone.jpg",
   heroProve: "/images/site2027/hero-prove-duotone.jpg",
@@ -38,9 +39,10 @@ export const IMG = {
   onelakeIcon: "/images/onelake.png",
   dataFactoryIcon: "/images/data-factory.png",
   databasesIcon: "/images/databases.png",
-  // Klantlogo's van de pagina Customers, dezelfde bestanden als op de oude homepage.
-  clientAlexLee: "/images/clients/alex-lee.png",
-  clientEfta: "/images/clients/EFTA.png",
+  // Klantlogo's van de pagina Customers, dezelfde bestanden als op de oude homepage. Alex Lee en
+  // EFTA zijn kopieën zonder de lege rand van het origineel, zodat ze even groot kunnen ogen.
+  clientAlexLee: "/images/site2027/klanten/alex-lee.png",
+  clientEfta: "/images/site2027/klanten/efta.png",
   clientImc: "/images/clients/imc.png",
   clientAlmirall: "/images/clients/Almirall.png",
   clientTdIndustries: "/images/clients/TDIndustries.png",

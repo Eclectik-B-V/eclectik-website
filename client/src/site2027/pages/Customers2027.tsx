@@ -180,12 +180,14 @@ export default function Customers2027() {
           </h2>
           <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 lg:grid-cols-5">
             {KLANTLOGOS.map((l) => (
-              <li key={l.naam} className="flex h-[110px] items-center justify-center rounded-xl border border-ec-line-3 p-5">
+              <li key={l.naam} className="flex aspect-[2/1] items-center justify-center rounded-xl border border-ec-line-3">
+                {/* Breedte als percentage van het vak, zie KLANTLOGOS: zo oogt elk logo even groot. */}
                 <img
                   src={l.src}
                   alt={l.naam}
                   loading="lazy"
-                  className={`w-auto max-w-full object-contain opacity-70 grayscale ${l.groter ? "max-h-[72px]" : "max-h-[52px]"}`}
+                  style={{ width: `${l.breedte}%` }}
+                  className="h-auto opacity-70 grayscale"
                 />
               </li>
             ))}

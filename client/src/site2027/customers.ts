@@ -89,18 +89,34 @@ export const COPILOT = {
   link: "How we measure this: Prove it",
 };
 
-// Volgorde van het ontwerp. Breitling staat iets groter, zoals op de oude homepage.
-export const KLANTLOGOS = [
-  { naam: "Alex Lee", src: IMG.clientAlexLee },
-  { naam: "EFTA", src: IMG.clientEfta },
-  { naam: "IMC", src: IMG.clientImc },
-  { naam: "Almirall", src: IMG.clientAlmirall },
-  { naam: "TD Industries", src: IMG.clientTdIndustries },
-  { naam: "Warburtons", src: IMG.clientWarburtons },
-  { naam: "Westfalen", src: IMG.clientWestfalen },
-  { naam: "Breitling", src: IMG.clientBreitling, groter: true },
-  { naam: "Pepkor", src: IMG.clientPepkor },
+// Gemeten aan het zichtbare deel van elk bestand (3 december 2026), lege rand niet meegeteld.
+// verhouding: breedte gedeeld door hoogte. dichtheid: welk deel van dat vlak gevuld is.
+const LOGO_METING = [
+  { naam: "Alex Lee", src: IMG.clientAlexLee, verhouding: 1.2, dichtheid: 0.34 },
+  { naam: "EFTA", src: IMG.clientEfta, verhouding: 1.59, dichtheid: 0.4 },
+  { naam: "IMC", src: IMG.clientImc, verhouding: 5.42, dichtheid: 0.53 },
+  { naam: "Almirall", src: IMG.clientAlmirall, verhouding: 2.76, dichtheid: 0.21 },
+  { naam: "TD Industries", src: IMG.clientTdIndustries, verhouding: 1.49, dichtheid: 0.54 },
+  { naam: "Warburtons", src: IMG.clientWarburtons, verhouding: 4, dichtheid: 0.48 },
+  { naam: "Westfalen", src: IMG.clientWestfalen, verhouding: 4, dichtheid: 0.28 },
+  { naam: "Breitling", src: IMG.clientBreitling, verhouding: 2.58, dichtheid: 0.17 },
+  { naam: "Pepkor", src: IMG.clientPepkor, verhouding: 5.54, dichtheid: 0.55 },
 ];
+
+// Optisch even groot: in een referentievak van 200 bij 100 krijgt elk logo hetzelfde oppervlak,
+// zodat een smal woordmerk en een bijna vierkant beeldmerk even zwaar wegen. Een dun lijnlogo
+// oogt lichter dan een vol woordmerk, dus de maat schuift mee met de dichtheid (vierdemachtswortel,
+// een milde correctie). De breedte is een percentage van het vak, zodat de verhoudingen op elke
+// schermbreedte gelijk blijven.
+const VAK_BREEDTE = 200;
+const LOGO_OPPERVLAK = 4600;
+const GEMIDDELDE_DICHTHEID = LOGO_METING.reduce((som, l) => som + l.dichtheid, 0) / LOGO_METING.length;
+
+// Volgorde van de oude homepage.
+export const KLANTLOGOS = LOGO_METING.map(({ naam, src, verhouding, dichtheid }) => {
+  const breedtePx = Math.sqrt(LOGO_OPPERVLAK * verhouding) * (GEMIDDELDE_DICHTHEID / dichtheid) ** 0.25;
+  return { naam, src, verhouding, breedte: Math.round((breedtePx / VAK_BREEDTE) * 1000) / 10 };
+});
 
 export const CUSTOMERS_AFSLUITER = {
   titel: "What would you want to know about your own programme?",
