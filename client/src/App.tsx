@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { initAttribution } from "@/lib/tracking";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -49,10 +49,12 @@ import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
 import { isNieuweSite, isSite2027 } from "@/site2027/host";
+import { startReviewToegang } from "@/site2027/review/toegang";
 
 // Lazy, zodat de testsite niet in de bundle van www zit. Alleen host.ts (hierboven) is een
 // statische import uit site2027.
 const Router2027 = lazy(() => import("@/site2027/Router2027"));
+const ReviewLayer = lazy(() => import("@/site2027/review/ReviewLayer"));
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -140,6 +142,8 @@ function Router() {
 
 function App() {
   const [location] = useLocation();
+  // Reviewlaag: alleen op de testsite en alleen met een bewaarde reviewcode.
+  const [review] = useState(() => isSite2027() && startReviewToegang());
 
   // De tokenpagina's onder /s/ krijgen geen cookiebanner en geen LinkedIn
   // Insight Tag. De banner zou een pagina die in tien seconden af moet zijn
@@ -187,6 +191,11 @@ function App() {
               </Suspense>
             ) : (
               <Router />
+            )}
+            {review && (
+              <Suspense fallback={null}>
+                <ReviewLayer />
+              </Suspense>
             )}
           </TooltipProvider>
         </ConsentProvider>
