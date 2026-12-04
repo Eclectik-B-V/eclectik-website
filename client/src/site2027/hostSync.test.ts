@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 import { SITE2027_HOSTS } from "./host";
 
 // De hostlijst staat op drie plekken: host.ts, de twee inline scripts in client/index.html
-// en de twee headerregels in vercel.json. Deze test houdt ze gelijk.
+// en de twee headerregels in vercel.json. Deze test houdt ze gelijk. De vierde plek, de korte
+// reviewlink in api/review-start.ts met zijn rewrites, wordt bewaakt in api/review-start.test.ts.
 const root = resolve(__dirname, "../../..");
 const html = readFileSync(resolve(root, "client/index.html"), "utf8");
 const vercel = JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")) as {

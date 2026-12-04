@@ -252,6 +252,16 @@
   ],
   "rewrites": [
     {
+      "source": "/review",
+      "has": [{ "type": "host", "value": "2027.eclectik.co" }],
+      "destination": "/api/review-start"
+    },
+    {
+      "source": "/review",
+      "has": [{ "type": "host", "value": "www.2027.eclectik.co" }],
+      "destination": "/api/review-start"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
