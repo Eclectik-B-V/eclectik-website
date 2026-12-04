@@ -1,4 +1,4 @@
-// De reviewlaag op de testsite: balk, naam kiezen, plaatsen, bolletjes en notitiekaart.
+// De reviewlaag op de testsite: balk, naam kiezen, plaatsen, bolletjes, notitiekaart en paneel.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "wouter";
@@ -6,10 +6,13 @@ import { AUTHOR_COLORS, normalizePage, type ReviewAnchor, type ReviewAuthor, typ
 import { leesCode } from "./toegang";
 import { bewaarNaam, leesNaam } from "./naam";
 import { maakClient } from "./client";
-import { STANDAARD_FILTER, nummers, type Filter } from "./lijst";
-import { maakAnker } from "./plek";
+import { STANDAARD_FILTER, filterNotes, nummers, type Filter } from "./lijst";
+import { maakAnker, type Vondst } from "./plek";
 import { useNotities } from "./useNotities";
 import { useHerberekening } from "./useHerberekening";
+import { useGaNaarPlek } from "./useGaNaarPlek";
+import Grens from "./Grens";
+import Paneel from "./Paneel";
 import NaamKiezer from "./NaamKiezer";
 import Plaatsmodus from "./Plaatsmodus";
 import NotitiePopup from "./NotitiePopup";
@@ -22,20 +25,20 @@ type Popup =
   | { soort: "aanpassen"; id: string; punt: Punt };
 type Kaart = { id: string; staat: Gekozen["staat"]; punt: Punt };
 
-export default function ReviewLayer() {
+function ReviewLaag() {
   const client = useMemo(() => maakClient(leesCode()!), []);
-  const { notes, maak, wijzig, verwijder } = useNotities(client);
+  const { notes, fout, bijgewerkt, vernieuw, maak, wijzig, verwijder } = useNotities(client);
   const herberekening = useHerberekening();
-  const pagina = normalizePage(useLocation()[0]);
+  const [locatie, navigeer] = useLocation();
+  const pagina = normalizePage(locatie);
 
   const [naam, setNaam] = useState<ReviewAuthor | null>(leesNaam);
   const [kiezerOpen, setKiezerOpen] = useState(false);
   const [plaatsen, setPlaatsen] = useState(false);
   const [popup, setPopup] = useState<Popup | null>(null);
   const [kaart, setKaart] = useState<Kaart | null>(null);
-  // Task 5 (zijpaneel) zet filter en focusId.
-  const [filter] = useState<Filter>(STANDAARD_FILTER);
-  const [focusId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>(STANDAARD_FILTER);
+  const [paneelOpen, setPaneelOpen] = useState(false);
 
   const stopPlaatsen = useCallback(() => setPlaatsen(false), []);
   const sluitKaart = useCallback(() => setKaart(null), []);
@@ -53,6 +56,24 @@ export default function ReviewLayer() {
     [pagina],
   );
 
+  const openKaart = useCallback(
+    (id: string, staat: Vondst["staat"], punt: Punt) => {
+      setPopup(null);
+      setKaart({ id, staat, punt });
+      // Op een smal scherm ligt het paneel over de pagina.
+      if (window.innerWidth < 768) setPaneelOpen(false);
+    },
+    [],
+  );
+  const { focusId, gaNaar } = useGaNaarPlek({
+    notes,
+    pagina,
+    herberekening,
+    kaartId: kaart?.id ?? null,
+    navigeer,
+    onKaart: openKaart,
+  });
+
   // Bij een andere pagina horen popup en kaart niet meer bij wat er staat.
   useEffect(() => {
     setPopup(null);
@@ -68,6 +89,10 @@ export default function ReviewLayer() {
   const kaartNote = kaart ? notes.find((n) => n.id === kaart.id) : undefined;
   const aanpasNote: ReviewNote | undefined = popup?.soort === "aanpassen" ? notes.find((n) => n.id === popup.id) : undefined;
   const nummer = useMemo(() => nummers(notes), [notes]);
+  const aantalOpen = useMemo(
+    () => filterNotes(notes, { bereik: "pagina", naam: "iedereen", status: "open" }, pagina).length,
+    [notes, pagina],
+  );
 
   return createPortal(
     <>
@@ -85,7 +110,10 @@ export default function ReviewLayer() {
 
       <div
         data-review-ui
-        className="fixed bottom-4 right-4 z-[1000] flex items-center gap-2 rounded-full bg-white p-1.5 font-brand text-ec-navy shadow-xl"
+        className={
+          "fixed bottom-4 right-4 z-[1000] flex items-center gap-2 rounded-full bg-white p-1.5 font-brand text-ec-navy shadow-xl" +
+          (paneelOpen ? " md:right-[416px]" : "")
+        }
       >
         <button
           type="button"
@@ -94,6 +122,14 @@ export default function ReviewLayer() {
         >
           {naam && <span className="h-3 w-3 rounded-full" style={{ backgroundColor: AUTHOR_COLORS[naam] }} />}
           {naam ?? "Kies naam"}
+        </button>
+        <button
+          type="button"
+          aria-expanded={paneelOpen}
+          onClick={() => setPaneelOpen((o) => !o)}
+          className="rounded-full px-3 py-2 text-sm font-medium hover:bg-black/5"
+        >
+          Notities ({aantalOpen})
         </button>
         <button
           type="button"
@@ -108,6 +144,40 @@ export default function ReviewLayer() {
           Notitie plaatsen
         </button>
       </div>
+
+      {paneelOpen && (
+        <Paneel
+          notes={notes}
+          filter={filter}
+          onFilter={setFilter}
+          pagina={pagina}
+          nummer={nummer}
+          naam={naam}
+          fout={fout}
+          bijgewerkt={bijgewerkt}
+          herberekening={herberekening}
+          onVernieuw={vernieuw}
+          onSluit={() => setPaneelOpen(false)}
+          onGaNaar={(note) => {
+            gaNaar(note);
+            if (window.innerWidth < 768) setPaneelOpen(false);
+          }}
+          onStatus={async (note) => {
+            if (!naam) return;
+            await wijzig({ id: note.id, author: naam, status: note.status === "open" ? "verwerkt" : "open" });
+          }}
+          onAanpassen={(note, punt) => {
+            setKaart(null);
+            setPopup({ soort: "aanpassen", id: note.id, punt });
+            if (window.innerWidth < 768) setPaneelOpen(false);
+          }}
+          onWeghalen={async (note) => {
+            if (!naam) return;
+            await verwijder({ id: note.id, author: naam });
+          }}
+          onNaamWisselen={() => setKiezerOpen(true)}
+        />
+      )}
 
       {(naam === null || kiezerOpen) && (
         <NaamKiezer huidig={naam} onKies={kiesNaam} onAnnuleer={() => setKiezerOpen(false)} />
@@ -174,5 +244,13 @@ export default function ReviewLayer() {
       )}
     </>,
     document.body,
+  );
+}
+
+export default function ReviewLayer() {
+  return (
+    <Grens>
+      <ReviewLaag />
+    </Grens>
   );
 }
