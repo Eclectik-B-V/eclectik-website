@@ -56,10 +56,12 @@ export default function NotitieKaart({
     try {
       await actie();
     } catch {
-      if (weg.current) return;
-      setFout(true);
-      setBezig(false);
-      setBevestig(false);
+      if (!weg.current) {
+        setFout(true);
+        setBevestig(false);
+      }
+    } finally {
+      if (!weg.current) setBezig(false);
     }
   }
 

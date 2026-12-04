@@ -41,7 +41,7 @@ export default function Zwevend({
 
   const stijl = smal
     ? undefined
-    : { left: pos?.left ?? 0, top: pos?.top ?? 0, width: BREEDTE, visibility: pos ? ("visible" as const) : ("hidden" as const) };
+    : { left: pos?.left ?? 0, top: pos?.top ?? 0, width: BREEDTE, opacity: pos ? 1 : 0 };
 
   return (
     <div

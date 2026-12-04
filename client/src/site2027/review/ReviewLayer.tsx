@@ -1,8 +1,8 @@
 // De reviewlaag op de testsite: balk, naam kiezen, plaatsen, bolletjes en notitiekaart.
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "wouter";
-import { AUTHOR_COLORS, normalizePage, type ReviewAuthor, type ReviewNote } from "@shared/reviewNotes";
+import { AUTHOR_COLORS, normalizePage, type ReviewAnchor, type ReviewAuthor, type ReviewNote } from "@shared/reviewNotes";
 import { leesCode } from "./toegang";
 import { bewaarNaam, leesNaam } from "./naam";
 import { maakClient } from "./client";
@@ -18,7 +18,7 @@ import Bolletjes, { type Gekozen } from "./Bolletjes";
 
 type Punt = { x: number; y: number };
 type Popup =
-  | { soort: "nieuw"; doel: Element; klik: { clientX: number; clientY: number } }
+  | { soort: "nieuw"; anker: ReviewAnchor; pagina: string; punt: Punt }
   | { soort: "aanpassen"; id: string; punt: Punt };
 type Kaart = { id: string; staat: Gekozen["staat"]; punt: Punt };
 
@@ -39,10 +39,25 @@ export default function ReviewLayer() {
 
   const stopPlaatsen = useCallback(() => setPlaatsen(false), []);
   const sluitKaart = useCallback(() => setKaart(null), []);
-  const kiesDoelVoorNotitie = useCallback((doel: Element, klik: { clientX: number; clientY: number }) => {
-    setPlaatsen(false);
-    setPopup({ soort: "nieuw", doel, klik });
-  }, []);
+  // Het anker en de pagina liggen vast op het moment van klikken.
+  const kiesDoelVoorNotitie = useCallback(
+    (doel: Element, klik: { clientX: number; clientY: number }) => {
+      setPlaatsen(false);
+      setPopup({
+        soort: "nieuw",
+        anker: maakAnker(doel, klik, window.innerWidth),
+        pagina,
+        punt: { x: klik.clientX, y: klik.clientY },
+      });
+    },
+    [pagina],
+  );
+
+  // Bij een andere pagina horen popup en kaart niet meer bij wat er staat.
+  useEffect(() => {
+    setPopup(null);
+    setKaart(null);
+  }, [pagina]);
 
   const kiesNaam = (gekozen: ReviewAuthor) => {
     bewaarNaam(gekozen);
@@ -105,16 +120,11 @@ export default function ReviewLayer() {
       {popup?.soort === "nieuw" && naam && (
         <NotitiePopup
           naam={naam}
-          tag={popup.doel.tagName.toLowerCase()}
-          snippet={maakAnker(popup.doel, popup.klik, window.innerWidth).snippet}
-          punt={{ x: popup.klik.clientX, y: popup.klik.clientY }}
+          tag={popup.anker.tag}
+          snippet={popup.anker.snippet}
+          punt={popup.punt}
           onBewaar={async (text) => {
-            await maak({
-              page: pagina,
-              author: naam,
-              text,
-              anchor: maakAnker(popup.doel, popup.klik, window.innerWidth),
-            });
+            await maak({ page: popup.pagina, author: naam, text, anchor: popup.anker });
             setPopup(null);
           }}
           onSluit={() => setPopup(null)}
@@ -149,6 +159,7 @@ export default function ReviewLayer() {
               author: naam,
               status: kaartNote.status === "open" ? "verwerkt" : "open",
             });
+            setKaart(null);
           }}
           onAanpassen={() => {
             setPopup({ soort: "aanpassen", id: kaartNote.id, punt: kaart.punt });

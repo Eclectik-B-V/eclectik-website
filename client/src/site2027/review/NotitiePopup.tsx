@@ -27,12 +27,22 @@ export default function NotitiePopup({
   const veld = useRef<HTMLTextAreaElement>(null);
   const weg = useRef(false);
 
+  // Zwevend is voor het meten onzichtbaar via opacity (niet visibility), dus focus werkt direct.
   useEffect(() => {
     veld.current?.focus();
     return () => {
       weg.current = true;
     };
   }, []);
+
+  // Esc op documentniveau, zodat het ook werkt als de focus op een knop staat.
+  useEffect(() => {
+    const bijToets = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onSluit();
+    };
+    document.addEventListener("keydown", bijToets);
+    return () => document.removeEventListener("keydown", bijToets);
+  }, [onSluit]);
 
   const kanBewaren = tekst.trim() !== "" && !bezig;
 
@@ -69,10 +79,7 @@ export default function NotitiePopup({
         value={tekst}
         onChange={(e) => setTekst(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            e.preventDefault();
-            onSluit();
-          } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
             void bewaar();
           }
