@@ -17,17 +17,19 @@ type Opties = {
   onKaart: (id: string, staat: Vondst["staat"], punt: { x: number; y: number }) => void;
 };
 
+type Fase = "zoeken" | "scrollen" | "open";
+
 export function useGaNaarPlek({ notes, pagina, herberekening, kaartId, navigeer, onKaart }: Opties) {
-  const [focusId, setFocusId] = useState<string | null>(null);
-  const gevonden = useRef(false);
-  const geopend = useRef(false);
+  // Elk verzoek krijgt een nieuw nummer, zodat een herhaling de effecten opnieuw start.
+  const [verzoek, setVerzoek] = useState<{ id: string; n: number } | null>(null);
+  const fase = useRef<Fase>("zoeken");
   const opruim = useRef<(() => void) | null>(null);
+  const focusId = verzoek?.id ?? null;
 
   const gaNaar = useCallback(
     (note: ReviewNote) => {
-      gevonden.current = false;
-      geopend.current = false;
-      setFocusId(note.id);
+      fase.current = "zoeken";
+      setVerzoek((vorig) => ({ id: note.id, n: (vorig?.n ?? 0) + 1 }));
       if (note.page !== pagina) navigeer(note.page);
     },
     [pagina, navigeer],
@@ -35,25 +37,25 @@ export function useGaNaarPlek({ notes, pagina, herberekening, kaartId, navigeer,
 
   // Geen vondst binnen twee seconden: melden en de focus loslaten.
   useEffect(() => {
-    if (!focusId) return;
+    if (!verzoek) return;
     const t = window.setTimeout(() => {
-      if (gevonden.current) return;
+      if (fase.current !== "zoeken") return;
       toast("De plek van deze notitie is niet meer te vinden.");
-      setFocusId(null);
+      setVerzoek(null);
     }, ZOEKTIJD_MS);
     return () => window.clearTimeout(t);
-  }, [focusId]);
+  }, [verzoek]);
 
   // Zodra het bolletje een positie heeft: scrollen en de kaart openen.
   useEffect(() => {
-    if (!focusId || gevonden.current) return;
-    const note = notes.find((n) => n.id === focusId);
+    if (!verzoek || fase.current !== "zoeken") return;
+    const note = notes.find((n) => n.id === verzoek.id);
     const root = document.getElementById("root");
     if (!note || note.page !== pagina || !root) return;
     const vondst = vindElement(root, note.anchor);
     if (!vondst || !pinPositie(vondst.el, note.anchor, { x: window.scrollX, y: window.scrollY })) return;
 
-    gevonden.current = true;
+    fase.current = "scrollen";
     vondst.el.scrollIntoView({ block: "center", behavior: "smooth" });
     let klaar = false;
     const open = () => {
@@ -61,8 +63,11 @@ export function useGaNaarPlek({ notes, pagina, herberekening, kaartId, navigeer,
       klaar = true;
       // Na het scrollen staat het element ergens anders: opnieuw meten.
       const pos = pinPositie(vondst.el, note.anchor, { x: window.scrollX, y: window.scrollY });
-      if (!pos) return;
-      geopend.current = true;
+      if (!pos) {
+        setVerzoek(null);
+        return;
+      }
+      fase.current = "open";
       onKaart(note.id, vondst.staat, { x: pos.left - window.scrollX, y: pos.top - window.scrollY });
     };
     const t = window.setTimeout(open, SCROLL_MS);
@@ -72,24 +77,27 @@ export function useGaNaarPlek({ notes, pagina, herberekening, kaartId, navigeer,
       window.clearTimeout(t);
       window.removeEventListener("scrollend", open);
     };
-  }, [focusId, notes, pagina, herberekening, onKaart]);
+  }, [verzoek, notes, pagina, herberekening, onKaart]);
 
-  // Wacht- en scrolltimers horen bij één focus, niet bij elke herberekening.
+  // Lopende scrollwacht stopt bij een nieuw verzoek of andere pagina. Midden in het
+  // scrollen van pagina wisselen laat geen kaart achter, dus ook geen focus.
   useEffect(
     () => () => {
-      opruim.current?.();
+      if (!opruim.current) return;
+      opruim.current();
       opruim.current = null;
+      if (fase.current === "scrollen") setVerzoek(null);
     },
-    [focusId],
+    [verzoek, pagina],
   );
 
   // De focus eindigt als de kaart is gesloten of een ander bolletje is gekozen.
   useEffect(() => {
-    if (geopend.current && focusId && kaartId !== focusId) {
-      geopend.current = false;
-      setFocusId(null);
+    if (fase.current === "open" && verzoek && kaartId !== verzoek.id) {
+      fase.current = "zoeken";
+      setVerzoek(null);
     }
-  }, [kaartId, focusId]);
+  }, [kaartId, verzoek]);
 
   return { focusId, gaNaar };
 }
