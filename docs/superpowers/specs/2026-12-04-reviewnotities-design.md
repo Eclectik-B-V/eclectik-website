@@ -45,7 +45,7 @@ Een notitielaag op de testsite. Wie de reviewlink opent, kiest een naam, klikt o
 
 **Plek van een notitie.** Een notitie hoort bij een element. Bewaard worden: het pad van de pagina, een CSS-pad naar het element, het soort element, de eerste 160 tekens van de tekst, de klikpositie binnen het element (0 tot 1) en de schermbreedte. Bij het tonen zoekt de laag eerst op het pad, daarna op de tekst. Is de tekst sindsdien aangepast, dan staat dat erbij. Is het element weg of op deze schermbreedte verborgen, dan staat de notitie alleen in de lijst.
 
-**Opslag.** Een afgeschermde Vercel Blob-opslag `eclectik-review-notes` (Frankfurt), gekoppeld aan het project eclectik-website voor productie. Alle notities staan in een bestand `review/notes.json`. Schrijven gaat als lezen, wijzigen, terugschrijven met de ETag als voorwaarde, en opnieuw proberen bij een botsing.
+**Opslag.** Een afgeschermde Vercel Blob-opslag `eclectik-review-notes` (Frankfurt), gekoppeld aan het project eclectik-website voor productie. Alle notities staan in een bestand `review/notes.json`. Schrijven gaat als lezen, wijzigen, terugschrijven met de ETag als voorwaarde, en opnieuw proberen bij een botsing. De ETag komt uit de Blob-API (`head`), niet uit de download: boven ongeveer 1 KB levert de CDN het bestand gecomprimeerd en is de ETag-header van de download een zwakke (`W/"..."`), die de voorwaardelijke schrijfactie nooit accepteert. Dat gaf op 4 en 5 december 2026 bij elke bewaarpoging een 503 (hersteld in 52a1bce).
 
 **Server.** Een endpoint, `api/review-notes.ts`. GET geeft alle notities. POST met `action` `create`, `update` of `delete` wijzigt. Tekst aanpassen en weghalen kan alleen met de naam van de schrijver; de status wijzigen kan iedereen.
 
