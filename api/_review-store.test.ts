@@ -34,7 +34,6 @@ beforeEach(() => {
   put.mockReset();
   // By default the file exists and the Blob API knows it as "e1".
   head.mockResolvedValue({ etag: "e1", size: 2 });
-  vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
 describe("blobStore.read", () => {
