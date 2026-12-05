@@ -154,6 +154,16 @@ describe("review-notes handler", () => {
     expect(r.status).toBe(503);
     expect(r.body).toEqual({ error: "Busy, try again" });
     expect(store.write).toHaveBeenCalledTimes(MAX_ATTEMPTS);
+    // A run of refusals must show up in the logs: it was invisible in December 2026.
+    expect(con.errorSpy).toHaveBeenCalledWith(expect.stringContaining("write refused"));
+  });
+
+  it("does not log an error when a collision is solved by a retry", async () => {
+    const { post, state } = setup();
+    state.collisions = 2;
+    const r = await post({ action: "create", note: NEW_NOTE });
+    expect(r.status).toBe(200);
+    expect(con.errorSpy).not.toHaveBeenCalled();
   });
 
   it("answers 502 when the store throws", async () => {

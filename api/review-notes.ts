@@ -79,6 +79,9 @@ export function createHandler(
             : res.status(200).json({ note: result.note });
         }
       }
+      // Real collisions are rare with three reviewers. A run of them means the
+      // conditional write itself is broken, so make it visible in the logs.
+      console.error(`Review notes: write refused ${MAX_ATTEMPTS} times in a row`);
       return res.status(503).json({ error: "Busy, try again" });
     } catch (err) {
       console.error("Review notes storage error:", err);
