@@ -19,7 +19,7 @@ Originally built in **Manus AI**. Fully migrated to **Vercel + Resend** with
 no remaining dependency on Manus.
 
 - **Repo**: `github.com/olivier-arnolds/eclectik-website` (branch `main`)
-- **Local**: `~/Desktop/eclectik-website`
+- **Local**: `~/Projects/eclectik-website`
 - **Live**: https://www.eclectik.co (apex `eclectik.co` 308-redirects to `www`)
 - **Hosting**: Vercel (auto-deploys from `origin/main`)
 - **Old Manus repo** (do not touch): `github.com/olivier-arnolds/rewire-inspired-site`
@@ -173,7 +173,7 @@ Recommended" notice is non-blocking (optimization suggestion only).
 ## 10. Quick start for a new session
 
 ```bash
-cd ~/Desktop/eclectik-website
+cd ~/Projects/eclectik-website
 pnpm install          # if node_modules missing/stale
 pnpm dev              # http://localhost:5173
 pnpm build            # production build sanity check
