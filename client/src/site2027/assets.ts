@@ -12,7 +12,8 @@ export const IMG = {
   illustrationTable: "/images/site2027/illustration-table.svg",
   // De denker bij de drie vragen is sinds 9 december 2026 een bestuurder in colbert.
   illustrationThinking: "/images/site2027/illustration-executive.svg",
-  illustrationWall: "/images/site2027/illustration-wall.svg",
+  // Opnieuw getekend op 9 december 2026: drie volwassenen in zakelijke kleding bij de poster.
+  illustrationWall: "/images/site2027/illustration-session.svg",
   microsoftLogo: "/images/site2027/microsoft-logo.png",
   portraitKirstenBarker: "/images/site2027/portrait-kirsten-barker.jpg",
   portraitManishGoel: "/images/events/zurich-2026/manish-goel.jpg",
