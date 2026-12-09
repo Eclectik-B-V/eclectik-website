@@ -29,6 +29,11 @@ describe("BMAI-pagina", () => {
     const hero = readFileSync(new URL("./pages/bmai/Hero.tsx", import.meta.url), "utf8");
     expect(hero).toContain("LINKS.planWorkshop");
     expect(hero).not.toContain("LINKS.workshopGuide");
+    // Overal dezelfde woorden voor de begeleide workshop: "Request a workshop" (Olivier, 9 december 2026).
+    const guide = readFileSync(new URL("./pages/BmaiGuide2027.tsx", import.meta.url), "utf8");
+    expect(STAPPEN[2].knop).toBe("Request a workshop");
+    expect(hero).toContain("Request a workshop");
+    expect(hero + guide).not.toContain("Plan a workshop");
   });
 
   it("heeft vier punten over de workshopapp in vaste volgorde", () => {

@@ -26,7 +26,7 @@ export const LINKS = {
   bmaiPoster: "/bmai#poster",
   // De downloadpagina van de BMAI workshop guide.
   workshopGuide: "/bmai/workshop-guide",
-  // "Plan a workshop" gaat naar het contactformulier.
+  // "Request a workshop" gaat naar het contactformulier.
   planWorkshop: "/contact",
   // De sectie over de workshopapp op de BMAI-pagina.
   bmaiApp: "/bmai#app",

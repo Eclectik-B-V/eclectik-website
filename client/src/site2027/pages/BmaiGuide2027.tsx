@@ -14,7 +14,7 @@ const PLEK = "bmai-guide";
 const MEER = [
   { label: "Get the canvas", href: LINKS.bmaiPoster },
   { label: "See the workshop app", href: LINKS.bmaiApp },
-  { label: "Plan a workshop with us", href: LINKS.planWorkshop },
+  { label: "Request a workshop with us", href: LINKS.planWorkshop },
 ] as const;
 
 export default function BmaiGuide2027() {

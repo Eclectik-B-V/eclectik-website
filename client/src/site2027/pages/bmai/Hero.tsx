@@ -53,7 +53,7 @@ export default function Hero() {
               href={LINKS.planWorkshop}
               className={`rounded-[14px] border-2 border-ec-navy bg-white px-[26px] py-4 text-[17px] font-extrabold text-ec-navy no-underline hover:opacity-90 ${SCHADUW}`}
             >
-              Plan a workshop
+              Request a workshop
             </a>
           </div>
           <div className="flex items-center gap-2.5">
