@@ -71,21 +71,30 @@ export function Eyebrow({
 
 // Kop van een gedeelde pagina: crème band met eyebrow, h1 in de maat van de BMAI-hero en optionele introtekst.
 // Met titleClassName vervangt de pagina de standaardmaat van de h1 (bijvoorbeeld kleiner op een telefoon).
+// Met background en eyebrowTone wijkt een pagina af van het crème met rood, zoals de BMAI-guide op brown paper.
 export function PageIntro({
   eyebrow,
   title,
   titleClassName = "text-[clamp(42px,5.6vw,72px)]",
+  background = "bg-ec-cream",
+  eyebrowTone = "red",
   children,
 }: {
   eyebrow?: string;
   title: ReactNode;
   titleClassName?: string;
+  background?: string;
+  eyebrowTone?: keyof typeof EYEBROW_TONE;
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-ec-cream py-[88px] text-ec-navy">
+    <section className={cx(background, "py-[88px] text-ec-navy")}>
       <Container>
-        {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
+        {eyebrow && (
+          <Eyebrow className="mb-4" tone={eyebrowTone} weight={eyebrowTone === "navy" ? "extrabold" : "bold"}>
+            {eyebrow}
+          </Eyebrow>
+        )}
         <h1 className={cx("m-0 break-words font-black leading-[1.04] tracking-[-1.5px]", titleClassName)}>{title}</h1>
         {children && <div className="mt-6 max-w-[720px] text-lg leading-relaxed">{children}</div>}
       </Container>

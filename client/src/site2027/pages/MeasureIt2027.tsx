@@ -4,6 +4,7 @@ import Shell2027 from "../components/Shell2027";
 import { Container, Eyebrow, HANDWRITTEN, Pill, SmartLink } from "../components/ui";
 import { IMG } from "../assets";
 import { LINKS } from "../links";
+import { KRAFT, Tape } from "./bmai/papier";
 
 // Measure it van ontwerp B, secties in de volgorde van de export.
 
@@ -201,12 +202,15 @@ export default function MeasureIt2027() {
         </Container>
       </section>
 
-      <section id="steps" className="bg-ec-cream py-[88px]">
+      <section id="steps" className="overflow-x-clip bg-ec-cream py-[88px]">
         <Container>
           <Eyebrow>HOW TO START</Eyebrow>
           <h2 className="mb-11 mt-3.5 text-[42px] font-extrabold leading-[1.12]">Start with one page</h2>
           <div className="flex flex-wrap items-stretch gap-7">
-            <div className="flex flex-[1.4_1_400px] flex-col gap-3.5 rounded-2xl border-2 border-ec-navy bg-[#fff3cc] px-8 pt-8 shadow-[8px_8px_0_#19273d]">
+            {/* Stap 1 is BMAI, dus een stuk brown paper met tape, in de stijl van de BMAI-pagina. */}
+            <div className={`relative flex flex-[1.4_1_400px] flex-col gap-3.5 rounded-[3px] px-8 pt-10 shadow-[0_1px_2px_rgba(60,36,8,0.22),0_18px_28px_-18px_rgba(60,36,8,0.7)] ${KRAFT}`}>
+              <Tape className="-left-9 -top-2 -rotate-[40deg]" />
+              <Tape className="-right-9 -top-2 rotate-[40deg]" />
               <div className={`${STAP_LABEL} bg-ec-navy text-ec-yellow`}>Step 1</div>
               <h3 className="m-0 text-[30px] font-extrabold leading-[1.15]">The BMAI canvas</h3>
               <p className="m-0 text-[17px] leading-[1.6]">
@@ -224,7 +228,7 @@ export default function MeasureIt2027() {
                 >
                   Go to BMAI
                 </SmartLink>
-                <span className={`${HANDWRITTEN} -rotate-2 text-[26px] font-bold text-ec-red`}>
+                <span className={`${HANDWRITTEN} -rotate-2 text-[26px] font-bold`}>
                   three ways to start
                 </span>
               </div>
