@@ -218,8 +218,8 @@ export default function MeasureIt2027() {
                 measuring before anything is configured.
               </p>
               <p className="m-0 text-[17px] font-bold leading-[1.6]">
-                Start independently with the free BMAI canvas, use our self-service workshop guide, or work with Eclectik
-                in a facilitated BMAI workshop.
+                Download the free canvas and workshop guide, use the BMAI workshop app (coming soon), or request a
+                facilitated BMAI workshop.
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <SmartLink

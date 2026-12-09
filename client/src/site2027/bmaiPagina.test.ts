@@ -10,9 +10,22 @@ describe("BMAI-pagina", () => {
     expect(LINKS.bmaiApp).toBe("/bmai#app");
   });
 
+  it("noemt de drie manieren om te starten zoals Olivier ze op 9 december 2026 opgaf", () => {
+    expect(STAPPEN.map((s) => s.titel)).toEqual([
+      "Download canvas & workshop guide",
+      "Use the BMAI workshop app",
+      "Request a BMAI Facilitated Workshop",
+    ]);
+  });
+
   it("koppelt de stappen en de hero aan de juiste links", () => {
-    expect(STAPPEN[1].href).toBe(LINKS.workshopGuide);
+    // Stap 1 heeft twee downloads: het canvas op deze pagina en de guide op zijn eigen pagina.
+    expect(STAPPEN[0].href).toBe("#poster");
+    expect(STAPPEN[0].tweede?.href).toBe(LINKS.workshopGuide);
+    expect(STAPPEN[1].href).toBe(LINKS.bmaiApp);
+    expect(STAPPEN[1].tweede).toBeUndefined();
     expect(STAPPEN[2].href).toBe(LINKS.planWorkshop);
+    expect(STAPPEN[2].tweede).toBeUndefined();
     const hero = readFileSync(new URL("./pages/bmai/Hero.tsx", import.meta.url), "utf8");
     expect(hero).toContain("LINKS.planWorkshop");
     expect(hero).not.toContain("LINKS.workshopGuide");
@@ -42,5 +55,6 @@ describe("BMAI-pagina", () => {
 
   it("bevat geen em dash, en dash of euroteken", () => {
     expect(JSON.stringify(WORKSHOP_APP)).not.toMatch(/[\u2013\u2014\u20ac]/);
+    expect(JSON.stringify(STAPPEN)).not.toMatch(/[\u2013\u2014\u20ac]/);
   });
 });

@@ -42,38 +42,54 @@ export const BANDEN = [
   },
 ];
 
-export const STAPPEN = [
+type Stap = {
+  pil: string;
+  titel: string;
+  tekst: string;
+  knop: string;
+  href: string;
+  // Een tweede download naast de hoofdknop; alleen stap 1 heeft er een.
+  tweede?: { knop: string; href: string };
+  kaart: string;
+  pilKleur: string;
+  tekstKleur: string;
+  knopKleur: string;
+};
+
+// De drie manieren om te starten, zoals Olivier ze op 9 december 2026 opgaf: canvas en guide samen,
+// dan de workshopapp, dan de begeleide workshop. De app is er nog niet, vandaar "Coming soon".
+export const STAPPEN: Stap[] = [
   {
-    pil: "01 · Explore BMAI",
-    label: "FREE",
-    titel: "BMAI Canvas",
-    tekst: "Download the free BMAI canvas and a short introduction to the framework.",
+    pil: "01 \u00b7 Free",
+    titel: "Download canvas & workshop guide",
+    tekst:
+      "Get the BMAI canvas with a short introduction to the framework, and a step-by-step guide to run the workshop with your own team.",
     knop: "Download the canvas",
     href: "#poster",
+    tweede: { knop: "Get the workshop guide", href: LINKS.workshopGuide },
     kaart: "text-ec-navy",
     pilKleur: "bg-ec-navy text-ec-yellow",
     tekstKleur: "text-ec-navy",
     knopKleur: "bg-ec-navy text-white",
   },
   {
-    pil: "02 · Run your own workshop",
-    label: "SELF-SERVICE",
-    titel: "BMAI Workshop Guide",
-    tekst: "A structured, step-by-step guide to help your team apply the BMAI framework independently.",
-    knop: "Get the workshop guide",
-    href: LINKS.workshopGuide,
+    pil: "02 \u00b7 Coming soon",
+    titel: "Use the BMAI workshop app",
+    tekst:
+      "Run the workshop on screens instead of sticky notes. The facilitator shows the shared canvas and everyone writes on their own laptop or phone.",
+    knop: "See the workshop app",
+    href: LINKS.bmaiApp,
     kaart: "text-ec-navy",
     pilKleur: "bg-ec-navy text-ec-yellow",
     tekstKleur: "text-ec-navy",
     knopKleur: "bg-ec-navy text-white",
   },
   {
-    pil: "03 · Work with Eclectik",
-    label: "WITH US",
-    titel: "BMAI Facilitated Workshop",
+    pil: "03 \u00b7 With us",
+    titel: "Request a BMAI Facilitated Workshop",
     tekst:
       "Work with Eclectik to map your AI initiatives, identify value opportunities, clarify ownership and agree on next steps.",
-    knop: "Plan a workshop",
+    knop: "Request a workshop",
     href: LINKS.planWorkshop,
     kaart: "bg-ec-navy text-white",
     pilKleur: "bg-ec-yellow text-ec-navy",

@@ -99,16 +99,25 @@ export function Starten() {
             >
               <Tape className={`-top-3.5 left-1/2 -ml-14 ${SCHEEF[i]}`} />
               <div className={`self-start rounded-full px-3.5 py-1.5 text-[15px] font-black ${s.pilKleur}`}>{s.pil}</div>
-              <div className="mt-[18px] text-[13px] font-extrabold tracking-[2px]">{s.label}</div>
-              <h3 className="mb-2.5 mt-1.5 break-words text-[28px] font-black leading-[1.15]">{s.titel}</h3>
+              <h3 className="mb-2.5 mt-[18px] break-words text-[28px] font-black leading-[1.15]">{s.titel}</h3>
               <p className={`mb-5 mt-0 text-[17px] leading-[1.55] ${s.tekstKleur}`}>{s.tekst}</p>
-              {/* Gewone a, geen wouter-Link: een anker (ook "/bmai#poster" op deze pagina) laat de browser zelf naar de sectie scrollen. */}
-              <a
-                href={s.href}
-                className={`mt-auto self-start rounded-xl px-[22px] py-3.5 text-base font-extrabold no-underline hover:opacity-90 ${s.knopKleur}`}
-              >
-                {s.knop}
-              </a>
+              {/* Gewone a, geen wouter-Link: een anker (ook "/bmai#app" op deze pagina) laat de browser zelf naar de sectie scrollen. */}
+              <div className="mt-auto flex flex-wrap items-center gap-3">
+                <a
+                  href={s.href}
+                  className={`rounded-xl px-[22px] py-3.5 text-base font-extrabold no-underline hover:opacity-90 ${s.knopKleur}`}
+                >
+                  {s.knop}
+                </a>
+                {s.tweede && (
+                  <a
+                    href={s.tweede.href}
+                    className="rounded-xl border-2 border-ec-navy px-5 py-3 text-base font-extrabold text-ec-navy no-underline hover:opacity-90"
+                  >
+                    {s.tweede.knop}
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
