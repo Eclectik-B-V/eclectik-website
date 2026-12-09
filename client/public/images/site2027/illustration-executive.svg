@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 420" width="380" height="420" role="img" aria-label="An executive thinking, with three question marks on sticky notes above">
+  <!-- De bestuurder bij "Three questions" op de BMAI-pagina: hetzelfde denkende figuur als
+       voorheen, nu in een navy colbert met wit overhemd en een gele speld (Olivier, 9 december 2026). -->
+  <defs>
+    <!-- Het silhouet van het colbert: de witte naad van de mouwen is alleen daarbinnen zichtbaar. -->
+    <clipPath id="colbert">
+      <path d="M -66,190 L -60,60 Q -58,18 -22,10 L 22,10 Q 58,18 60,60 L 66,190 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- De drie vragen op post-its. -->
+  <g transform="translate(40,54) rotate(-10)">
+    <rect width="74" height="74" fill="#ffc000" stroke="#19273d" stroke-width="3" stroke-linejoin="round"/>
+    <text x="37" y="54.76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="51.8" fill="#19273d">?</text>
+  </g>
+  <g transform="translate(150,8) rotate(5)">
+    <rect width="82" height="82" fill="#65c1d6" stroke="#19273d" stroke-width="3" stroke-linejoin="round"/>
+    <text x="41" y="60.68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="57.4" fill="#19273d">?</text>
+  </g>
+  <g transform="translate(268,58) rotate(12)">
+    <rect width="70" height="70" fill="#c9d4ff" stroke="#19273d" stroke-width="3" stroke-linejoin="round"/>
+    <text x="35" y="51.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="49" fill="#19273d">?</text>
+  </g>
+
+  <g transform="translate(190,286) scale(1.15)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Colbert. -->
+    <path d="M -66,190 L -60,60 Q -58,18 -22,10 L 22,10 Q 58,18 60,60 L 66,190 Z" fill="#19273d" stroke="#19273d" stroke-width="3"/>
+    <!-- Overhemd met knoopjes. -->
+    <path d="M -18,9 L 18,9 L 0,88 Z" fill="#ffffff"/>
+    <circle cx="0" cy="42" r="1.8" fill="#19273d"/>
+    <circle cx="0" cy="58" r="1.8" fill="#19273d"/>
+    <circle cx="0" cy="74" r="1.8" fill="#19273d"/>
+    <!-- Revers, als witte lijn op het navy. -->
+    <path d="M -20,10 L -43,44 L -30,52 L 0,88" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+    <path d="M 20,10 L 43,44 L 30,52 L 0,88" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+    <!-- Gele speld op de revers. -->
+    <circle cx="-27" cy="37" r="3.8" fill="#ffc000"/>
+
+    <!-- Knot, hals en kraag. -->
+    <circle cx="0" cy="-106" r="18" fill="#19273d"/>
+    <path d="M -13,-14 L -13,12 Q 0,24 13,12 L 13,-14 Z" fill="#ffffff" stroke="#19273d" stroke-width="3"/>
+    <path d="M -13,-2 L -29,18 L -7,26 Z" fill="#ffffff" stroke="#19273d" stroke-width="3"/>
+    <path d="M 13,-2 L 29,18 L 7,26 Z" fill="#ffffff" stroke="#19273d" stroke-width="3"/>
+
+    <!-- Hoofd, haar en gezicht. -->
+    <path d="M -36,-50 a 36,42 0 1,0 72,0 a 36,42 0 1,0 -72,0 Z" fill="#ffffff" stroke="#19273d" stroke-width="3"/>
+    <path d="M -38,-50 C -46,-102 46,-102 38,-50 C 30,-82 -30,-82 -38,-50 Z" fill="#19273d"/>
+    <circle cx="-13" cy="-50" r="3.2" fill="#19273d"/>
+    <circle cx="13" cy="-50" r="3.2" fill="#19273d"/>
+    <path d="M 2,-44 q -6,10 2,13" fill="none" stroke="#19273d" stroke-width="3"/>
+    <path d="M -8,-22 L 9,-23" fill="none" stroke="#19273d" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(190,286) scale(1.15)" fill="none" stroke-linecap="round">
+    <!-- Linkermouw, hangend. -->
+    <path d="M -52,44 Q -80,110 -58,170" stroke="#ffffff" stroke-width="31" stroke-linecap="butt" clip-path="url(#colbert)"/>
+    <path d="M -52,44 Q -80,110 -58,170" stroke="#19273d" stroke-width="26"/>
+    <!-- Rechtermouw, met de hand aan de kin: eerst de naad, dan de mouw, de manchet en de hand. -->
+    <path d="M 52,44 Q 92,112 20,4" stroke="#ffffff" stroke-width="31" stroke-linecap="butt" clip-path="url(#colbert)"/>
+    <path d="M 52,44 Q 92,112 20,4" stroke="#19273d" stroke-width="26"/>
+    <path d="M 35,27 L 28,16" stroke="#ffffff" stroke-width="20" stroke-linecap="butt"/>
+    <circle cx="20" cy="4" r="12" fill="#ffffff" stroke="#19273d" stroke-width="3"/>
+  </g>
+
+  <!-- Denkstreepjes naast het hoofd. -->
+  <g transform="translate(120,170) rotate(-40)">
+    <path d="M 0,0 L 0,-16 M 12,4 L 22,-8 M -12,4 L -22,-8" fill="none" stroke="#19273d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(292,172) rotate(40)">
+    <path d="M 0,0 L 0,-16 M 12,4 L 22,-8 M -12,4 L -22,-8" fill="none" stroke="#19273d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

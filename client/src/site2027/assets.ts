@@ -10,7 +10,8 @@ export const IMG = {
   heroProve: "/images/site2027/hero-prove-duotone.jpg",
   heroSteer: "/images/site2027/hero-steer-duotone.jpg",
   illustrationTable: "/images/site2027/illustration-table.svg",
-  illustrationThinking: "/images/site2027/illustration-thinking.svg",
+  // De denker bij de drie vragen is sinds 9 december 2026 een bestuurder in colbert.
+  illustrationThinking: "/images/site2027/illustration-executive.svg",
   illustrationWall: "/images/site2027/illustration-wall.svg",
   microsoftLogo: "/images/site2027/microsoft-logo.png",
   portraitKirstenBarker: "/images/site2027/portrait-kirsten-barker.jpg",

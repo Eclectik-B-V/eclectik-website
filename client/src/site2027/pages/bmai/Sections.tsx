@@ -23,7 +23,7 @@ export function Vragen() {
           </h2>
           <img
             src={IMG.illustrationThinking}
-            alt="A person thinking, with three question marks on sticky notes"
+            alt="An executive thinking, with three question marks on sticky notes"
             className="block h-auto w-[210px] max-w-full flex-none"
           />
         </div>
