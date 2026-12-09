@@ -135,7 +135,7 @@ export default function Header2027({ page }: { page: PageKey }) {
   }, [menuOpen]);
 
   const text = cream ? "text-ec-navy font-semibold" : "text-ec-on-dark font-medium";
-  const panelBg = light ? "bg-white" : cream ? "bg-[#fff3cc]" : nav.footerBg === "ink" ? "bg-[#00031f]" : "bg-ec-navy";
+  const panelBg = light ? "bg-white" : cream ? "bg-[#fffdf8]" : nav.footerBg === "ink" ? "bg-[#00031f]" : "bg-ec-navy";
   const underline = { yellow: "border-ec-yellow", cyan: "border-ec-sky" };
 
   return (

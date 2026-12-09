@@ -3,13 +3,18 @@ import { Container, Eyebrow, HANDWRITTEN, SmartLink } from "../../components/ui"
 import { LINKS } from "../../links";
 import { VOORLOPIG } from "../../voorlopig";
 import { BANDEN, STAPPEN, VRAGEN, ZITPLAATSEN } from "./data";
+import { KRAFT, POSTIT, SCHADUW, STIPPEL, Tape } from "./papier";
+
+// Elke stoel aan tafel krijgt een eigen notitiekleur, en elke post-it hangt net iets anders.
+const STOELKLEUR = [POSTIT.geel, POSTIT.blauw, POSTIT.lila, POSTIT.zalm, POSTIT.mint];
+const SCHEEF = ["-rotate-1", "rotate-[0.6deg]", "-rotate-[0.4deg]", "rotate-1", "-rotate-[0.7deg]"];
 
 // Kopband van de secties met illustratie: kop links, plaatje rechts, onderlijn van 3 px.
 const KOPBAND = "flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b-[3px] border-ec-navy";
 
 export function Vragen() {
   return (
-    <section className="overflow-x-clip border-t-2 border-ec-navy bg-white py-[88px]">
+    <section className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
       <Container>
         <div className={KOPBAND}>
           {/* Max-breedte afgestemd op de schermafbeelding (Aptos): breekt na "questions.". */}
@@ -26,7 +31,7 @@ export function Vragen() {
           {VRAGEN.map((v) => (
             <div
               key={v.no}
-              className={`min-w-0 flex-[1_1_280px] rounded-[18px] border-2 border-ec-navy p-[30px] shadow-[8px_8px_0_#19273d] ${v.kaart}`}
+              className={`bmai-postit min-w-0 flex-[1_1_280px] p-[30px] ${v.kaart}`}
             >
               <div className="text-[64px] font-black leading-none">{v.no}</div>
               <h3 className="mb-2.5 mt-3.5 break-words text-[28px] font-black leading-[1.15]">{v.titel}</h3>
@@ -42,19 +47,21 @@ export function Vragen() {
 
 export function Canvas() {
   return (
-    <section id="model" className="border-t-2 border-ec-navy bg-ec-cream py-[88px]">
+    <section id="model" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
       <Container>
-        <Eyebrow>THE CANVAS</Eyebrow>
+        <Eyebrow tone="navy" weight="extrabold">
+          THE CANVAS
+        </Eyebrow>
         <h2 className="mb-3.5 mt-3 text-[44px] font-black leading-[1.1]">Three bands. One owner for each.</h2>
         <p className="mb-10 mt-0 max-w-[640px] text-[19px] leading-[1.55]">
           Increased AI usage does not automatically translate into business impact. The canvas helps identify where gaps
           exist across people, process and technology.
         </p>
         <div className="flex flex-col gap-[18px]">
-          {BANDEN.map((b) => (
+          {BANDEN.map((b, i) => (
             <div
               key={b.titel}
-              className={`flex flex-wrap items-center gap-x-7 gap-y-3.5 rounded-2xl border-2 border-ec-navy px-[30px] py-[26px] ${b.kleur}`}
+              className={`bmai-postit flex flex-wrap items-center gap-x-7 gap-y-3.5 px-[30px] py-[26px] ${b.kleur} ${["-rotate-[0.3deg]", "rotate-[0.25deg]", "-rotate-[0.15deg]"][i]}`}
             >
               <div className="min-w-[190px] flex-none text-[30px] font-black">{b.titel}</div>
               <p className="m-0 flex-[1_1_360px] text-lg font-medium leading-[1.5]">{b.tekst}</p>
@@ -74,7 +81,7 @@ export function Canvas() {
 
 export function Starten() {
   return (
-    <section id="start" className="border-t-2 border-ec-navy bg-white py-[88px]">
+    <section id="start" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
       <Container>
         <div className={`${KOPBAND} mb-12`}>
           <h2 className="m-0 flex-[1_1_360px] pb-7 text-[44px] font-black leading-[1.1]">Three ways to start</h2>
@@ -85,11 +92,12 @@ export function Starten() {
           />
         </div>
         <div className="flex flex-wrap gap-7">
-          {STAPPEN.map((s) => (
+          {STAPPEN.map((s, i) => (
             <div
               key={s.titel}
-              className={`flex min-w-0 flex-[1_1_280px] flex-col rounded-[18px] border-2 border-ec-navy p-[30px] ${s.kaart}`}
+              className={`bmai-vel relative flex min-w-0 flex-[1_1_280px] flex-col p-[30px] pt-10 ${s.kaart}`}
             >
+              <Tape className={`-top-3.5 left-1/2 -ml-14 ${SCHEEF[i]}`} />
               <div className={`self-start rounded-full px-3.5 py-1.5 text-[15px] font-black ${s.pilKleur}`}>{s.pil}</div>
               <div className="mt-[18px] text-[13px] font-extrabold tracking-[2px]">{s.label}</div>
               <h3 className="mb-2.5 mt-1.5 break-words text-[28px] font-black leading-[1.15]">{s.titel}</h3>
@@ -111,7 +119,7 @@ export function Starten() {
 
 export function Zitplaatsen() {
   return (
-    <section id="seats" className="border-t-2 border-ec-navy bg-[#fff3cc] py-[88px]">
+    <section id="seats" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
       <Container>
         <div className={`${KOPBAND} mb-11`}>
           <div className="flex-[1_1_380px] pb-7">
@@ -127,8 +135,8 @@ export function Zitplaatsen() {
           />
         </div>
         <div className="flex flex-wrap gap-6">
-          {ZITPLAATSEN.map((z) => (
-            <div key={z.titel} className="min-w-0 flex-[1_1_300px] rounded-2xl border-2 border-ec-navy bg-white p-[26px]">
+          {ZITPLAATSEN.map((z, i) => (
+            <div key={z.titel} className={`bmai-postit min-w-0 flex-[1_1_300px] p-[26px] ${STOELKLEUR[i]} ${SCHEEF[i]}`}>
               <h3 className="mb-2.5 mt-0 break-words text-[22px] font-black">{z.titel}</h3>
               <p className="mb-3 mt-0 text-base font-bold leading-[1.5]">{z.pijn}</p>
               <p className="m-0 text-base leading-[1.55]">{z.tekst}</p>
@@ -144,9 +152,11 @@ export function Zitplaatsen() {
 export function Luisteren() {
   if (!VOORLOPIG.toonPlatformServices) return null;
   return (
-    <section id="listening" className="border-t-2 border-ec-navy bg-white py-20">
+    <section id="listening" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-20`}>
       <Container>
-        <div className="flex flex-wrap items-center gap-x-14 gap-y-7 rounded-[20px] border-2 border-ec-navy bg-ec-on-dark p-11">
+        <div className="bmai-vel relative flex flex-wrap items-center gap-x-14 gap-y-7 p-11">
+          <Tape className="-left-9 -top-2 -rotate-[40deg]" />
+          <Tape className="-bottom-2 -right-9 -rotate-[40deg]" />
           <div className="flex-[2_1_420px]">
             <Eyebrow tone="navy" weight="extrabold">
               PLATFORM SERVICES
@@ -161,7 +171,7 @@ export function Luisteren() {
           </div>
           <SmartLink
             href={LINKS.platformServices}
-            className="flex-none rounded-xl bg-ec-navy px-[26px] py-4 text-base font-extrabold text-white no-underline hover:opacity-90"
+            className={`flex-none rounded-xl bg-ec-navy px-[26px] py-4 text-base font-extrabold text-white no-underline hover:opacity-90 ${SCHADUW}`}
           >
             See Platform Services
           </SmartLink>

@@ -71,7 +71,7 @@ export default function PosterForm({ document = "poster" }: { document?: BmaiDoc
   }
 
   const kader =
-    "flex flex-[1_1_380px] flex-col gap-4 rounded-[18px] border-2 border-ec-navy bg-white p-8 shadow-[10px_10px_0_#19273d]";
+    "bmai-vel flex flex-[1_1_380px] flex-col gap-4 p-8";
 
   if (posterUrl) {
     return (

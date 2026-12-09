@@ -4,6 +4,7 @@ import { Container, HANDWRITTEN } from "../components/ui";
 import Hero from "./bmai/Hero";
 import PosterForm from "./bmai/PosterForm";
 import WorkshopApp from "./bmai/WorkshopApp";
+import { KRAFT, STIPPEL } from "./bmai/papier";
 import { Canvas, Luisteren, Starten, Vragen, Zitplaatsen } from "./bmai/Sections";
 
 // BMAI van ontwerp B, secties in de volgorde van de export.
@@ -19,7 +20,7 @@ export default function Bmai2027() {
       <Zitplaatsen />
       <Luisteren />
 
-      <section id="poster" className="overflow-x-clip border-t-2 border-ec-navy bg-ec-yellow py-[88px]">
+      <section id="poster" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
         <Container className="flex flex-wrap items-start gap-x-16 gap-y-10">
           <div className="flex-[1_1_380px]">
             <h2 className="m-0 break-words text-[52px] font-black leading-[1.05]">Get the canvas on your wall.</h2>

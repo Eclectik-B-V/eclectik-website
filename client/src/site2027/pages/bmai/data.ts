@@ -1,6 +1,7 @@
 import { LINKS } from "../../links";
 
-// Teksten en kleuren van /bmai, letterlijk uit de export (docs/design-b/bmai.html).
+// Teksten van /bmai, letterlijk uit de export (docs/design-b/bmai.html). De kleuren zijn sinds
+// 9 december 2026 de notitiekleuren van de workshopapp (zie papier.tsx).
 
 export const VRAGEN = [
   {
@@ -19,7 +20,7 @@ export const VRAGEN = [
     no: "3",
     titel: "What is it worth?",
     tekst: "In measurable business outcomes, not just perceptions.",
-    kaart: "bg-ec-on-dark -rotate-[0.5deg]",
+    kaart: "bg-[#c9d4ff] -rotate-[0.5deg]",
   },
 ];
 
@@ -37,7 +38,7 @@ export const BANDEN = [
   {
     titel: "3 Technology",
     tekst: "The platforms and data behind it, what they cost, and whether they can be trusted.",
-    kleur: "bg-ec-on-dark",
+    kleur: "bg-[#c9d4ff]",
   },
 ];
 
@@ -49,7 +50,7 @@ export const STAPPEN = [
     tekst: "Download the free BMAI canvas and a short introduction to the framework.",
     knop: "Download the canvas",
     href: "#poster",
-    kaart: "bg-[#fff3cc] text-ec-navy",
+    kaart: "text-ec-navy",
     pilKleur: "bg-ec-navy text-ec-yellow",
     tekstKleur: "text-ec-navy",
     knopKleur: "bg-ec-navy text-white",
@@ -61,7 +62,7 @@ export const STAPPEN = [
     tekst: "A structured, step-by-step guide to help your team apply the BMAI framework independently.",
     knop: "Get the workshop guide",
     href: LINKS.workshopGuide,
-    kaart: "bg-white text-ec-navy",
+    kaart: "text-ec-navy",
     pilKleur: "bg-ec-navy text-ec-yellow",
     tekstKleur: "text-ec-navy",
     knopKleur: "bg-ec-navy text-white",
@@ -74,7 +75,7 @@ export const STAPPEN = [
       "Work with Eclectik to map your AI initiatives, identify value opportunities, clarify ownership and agree on next steps.",
     knop: "Plan a workshop",
     href: LINKS.planWorkshop,
-    kaart: "bg-ec-navy text-white shadow-[8px_8px_0_#ffc000]",
+    kaart: "bg-ec-navy text-white",
     pilKleur: "bg-ec-yellow text-ec-navy",
     tekstKleur: "text-ec-on-dark",
     knopKleur: "bg-ec-yellow text-ec-navy",

@@ -31,7 +31,7 @@ export type FooterConfig =
     };
 
 export type PageNavigation = {
-  // "dark" is witte tekst over een donkere hero, "cream" is navy tekst op het crème van BMAI.
+  // "dark" is witte tekst over een donkere hero, "cream" is navy tekst op het brown paper van BMAI.
   // "light" staat in de documentflow op wit, voor de gedeelde pagina's zonder hero.
   tone: "dark" | "cream" | "light";
   // Voor de footer: kleur van de achtergrond.

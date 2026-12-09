@@ -33,6 +33,13 @@ describe("BMAI-pagina", () => {
     }
   });
 
+  it("heeft de papiertegel waar de stylesheet naar verwijst", () => {
+    const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
+    const pad = css.match(/\.bmai-kraft \{[^}]*url\("(\/images\/[^"]+)"\)/)?.[1];
+    expect(pad).toBe("/images/site2027/bmai-kraft.svg");
+    expect(existsSync(new URL(`../../public${pad}`, import.meta.url))).toBe(true);
+  });
+
   it("bevat geen em dash, en dash of euroteken", () => {
     expect(JSON.stringify(WORKSHOP_APP)).not.toMatch(/[\u2013\u2014\u20ac]/);
   });
