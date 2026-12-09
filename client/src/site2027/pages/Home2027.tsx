@@ -6,6 +6,7 @@ import { Container, Eyebrow, Pill, SmartLink } from "../components/ui";
 import { LINKS } from "../links";
 import { VOORLOPIG } from "../voorlopig";
 import { BANDEN } from "./bmai/data";
+import { KRAFT, Tape } from "./bmai/papier";
 
 // Homepage van ontwerp B, ingekort op verzoek van Olivier en Marco (9 december 2026):
 // een hero met alleen de vraag, de drie tracks, en een blok dat BMAI introduceert.
@@ -122,21 +123,25 @@ function TrackKaart({ t }: { t: Track }) {
   );
 }
 
-// Het canvas in het klein, zonder plaknotities: drie banden met elk een eigenaar.
+// Het canvas in het klein: een wit vel dat met tape op het brown paper hangt, met per band een post-it.
+const SCHEEF = ["-rotate-3", "rotate-2", "-rotate-2"];
+
 function CanvasKaart() {
   return (
-    <div className="w-full max-w-[520px] overflow-hidden rounded-2xl border border-ec-line-3 bg-white shadow-[0_24px_60px_rgba(25,39,61,0.12)]">
+    <div className="bmai-vel relative w-full max-w-[520px] rotate-1">
+      <Tape className="-left-9 -top-2 -rotate-[40deg]" />
+      <Tape className="-right-9 -top-2 rotate-[40deg]" />
       <div className="border-b border-ec-line-3 px-7 py-4 text-xs font-bold tracking-[2px] text-ec-body">
         THE BMAI CANVAS
       </div>
       <ol className="m-0 list-none p-0">
-        {BANDEN.map((b) => {
+        {BANDEN.map((b, i) => {
           const [no, ...naam] = b.titel.split(" ");
           return (
             <li key={b.titel} className="flex items-start gap-[18px] border-b border-ec-line px-7 py-[22px]">
               <span
                 aria-hidden="true"
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] text-lg font-extrabold ${b.kleur}`}
+                className={`bmai-postit flex h-12 w-12 shrink-0 items-center justify-center text-xl font-extrabold ${b.kleur} ${SCHEEF[i]}`}
               >
                 {no}
               </span>
@@ -204,24 +209,26 @@ export default function Home2027() {
       </section>
 
       {/* BMAI is de ingang voor nieuwe klantrelaties, daarom het enige blok onder de tracks.
-          "Let's BMAI" is de slogan van Marco. */}
-      <section id="bmai" className="bg-ec-cream py-24">
+          "Let's BMAI" is de slogan van Marco. Het blok heeft het brown paper van de BMAI-pagina. */}
+      <section id="bmai" className={`overflow-x-clip ${KRAFT} py-24`}>
         <Container className="flex flex-wrap items-center gap-x-16 gap-y-12">
           <div className="flex flex-[1_1_420px] flex-col gap-5">
-            <Eyebrow>BUSINESS MODEL AI</Eyebrow>
+            <Eyebrow tone="navy" weight="extrabold">
+              BUSINESS MODEL AI
+            </Eyebrow>
             <h2 className="m-0 break-words text-[clamp(44px,5.6vw,72px)] font-black leading-[1.04] tracking-[-1.5px]">
               Let&apos;s BMAI
             </h2>
             <p className="m-0 max-w-[520px] text-[22px] font-bold leading-[1.35]">
               Put your AI on one page. Then ask who owns it.
             </p>
-            <p className="m-0 max-w-[520px] text-lg leading-[1.6] text-ec-body">
+            <p className="m-0 max-w-[520px] text-lg leading-[1.6]">
               BMAI (Business Model AI) is a practical framework that connects people, process and technology to business
               value. It helps organisations understand where AI creates value, where progress is blocked and who is
               responsible for moving forward.
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3.5">
-              <Pill href={LINKS.bmai} tone="navy" size="xl" className="gap-2.5">
+              <Pill href={LINKS.bmai} tone="navy" size="xl" className="gap-2.5 shadow-[0_14px_18px_-12px_rgba(60,36,8,0.75)]">
                 Explore BMAI <Arrow />
               </Pill>
               <SmartLink
