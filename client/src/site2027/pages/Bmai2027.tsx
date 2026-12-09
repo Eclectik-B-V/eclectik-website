@@ -23,7 +23,7 @@ export default function Bmai2027() {
       <section id="poster" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
         <Container className="flex flex-wrap items-start gap-x-16 gap-y-10">
           <div className="flex-[1_1_380px]">
-            <h2 className="m-0 break-words text-[52px] font-black leading-[1.05]">Get the canvas on your wall.</h2>
+            <h2 className="m-0 break-words text-[52px] font-black leading-[1.05]">Get the canvas on your wall (or whiteboard).</h2>
             <p className="mb-0 mt-[18px] max-w-[480px] text-[19px] leading-[1.55]">
               Download your free BMAI canvas and introduction to the framework.
             </p>
