@@ -2,12 +2,13 @@ import HeroVideo from "@/components/site/HeroVideo";
 import { heroPaddingTop } from "../components/Header2027";
 import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
-import { Container, Eyebrow, Pill, SmartLink, TrackPill } from "../components/ui";
+import { Container, Eyebrow, Pill, SmartLink } from "../components/ui";
 import { LINKS } from "../links";
 import { VOORLOPIG } from "../voorlopig";
-import { zurichVoorbij } from "../zurich";
+import { BANDEN } from "./bmai/data";
 
-// Homepage van ontwerp B, secties in de volgorde van de export.
+// Homepage van ontwerp B, ingekort op verzoek van Olivier en Marco (9 december 2026):
+// een hero met alleen de vraag, de drie tracks, en een blok dat BMAI introduceert.
 
 const Arrow = () => (
   <svg
@@ -108,48 +109,54 @@ function TrackKaart({ t }: { t: Track }) {
           <FeitRegel label={t.metLabel} tekst={t.met} />
           <FeitRegel label="FIRST STEP" tekst={t.eerste} />
         </div>
+        {/* Zichtbaar alleen "Explore"; het aria-label noemt de track, zodat de drie links voor een schermlezer verschillen. */}
         <SmartLink
           href={t.href}
+          aria-label={`Explore ${t.naam}`}
           className="flex items-center gap-2.5 self-start rounded-full bg-ec-navy px-[22px] py-3.5 text-[15px] font-bold text-white no-underline hover:opacity-90"
         >
-          Explore {t.naam} <Arrow />
+          Explore <Arrow />
         </SmartLink>
       </div>
     </article>
   );
 }
 
-const SAMEN = [
-  { naam: "Measure", kleur: "border-ec-yellow", tekst: "See where you stand and who owns what." },
-  { naam: "Steer", kleur: "border-ec-teal", tekst: "Adjust while the change is still happening." },
-  { naam: "Prove", kleur: "border-ec-sky", tekst: "Show what it was worth, with evidence that holds." },
-];
-
-const CIJFERS = [
-  { n: "3×", t: "Leaders underestimate employee AI use (McKinsey)" },
-  { n: "57%", t: "of employees hide their AI use from their employer (KPMG, n=48k)" },
-  { n: "12%", t: "of CEOs can show AI delivered both cost and revenue benefit (PwC)" },
-  { n: "42%", t: "of AI initiatives are abandoned before value (S&P Global)" },
-];
-
-const WAAROM = [
-  {
-    label: "AGNOSTIC",
-    kop: VOORLOPIG.nietVerkopenClaim,
-    tekst: "Copilot, Viva Glint, Workvivo Seer or something you built yourself: the method does not change.",
-  },
-  {
-    label: "INDEPENDENT",
-    kop: "Evidence comes first.",
-    tekst: "Our analysis is driven by the data, not by technology adoption targets or commercial outcomes.",
-  },
-  {
-    label: "SCIENTIFIC",
-    kop: "Scientifically grounded. Transparent by design.",
-    tekst:
-      "We apply established research methods, define our assumptions upfront and make clear what the evidence can and cannot tell us.",
-  },
-];
+// Het canvas in het klein, zonder plaknotities: drie banden met elk een eigenaar.
+function CanvasKaart() {
+  return (
+    <div className="w-full max-w-[520px] overflow-hidden rounded-2xl border border-ec-line-3 bg-white shadow-[0_24px_60px_rgba(25,39,61,0.12)]">
+      <div className="border-b border-ec-line-3 px-7 py-4 text-xs font-bold tracking-[2px] text-ec-body">
+        THE BMAI CANVAS
+      </div>
+      <ol className="m-0 list-none p-0">
+        {BANDEN.map((b) => {
+          const [no, ...naam] = b.titel.split(" ");
+          return (
+            <li key={b.titel} className="flex items-start gap-[18px] border-b border-ec-line px-7 py-[22px]">
+              <span
+                aria-hidden="true"
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] text-lg font-extrabold ${b.kleur}`}
+              >
+                {no}
+              </span>
+              <div className="min-w-0 grow">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="m-0 text-xl font-extrabold">{naam.join(" ")}</h3>
+                  <span className="hidden items-baseline gap-2 text-[11px] font-bold tracking-[1.5px] text-ec-body sm:flex">
+                    OWNER <span aria-hidden="true" className="inline-block h-px w-[88px] bg-ec-navy/40" />
+                  </span>
+                </div>
+                <p className="m-0 mt-1.5 text-[15px] leading-normal text-ec-body">{b.tekst}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="px-7 py-4 text-sm font-semibold">Context, governance and measures sit around the bands.</div>
+    </div>
+  );
+}
 
 export default function Home2027() {
   return (
@@ -163,7 +170,7 @@ export default function Home2027() {
           de header. */}
       <section
         className="relative overflow-hidden bg-ec-navy text-ec-on-dark"
-        style={{ paddingTop: heroPaddingTop(88) }}
+        style={{ paddingTop: heroPaddingTop(132) }}
       >
         <HeroVideo />
         <div
@@ -171,20 +178,11 @@ export default function Home2027() {
           className="absolute inset-0"
           style={{ background: "linear-gradient(rgba(10,15,31,.5),rgba(10,15,31,.86))" }}
         />
-        <Container className="relative flex flex-col items-center gap-[22px] pb-[72px] text-center">
-          <div className="text-sm font-semibold tracking-[3px] text-ec-sky">INDEPENDENT AI TRANSFORMATION ASSURANCE</div>
+        <Container className="relative flex flex-col items-center pb-[132px] text-center">
           <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.05] tracking-[-1.4px] text-ec-on-dark">
             Is your AI transformation
             <br /> <span className="text-ec-yellow">actually working?</span>
           </h1>
-          <p className="m-0 max-w-[640px] text-[22px] leading-normal text-[#c9d3ea]">
-            Measure it. Steer it. Prove it. Three ways to find out, in your people and in the P&amp;L.
-          </p>
-          <div className="mt-[18px] flex flex-wrap justify-center gap-3.5">
-            <TrackPill no="01" label="Measure it" href={LINKS.measureIt} tone="yellow" size="lg" />
-            <TrackPill no="02" label="Steer it" href={LINKS.steerIt} tone="teal" size="lg" />
-            <TrackPill no="03" label="Prove it" href={LINKS.proveIt} tone="cyan" size="lg" />
-          </div>
         </Container>
       </section>
 
@@ -205,68 +203,40 @@ export default function Home2027() {
         </Container>
       </section>
 
-      <section className="bg-ec-cream py-16">
-        <Container className="flex flex-wrap items-center gap-x-14 gap-y-8">
-          <h2 className="m-0 flex-[1_1_300px] text-[30px] font-extrabold leading-[1.2]">
-            Most organisations start in one track and end up using all three.
-          </h2>
-          <div className="flex flex-[2_1_520px] flex-wrap gap-4">
-            {SAMEN.map((s) => (
-              <div key={s.naam} className={`flex-[1_1_160px] rounded-xl border-t-[6px] bg-white px-[22px] py-5 ${s.kleur}`}>
-                <div className="text-lg font-extrabold">{s.naam}</div>
-                <div className="mt-1.5 text-[15px] leading-normal text-ec-body">{s.tekst}</div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-ec-navy py-[88px] text-ec-on-dark">
-        <Container>
-          <h2 className="m-0 mb-11 text-[40px] font-extrabold text-white">The measurement gap is real</h2>
-          <div className="flex flex-wrap gap-x-10 gap-y-9">
-            {CIJFERS.map((c) => (
-              <div key={c.n} className="flex-[1_1_220px]">
-                <div className="text-[60px] font-extrabold leading-none text-ec-yellow">{c.n}</div>
-                <p className="m-0 mt-3.5 text-base leading-normal text-[#c9d3ea]">{c.t}</p>
-              </div>
-            ))}
-          </div>
-          <p className="m-0 mt-12 text-xl font-bold text-ec-sky">Independent evidence helps close the gap.</p>
-        </Container>
-      </section>
-
-      <section id="why" className="bg-white py-[88px]">
-        <Container>
-          <Eyebrow>WHY THE ANSWER HOLDS</Eyebrow>
-          <h2 className="mx-0 mb-11 mt-3.5 text-[40px] font-extrabold">Agnostic. Independent. Scientific.</h2>
-          <div className="flex flex-wrap gap-7">
-            {WAAROM.map((w) => (
-              <div key={w.label} className="flex-[1_1_300px] rounded-xl bg-ec-cream p-[30px]">
-                <div className="text-xs font-bold tracking-[2px] text-ec-body">{w.label}</div>
-                <h3 className="mx-0 mb-3 mt-2.5 text-[22px] font-extrabold">{w.kop}</h3>
-                <p className="m-0 text-base leading-[1.6] text-ec-body">{w.tekst}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {!zurichVoorbij(new Date()) && (
-        <section id="event" className="bg-ec-yellow py-[72px]">
-          <Container className="flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
-            <div className="flex-[1_1_480px]">
-              <h2 className="m-0 text-4xl font-extrabold leading-[1.15]">Is your AI transformation actually working?</h2>
-              <p className="m-0 mt-3.5 max-w-[620px] text-lg leading-[1.55]">
-                Come and find out on 28 January in Zurich, at a roundtable with {VOORLOPIG.partnerNamenZurich}. Places are limited.
-              </p>
+      {/* BMAI is de ingang voor nieuwe klantrelaties, daarom het enige blok onder de tracks.
+          "Let's BMAI" is de slogan van Marco. */}
+      <section id="bmai" className="bg-ec-cream py-24">
+        <Container className="flex flex-wrap items-center gap-x-16 gap-y-12">
+          <div className="flex flex-[1_1_420px] flex-col gap-5">
+            <Eyebrow>BUSINESS MODEL AI</Eyebrow>
+            <h2 className="m-0 break-words text-[clamp(44px,5.6vw,72px)] font-black leading-[1.04] tracking-[-1.5px]">
+              Let&apos;s BMAI
+            </h2>
+            <p className="m-0 max-w-[520px] text-[22px] font-bold leading-[1.35]">
+              Put your AI on one page. Then ask who owns it.
+            </p>
+            <p className="m-0 max-w-[520px] text-lg leading-[1.6] text-ec-body">
+              BMAI (Business Model AI) is a practical framework that connects people, process and technology to business
+              value. It helps organisations understand where AI creates value, where progress is blocked and who is
+              responsible for moving forward.
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3.5">
+              <Pill href={LINKS.bmai} tone="navy" size="xl" className="gap-2.5">
+                Explore BMAI <Arrow />
+              </Pill>
+              <SmartLink
+                href={LINKS.bmaiPoster}
+                className="text-base font-bold text-ec-navy underline decoration-2 underline-offset-4 hover:opacity-80"
+              >
+                Download the free canvas
+              </SmartLink>
             </div>
-            <Pill href={LINKS.zurichEvent} tone="navy" size="xl">
-              Join the Jan 28 Zurich event
-            </Pill>
-          </Container>
-        </section>
-      )}
+          </div>
+          <div className="flex flex-[1_1_440px] justify-center">
+            <CanvasKaart />
+          </div>
+        </Container>
+      </section>
     </Shell2027>
   );
 }

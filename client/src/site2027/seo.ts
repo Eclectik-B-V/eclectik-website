@@ -8,6 +8,7 @@ export type PaginaSeo = { pad: string; titel: string; omschrijving: string };
 export const CANONICAL_ORIGIN = "https://www.eclectik.co";
 
 export const SEO = {
+  // De tweede zin stond in de hero tot die op 9 december 2026 werd ingekort tot alleen de vraag.
   home: {
     pad: "/",
     titel: "Eclectik | Independent AI Transformation Assurance",
