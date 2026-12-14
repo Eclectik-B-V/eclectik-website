@@ -1,6 +1,8 @@
 // Titel, omschrijving en canonical per pagina van de nieuwe site. Platte data,
 // zodat de test dit zonder React kan lezen. Omschrijvingen komen uit zinnen die
 // al op de pagina staan.
+import { BMAI_ORIGIN } from "./host";
+import { BMAI_ROUTES } from "./routes";
 import { VOORLOPIG } from "./voorlopig";
 
 export type PaginaSeo = { pad: string; titel: string; omschrijving: string };
@@ -96,3 +98,18 @@ export const SEO = {
       "A practical guide for the person who runs a BMAI workshop with colleagues: preparation, agenda, questions per part of the canvas and what to do afterwards.",
   },
 } satisfies Record<string, PaginaSeo>;
+
+// De twee BMAI-pagina's en hun route op het BMAI-domein. Het enige punt waar de SEO-sleutels
+// (bmaiGuide) op de sleutels van BMAI_ROUTES (workshopGuide) worden afgebeeld.
+const BMAI_PAGINA_ROUTE = {
+  bmai: BMAI_ROUTES.bmai,
+  bmaiGuide: BMAI_ROUTES.workshopGuide,
+} as const;
+
+// Op het BMAI-domein wijzen alleen de twee BMAI-pagina's naar zichzelf; al het andere houdt de www-canonical.
+export function canonicalVoor(pagina: keyof typeof SEO, opBmai: boolean): string {
+  if (opBmai && pagina in BMAI_PAGINA_ROUTE) {
+    return BMAI_ORIGIN + BMAI_PAGINA_ROUTE[pagina as keyof typeof BMAI_PAGINA_ROUTE];
+  }
+  return CANONICAL_ORIGIN + SEO[pagina].pad;
+}
