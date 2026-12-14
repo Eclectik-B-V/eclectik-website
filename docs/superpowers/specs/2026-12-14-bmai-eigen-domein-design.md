@@ -1,6 +1,6 @@
 # BMAI op www.letsbmai.com: ontwerp
 
-Datum: 14 december 2026. Besluiten van Olivier in de sessie op dezelfde dag. Dit document ligt ter goedkeuring bij Olivier.
+Datum: 14 december 2026. Besluiten en akkoord van Olivier in de sessie op dezelfde dag.
 
 ## Waarom
 
