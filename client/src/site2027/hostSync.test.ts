@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SITE2027_HOSTS } from "./host";
+import { BMAI_HOSTS, BMAI_VERBORGEN, SITE2027_HOSTS } from "./host";
 
 // De hostlijst staat op drie plekken: host.ts, de twee inline scripts in client/index.html
 // en de twee headerregels in vercel.json. Deze test houdt ze gelijk. De vierde plek, de korte
@@ -29,5 +29,22 @@ describe("SITE2027_HOSTS blijft gelijk in index.html en vercel.json", () => {
   it("index.html noemt geen host die niet in SITE2027_HOSTS staat", () => {
     const gevonden = new Set(html.match(/'(?:www\.)?2027\.eclectik\.co'/g)?.map((m) => m.slice(1, -1)));
     expect([...gevonden].sort()).toEqual([...SITE2027_HOSTS].sort());
+  });
+});
+
+describe("BMAI_HOSTS volgt BMAI_VERBORGEN in index.html en vercel.json", () => {
+  it.each([...BMAI_HOSTS])("%s staat in beide inline scripts zolang het domein verborgen is", (host) => {
+    const treffers = html.split(`'${host}'`).length - 1;
+    if (BMAI_VERBORGEN) expect(treffers).toBe(2);
+    else expect(treffers).toBe(0);
+  });
+
+  it.each([...BMAI_HOSTS])("%s heeft een noindex-regel zolang het domein verborgen is", (host) => {
+    const regel = vercel.headers.find((h) => h.has?.some((c) => c.type === "host" && c.value === host));
+    if (!BMAI_VERBORGEN) return expect(regel).toBeUndefined();
+    expect(regel).toBeDefined();
+    expect(regel!.source).toBe("/(.*)");
+    expect(regel!.has).toEqual([{ type: "host", value: host }]);
+    expect(regel!.headers).toEqual([{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
   });
 });

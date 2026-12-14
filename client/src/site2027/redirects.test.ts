@@ -2,8 +2,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SITE2027_HOSTS } from "./host";
-import { OVERSTAP_REDIRECTS } from "./redirects";
+import { BMAI_ORIGIN, BMAI_OP_EIGEN_DOMEIN, SITE2027_HOSTS } from "./host";
+import { BMAI_DOMEIN_REDIRECTS, OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
 
 type Regel = { source: string; destination: string; permanent?: boolean; has?: { type: string; value: string }[] };
@@ -28,7 +28,9 @@ describe("OVERSTAP_REDIRECTS", () => {
 });
 
 describe("vercel.json", () => {
-  const hostRegels = vercel.redirects.filter((r) => r.has?.some((c) => c.type === "host" && SITE2027_HOSTS.some((h) => h === c.value)));
+  const hostRegels = vercel.redirects.filter(
+    (r) => !r.destination.startsWith(BMAI_ORIGIN) && r.has?.some((c) => c.type === "host" && SITE2027_HOSTS.some((h) => h === c.value)),
+  );
 
   for (const host of SITE2027_HOSTS) {
     it.each(OVERSTAP_REDIRECTS.map((r) => [r.van, r.naar]))(`${host}: %s gaat permanent naar %s`, (v, naar) => {
@@ -45,5 +47,27 @@ describe("vercel.json", () => {
       expect(OVERSTAP_REDIRECTS.some((r) => r.van === regel.source && r.naar === regel.destination)).toBe(true);
     }
     expect(hostRegels).toHaveLength(OVERSTAP_REDIRECTS.length * SITE2027_HOSTS.length);
+  });
+});
+
+describe("doorverwijzingen naar het BMAI-domein", () => {
+  const naarBmai = vercel.redirects.filter((r) => r.destination.startsWith(BMAI_ORIGIN));
+
+  it("de tabel wijst naar het BMAI-domein", () => {
+    expect(BMAI_DOMEIN_REDIRECTS).toEqual([
+      { van: "/bmai", naar: "https://www.letsbmai.com/" },
+      { van: "/bmai/workshop-guide", naar: "https://www.letsbmai.com/workshop-guide" },
+    ]);
+  });
+
+  it("staan alleen in vercel.json als de Eclectik-site doorlinkt, tijdelijk en per testhost", () => {
+    if (!BMAI_OP_EIGEN_DOMEIN) return expect(naarBmai).toEqual([]);
+    expect(naarBmai).toHaveLength(BMAI_DOMEIN_REDIRECTS.length * SITE2027_HOSTS.length);
+    for (const host of SITE2027_HOSTS) {
+      for (const { van, naar } of BMAI_DOMEIN_REDIRECTS) {
+        const regel = naarBmai.find((r) => r.source === van && r.has?.some((c) => c.value === host));
+        expect(regel).toEqual({ source: van, destination: naar, permanent: false, has: [{ type: "host", value: host }] });
+      }
+    }
   });
 });

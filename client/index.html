@@ -80,11 +80,13 @@
          Wijzig je daar de vorm van het pad, wijzig het hier ook. -->
     <script>
     (function () {
-      // De testsite op 2027.eclectik.co krijgt geen analytics. De hostlijst
-      // dupliceert bewust SITE2027_HOSTS uit client/src/site2027/host.ts, om
-      // dezelfde reden als de padtoets hieronder: dit draait voor de bundle.
+      // De testsite op 2027.eclectik.co krijgt geen analytics, en het BMAI-domein
+      // letsbmai.com ook niet zolang BMAI_VERBORGEN aan staat. De hostlijst
+      // dupliceert bewust SITE2027_HOSTS en BMAI_HOSTS uit
+      // client/src/site2027/host.ts, om dezelfde reden als de padtoets
+      // hieronder: dit draait voor de bundle.
       var host = window.location.hostname.toLowerCase();
-      if (host === '2027.eclectik.co' || host === 'www.2027.eclectik.co') return;
+      if (host === '2027.eclectik.co' || host === 'www.2027.eclectik.co' || host === 'www.letsbmai.com' || host === 'letsbmai.com') return;
 
       var path = window.location.pathname;
       if (path === '/s' || path.indexOf('/s/') === 0) return;
@@ -138,11 +140,13 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <!-- Reserve voor de testsite: op 2027.eclectik.co staat de robots-meta op
-         noindex. De echte grendel is de X-Robots-Tag-header in vercel.json. -->
+         noindex, en op het BMAI-domein letsbmai.com zolang BMAI_VERBORGEN aan
+         staat (de lijst dupliceert dan ook BMAI_HOSTS). De echte grendel is de
+         X-Robots-Tag-header in vercel.json. -->
     <script>
     (function () {
       var host = window.location.hostname.toLowerCase();
-      if (host !== '2027.eclectik.co' && host !== 'www.2027.eclectik.co') return;
+      if (host !== '2027.eclectik.co' && host !== 'www.2027.eclectik.co' && host !== 'www.letsbmai.com' && host !== 'letsbmai.com') return;
       ['robots', 'googlebot'].forEach(function (name) {
         var meta = document.querySelector('meta[name="' + name + '"]');
         if (meta) meta.setAttribute('content', 'noindex, nofollow');
