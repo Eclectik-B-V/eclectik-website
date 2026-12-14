@@ -534,7 +534,7 @@ Pas in dezelfde file de bestaande `hostRegels` aan zodat regels met een bestemmi
 
 - [ ] **Step 2: Draai de volledige controle.** Run: `pnpm check && pnpm test && pnpm build`. Expected: geen typefouten, alle tests groen, build slaagt.
 
-- [ ] **Step 3: Zoek naar streepjes in wat deze branch wijzigde.** Run: `git diff origin/main...HEAD | grep -n -E "^\+.*(—|–)"`. Expected: geen uitvoer.
+- [ ] **Step 3: Zoek naar streepjes in wat deze branch wijzigde.** Run: `git diff origin/main...HEAD | perl -CSD -ne 'print "$.:$_" if /^\+.*[\x{2013}\x{2014}]/'`. Expected: geen uitvoer. Het patroon noemt de tekens bij hun codepunt, zodat dit plan er zelf geen bevat.
 
 - [ ] **Step 4: Commit.** Bericht `chore(bmai): dev-server voor de BMAI-variant`.
 
