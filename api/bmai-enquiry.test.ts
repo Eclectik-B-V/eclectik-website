@@ -61,7 +61,7 @@ describe("api/bmai-enquiry: de poort", () => {
     expect(sendMock).not.toHaveBeenCalled();
   });
 
-  it("weigert een interesse buiten de drie", async () => {
+  it("weigert een interesse buiten de vier", async () => {
     const res = await post(validBody({ interest: "book" }));
     expect(res.status).toBe(400);
     expect(fetchMock).not.toHaveBeenCalled();
@@ -170,5 +170,59 @@ describe("api/bmai-enquiry: wanneer is hij binnen", () => {
     sendMock.mockRejectedValue(new Error("boom"));
     const res = await post();
     expect(res.status).toBe(502);
+  });
+});
+
+describe("api/bmai-enquiry: de soort facilitated", () => {
+  it("neemt een aanvraag voor een facilitated workshop aan", async () => {
+    const res = await post(validBody({ interest: "facilitated" }));
+    expect(res.status).toBe(200);
+    expect(mail().subject).toContain("A BMAI Facilitated Workshop");
+    expect(mail().html).toContain("A BMAI Facilitated Workshop");
+    expect(crmBody(fetchMock.mock.calls[0]).interest).toBe("facilitated");
+  });
+});
+
+describe("api/bmai-enquiry: zonder site (het formulier op www)", () => {
+  it("gaat naar het CRM en meldt de leads-tab, zonder testregel", async () => {
+    const res = await post();
+    expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(mail().subject).toBe("BMAI enquiry: Marco de Vries, Becoming a BMAI partner");
+    expect(mail().html).toContain("In the leads tab");
+    expect(mail().html).not.toContain("Test:");
+  });
+});
+
+describe.each([
+  ["letsbmai", "[letsbmai test] ", "www.letsbmai.com"],
+  ["2027", "[2027 test] ", "2027.eclectik.co"],
+])("api/bmai-enquiry: testbron %s", (site, label, host) => {
+  it("stuurt alleen een testmail, geen CRM", async () => {
+    const res = await post(validBody({ site }));
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(mail().subject.startsWith(`${label}BMAI enquiry: `)).toBe(true);
+    expect(mail().html).toContain(
+      `<strong>Test:</strong> submitted on ${host}, not stored in the CRM.`
+    );
+    expect(mail().html).not.toContain("In the leads tab");
+  });
+});
+
+describe("api/bmai-enquiry: testbron en fouten", () => {
+  it("geeft 502 als de testmail mislukt", async () => {
+    sendMock.mockResolvedValue({ data: null, error: { message: "nope" } });
+    const res = await post(validBody({ site: "letsbmai" }));
+    expect(res.status).toBe(502);
+    expect(res.body).toEqual({ error: "Could not store the enquiry" });
+  });
+
+  it("weigert een onbekende site", async () => {
+    const res = await post(validBody({ site: "staging" }));
+    expect(res.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(sendMock).not.toHaveBeenCalled();
   });
 });

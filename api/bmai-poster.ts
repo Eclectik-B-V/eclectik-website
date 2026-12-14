@@ -5,6 +5,7 @@ import { z } from "zod";
 // die de client wel heeft.
 import { sanitizeSubject } from "./_mail-subject.js";
 import { escapeHtml } from "./_html.js";
+import { TESTBRONNEN } from "./_testbron.js";
 
 /**
  * Download van de BMAI-poster (A3, twee pagina's) vanaf /bmai, en van de BMAI
@@ -56,12 +57,6 @@ const DOCUMENTS = {
     event: "bmai_guide_download",
     label: "BMAI workshop guide",
   },
-} as const;
-
-// Alles wat per testbron verschilt: het label voor het onderwerp en de host in de testregel.
-const TESTBRONNEN = {
-  "2027": { label: "[2027 test] ", host: "2027.eclectik.co" },
-  letsbmai: { label: "[letsbmai test] ", host: "www.letsbmai.com" },
 } as const;
 
 const BodySchema = z.object({

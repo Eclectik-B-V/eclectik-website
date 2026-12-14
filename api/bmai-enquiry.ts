@@ -5,6 +5,7 @@ import { z } from "zod";
 // die de client wel heeft.
 import { sanitizeSubject } from "./_mail-subject.js";
 import { escapeHtml } from "./_html.js";
+import { TESTBRONNEN } from "./_testbron.js";
 
 /**
  * Aanvragen vanaf /bmai, naar het CRM zodat ze in de leads-tab verschijnen.
@@ -26,12 +27,15 @@ import { escapeHtml } from "./_html.js";
 /**
  * Wat iemand komt bespreken. Korte ids gaan het CRM in, zodat filteren in de
  * leads-tab niet afhangt van een zin die we later herschrijven. De labels zijn
- * alleen voor de mail. Houd in sync met INTERESTS in client/src/pages/Bmai.tsx.
+ * alleen voor de mail. De oude pagina (client/src/pages/Bmai.tsx) biedt bewust
+ * drie van de vier aan: facilitated is er alleen voor de BMAI-pagina's op het
+ * eigen domein.
  */
 export const INTERESTS = {
   organisation: "Using BMAI in my organisation",
   partner: "Becoming a BMAI partner",
   app: "The BMAI Canvas app",
+  facilitated: "A BMAI Facilitated Workshop",
 } as const;
 
 type Interest = keyof typeof INTERESTS;
@@ -49,6 +53,9 @@ const BodySchema = z.object({
   consent: z.literal(true),
   consentMarketing: z.boolean().default(false),
   src: z.string().trim().max(100).optional(),
+  // Alleen formulieren van een testbron sturen dit mee (testsite of het
+  // BMAI-domein). Het formulier op www stuurt het niet.
+  site: z.enum(["2027", "letsbmai"]).optional(),
 });
 
 type Body = z.infer<typeof BodySchema>;
@@ -115,6 +122,7 @@ async function sendNotification(data: Body, storedInCrm: boolean): Promise<boole
     return false;
   }
 
+  const testbron = data.site ? TESTBRONNEN[data.site] : undefined;
   const fullName = `${data.firstName} ${data.lastName}`;
   const interestLabel = INTERESTS[data.interest];
 
@@ -124,7 +132,9 @@ async function sendNotification(data: Body, storedInCrm: boolean): Promise<boole
       to,
       replyTo: data.email,
       // sanitizeSubject, niet escapeHtml: een onderwerp is een headerveld.
-      subject: sanitizeSubject(`BMAI enquiry: ${fullName}, ${interestLabel}`),
+      subject: sanitizeSubject(
+        `${testbron?.label ?? ""}BMAI enquiry: ${fullName}, ${interestLabel}`
+      ),
       html: `
         <h2>New BMAI enquiry</h2>
         <p><strong>Interested in:</strong> ${escapeHtml(interestLabel)}</p>
@@ -134,9 +144,13 @@ async function sendNotification(data: Body, storedInCrm: boolean): Promise<boole
         ${data.role ? `<p><strong>Role:</strong> ${escapeHtml(data.role)}</p>` : ""}
         <p><strong>Marketing opt-in:</strong> ${data.consentMarketing ? "yes" : "no"}</p>
         ${data.src ? `<p><strong>Source:</strong> ${escapeHtml(data.src)}</p>` : ""}
-        <p><strong>In the leads tab:</strong> ${
-          storedInCrm ? "yes" : "no, the CRM did not take it. Add this one by hand."
-        }</p>
+        ${
+          testbron
+            ? `<p><strong>Test:</strong> submitted on ${testbron.host}, not stored in the CRM.</p>`
+            : `<p><strong>In the leads tab:</strong> ${
+                storedInCrm ? "yes" : "no, the CRM did not take it. Add this one by hand."
+              }</p>`
+        }
       `,
     });
     if (error) {
@@ -160,6 +174,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "Invalid request" });
   }
   const data = parsed.data;
+
+  // Testbron: geen CRM, alleen de mail. Lukt die niet, dan is er niets bewaard.
+  if (data.site) {
+    const notified = await sendNotification(data, false);
+    if (!notified) {
+      return res.status(502).json({ error: "Could not store the enquiry" });
+    }
+    return res.status(200).json({ ok: true });
+  }
 
   const storedInCrm = await sendCrmSignal(data);
   const notified = await sendNotification(data, storedInCrm);
