@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BMAI_HOSTS, BMAI_VERBORGEN, SITE2027_HOSTS } from "./host";
 
-// De hostlijst staat op drie plekken: host.ts, de twee inline scripts in client/index.html
+// De hostlijst staat op drie plekken: host.ts (de BMAI-hosts in shared/bmaiSite.ts), de twee inline scripts in client/index.html
 // en de headerregels in vercel.json: twee voor de testsite en twee voor de BMAI-hosts. Deze test
 // houdt ze gelijk. De vierde plek, de korte reviewlink in api/review-start.ts met zijn rewrites,
 // wordt bewaakt in api/review-start.test.ts.
