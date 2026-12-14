@@ -67,9 +67,9 @@ describe("isBmaiHost", () => {
 });
 
 describe("schakelaars en origins van BMAI", () => {
-  it("beginstand: verborgen, en de Eclectik-site linkt nog niet door", () => {
+  it("stand: nog verborgen, maar de Eclectik-site linkt door naar het eigen domein", () => {
     expect(BMAI_VERBORGEN).toBe(true);
-    expect(BMAI_OP_EIGEN_DOMEIN).toBe(false);
+    expect(BMAI_OP_EIGEN_DOMEIN).toBe(true);
   });
   it("de canonieke origin is www", () => expect(BMAI_ORIGIN).toBe("https://www.letsbmai.com"));
   it("linkt naar de testsite tot www de nieuwe site toont", () => {

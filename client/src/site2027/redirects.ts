@@ -17,8 +17,8 @@ export const OVERSTAP_REDIRECTS: readonly Doorverwijzing[] = [
   { van: "/s/:pad*", naar: "/" },
 ];
 
-// Doorverwijzingen van de Eclectik-site naar het eigen BMAI-domein. Ze komen pas in
-// vercel.json als BMAI_OP_EIGEN_DOMEIN aan gaat.
+// Doorverwijzingen van de Eclectik-site naar het eigen BMAI-domein. Ze staan als tijdelijke
+// redirects (302) in vercel.json, per testhost, omdat BMAI_OP_EIGEN_DOMEIN aan staat.
 export const BMAI_DOMEIN_REDIRECTS: readonly Doorverwijzing[] = [
   { van: "/bmai", naar: `${BMAI_ORIGIN}/` },
   { van: "/bmai/workshop-guide", naar: `${BMAI_ORIGIN}/workshop-guide` },

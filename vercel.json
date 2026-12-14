@@ -248,6 +248,30 @@
       "source": "/events/zurich-2026",
       "destination": "/events/zurich-2027",
       "permanent": true
+    },
+    {
+      "source": "/bmai",
+      "destination": "https://www.letsbmai.com/",
+      "permanent": false,
+      "has": [{ "type": "host", "value": "2027.eclectik.co" }]
+    },
+    {
+      "source": "/bmai/workshop-guide",
+      "destination": "https://www.letsbmai.com/workshop-guide",
+      "permanent": false,
+      "has": [{ "type": "host", "value": "2027.eclectik.co" }]
+    },
+    {
+      "source": "/bmai",
+      "destination": "https://www.letsbmai.com/",
+      "permanent": false,
+      "has": [{ "type": "host", "value": "www.2027.eclectik.co" }]
+    },
+    {
+      "source": "/bmai/workshop-guide",
+      "destination": "https://www.letsbmai.com/workshop-guide",
+      "permanent": false,
+      "has": [{ "type": "host", "value": "www.2027.eclectik.co" }]
     }
   ],
   "rewrites": [

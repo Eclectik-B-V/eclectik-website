@@ -43,8 +43,8 @@ export const BMAI_ORIGIN = "https://www.letsbmai.com";
 export const BMAI_VERBORGEN: boolean = true;
 
 // Bepaalt of de Eclectik-site naar www.letsbmai.com doorlinkt in plaats van naar de BMAI-pagina op de eigen site.
-// Zet op true zodra het domein live is en BMAI_VERBORGEN op false staat.
-export const BMAI_OP_EIGEN_DOMEIN: boolean = false;
+// Staat aan sinds het domein live is. De doorverwijzingen van /bmai staan daarvoor in vercel.json, alleen op de testhosts.
+export const BMAI_OP_EIGEN_DOMEIN: boolean = true;
 
 export function isBmaiHost(hostname: string): boolean {
   const host = hostname.toLowerCase().replace(/\.$/, "");
