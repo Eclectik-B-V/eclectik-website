@@ -1,5 +1,6 @@
 import Shell2027 from "../components/Shell2027";
 import { PageIntro, Pill } from "../components/ui";
+import { isBmaiSite } from "../host";
 import { LINKS } from "../links";
 
 // 404 in de stijl van B. Tekst letterlijk van de oude pagina (client/src/pages/NotFound.tsx), die
@@ -18,7 +19,7 @@ export default function NotFound2027() {
           It may have been moved or deleted.
         </p>
         <div className="mt-8">
-          <Pill href={LINKS.home} tone="navy">
+          <Pill href={isBmaiSite() ? LINKS.bmai : LINKS.home} tone="navy">
             Go Home
           </Pill>
         </div>

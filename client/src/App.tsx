@@ -48,12 +48,13 @@ import { isSessionInvitePath } from "@/data/sessionInvite";
 import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
-import { isNieuweSite, isSite2027 } from "@/site2027/host";
+import { isBmaiSite, isNieuweSite, isSite2027 } from "@/site2027/host";
 import { startReviewToegang } from "@/site2027/review/toegang";
 
 // Lazy, zodat de testsite niet in de bundle van www zit. Alleen host.ts (hierboven) is een
 // statische import uit site2027.
 const Router2027 = lazy(() => import("@/site2027/Router2027"));
+const RouterBmai = lazy(() => import("@/site2027/RouterBmai"));
 const ReviewLayer = lazy(() => import("@/site2027/review/ReviewLayer"));
 
 function Router() {
@@ -163,7 +164,11 @@ function App() {
   // De routerkeuze volgt isNieuweSite() (schakelaar NIEUWE_SITE_OP_WWW), de bare-voorwaarde
   // blijft de host lezen via isSite2027(): die sluit de testhost, /s/* en /e/* van tracking uit.
   // Zet de schakelaar pas om als de live-only routes in de nieuwe router zitten.
-  const bare = isSite2027() || isSessionInvitePath(location) || isEventConfirmPath(location);
+  //
+  // Het BMAI-domein (www.letsbmai.com) heeft een eigen router en voorlopig geen cookiebanner
+  // en geen LinkedIn-tag: opBmai staat daarom ook in bare.
+  const opBmai = isBmaiSite();
+  const bare = opBmai || isSite2027() || isSessionInvitePath(location) || isEventConfirmPath(location);
   const useRouter2027 = isNieuweSite();
 
   useEffect(() => {
@@ -185,7 +190,11 @@ function App() {
                 de tabvolgorde te staan. */}
             {!bare && <CookieBanner />}
             {!bare && <LinkedInInsightTag />}
-            {useRouter2027 ? (
+            {opBmai ? (
+              <Suspense fallback={null}>
+                <RouterBmai />
+              </Suspense>
+            ) : useRouter2027 ? (
               <Suspense fallback={null}>
                 <Router2027 />
               </Suspense>

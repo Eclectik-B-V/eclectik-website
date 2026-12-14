@@ -28,3 +28,13 @@ export const SITE2027_SHARED_ROUTES = [
   "/microsoft",
   "/events/amsterdam-2026/registrations",
 ] as const;
+
+// Paden van www.letsbmai.com: alleen de BMAI-pagina en de workshop guide.
+export const BMAI_ROUTES = { bmai: "/", workshopGuide: "/workshop-guide" } as const;
+
+// De paden die BMAI op www.eclectik.co had. Op het BMAI-domein sturen ze in een keer door
+// naar een route van het domein zelf, zodat een oude link nooit een ketting vormt.
+export const BMAI_INTERNE_REDIRECTS = [
+  { van: "/bmai", naar: "/" },
+  { van: "/bmai/workshop-guide", naar: "/workshop-guide" },
+] as const;
