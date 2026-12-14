@@ -29,10 +29,11 @@ import { escapeHtml } from "./_html.js";
  * mail lukt. Mislukken ze allebei, dan krijgt de bezoeker een fout en geen
  * link, want dan zijn we de lead kwijt.
  *
- * Inzendingen van de testsite (`site: "2027"`, 2027.eclectik.co) gaan niet naar
- * het CRM, op besluit van Olivier. Dan is er alleen de melding, met
- * "[2027 test]" in het onderwerp. Lukt die mail niet, dan is de inzending
- * kwijt en volgt een 502 zonder link.
+ * Testinzendingen gaan niet naar het CRM, op besluit van Olivier. Het veld `site`
+ * noemt de bron: "2027" (de testsite, 2027.eclectik.co) of "letsbmai" (het BMAI-domein
+ * www.letsbmai.com zolang dat verborgen is). Dan is er alleen de melding, met
+ * "[2027 test]" of "[letsbmai test]" in het onderwerp. Lukt die mail niet, dan is
+ * de inzending kwijt en volgt een 502 zonder link.
  *
  * Over de grendel: de PDF staat in client/public/downloads met een willekeurig
  * achtervoegsel in de naam. De client-bundle kent dat pad niet; alleen dit
@@ -57,6 +58,12 @@ const DOCUMENTS = {
   },
 } as const;
 
+// Alles wat per testbron verschilt: het label voor het onderwerp en de host in de testregel.
+const TESTBRONNEN = {
+  "2027": { label: "[2027 test] ", host: "2027.eclectik.co" },
+  letsbmai: { label: "[letsbmai test] ", host: "www.letsbmai.com" },
+} as const;
+
 const BodySchema = z.object({
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(200),
@@ -65,8 +72,8 @@ const BodySchema = z.object({
   consentMarketing: z.boolean().optional().default(false),
   // "I would also like to talk about a BMAI workshop".
   workshop: z.boolean().optional().default(false),
-  // Alleen het formulier van de testsite stuurt dit mee.
-  site: z.literal("2027").optional(),
+  // Alleen formulieren van een testbron sturen dit mee.
+  site: z.enum(["2027", "letsbmai"]).optional(),
   src: z.string().trim().max(100).optional(),
   // Welk document de bezoeker krijgt. Zonder veld: de poster, zoals op www.
   document: z.enum(["poster", "guide"]).optional().default("poster"),
@@ -127,7 +134,7 @@ async function sendCrmSignal(data: Body): Promise<boolean> {
 
 /** Interne melding. Geeft terug of de mail is aangenomen; gooit nooit. */
 async function sendNotification(data: Body, storedInCrm: boolean): Promise<boolean> {
-  const isTest = data.site === "2027";
+  const testbron = data.site ? TESTBRONNEN[data.site] : undefined;
   const doc = DOCUMENTS[data.document];
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
@@ -144,7 +151,7 @@ async function sendNotification(data: Body, storedInCrm: boolean): Promise<boole
       replyTo: data.email,
       // sanitizeSubject, niet escapeHtml: een onderwerp is een headerveld.
       subject: sanitizeSubject(
-        `${isTest ? "[2027 test] " : ""}${doc.label} download: ${data.name}, ${data.company}`
+        `${testbron?.label ?? ""}${doc.label} download: ${data.name}, ${data.company}`
       ),
       html: `
         <h2>${doc.label} downloaded</h2>
@@ -155,8 +162,8 @@ async function sendNotification(data: Body, storedInCrm: boolean): Promise<boole
         <p><strong>Workshop:</strong> ${data.workshop ? "yes" : "no"}</p>
         ${data.src ? `<p><strong>Source:</strong> ${escapeHtml(data.src)}</p>` : ""}
         ${
-          isTest
-            ? "<p><strong>Test:</strong> submitted on 2027.eclectik.co, not stored in the CRM.</p>"
+          testbron
+            ? `<p><strong>Test:</strong> submitted on ${testbron.host}, not stored in the CRM.</p>`
             : `<p><strong>In the leads tab:</strong> ${
                 storedInCrm ? "yes" : "no, the CRM did not take it. Add this one by hand."
               }</p>`
@@ -185,8 +192,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   const data = parsed.data;
 
-  // Testsite: geen CRM, alleen de mail. Lukt die niet, dan is er niets bewaard.
-  if (data.site === "2027") {
+  // Testbron: geen CRM, alleen de mail. Lukt die niet, dan is er niets bewaard.
+  if (data.site) {
     const notified = await sendNotification(data, false);
     if (!notified) {
       return res.status(502).json({ error: "Could not store the request" });

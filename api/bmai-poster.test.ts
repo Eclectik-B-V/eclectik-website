@@ -67,8 +67,8 @@ describe("api/bmai-poster: de poort", () => {
     expect(crmBody(fetchMock.mock.calls[0]).consentMarketing).toBe(false);
   });
 
-  it("weigert een site die niet 2027 is", async () => {
-    const res = await post(validBody({ site: "2026" }));
+  it.each(["2026", "letsbmai.com", "LETSBMAI", ""])("weigert de onbekende site '%s'", async (site) => {
+    const res = await post(validBody({ site }));
     expect(res.status).toBe(400);
     expect(res.body.url).toBeUndefined();
     expect(fetchMock).not.toHaveBeenCalled();
@@ -232,6 +232,39 @@ describe("api/bmai-poster: inzendingen van de testsite", () => {
     await post();
     expect(mail().subject).not.toContain("[2027 test]");
     expect(mail().html).not.toContain("Test:");
+  });
+});
+
+describe("api/bmai-poster: het BMAI-domein zolang het verborgen is", () => {
+  const postBmai = (over: Record<string, unknown> = {}) => post(validBody({ site: "letsbmai", ...over }));
+
+  it("geeft de poster en slaat het CRM over, ook met CRM-instellingen", async () => {
+    const res = await postBmai();
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true, url: POSTER_URL });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("zet [letsbmai test] voor het onderwerp en noemt het domein in de mail", async () => {
+    await postBmai();
+    expect(mail().subject).toBe("[letsbmai test] BMAI poster download: Marco de Vries, Acme BV");
+    expect(mail().html).toContain(
+      "<p><strong>Test:</strong> submitted on www.letsbmai.com, not stored in the CRM.</p>",
+    );
+    expect(mail().html).not.toContain("2027.eclectik.co");
+  });
+
+  it("geeft 502 zonder link als de mail mislukt", async () => {
+    sendMock.mockResolvedValue({ data: null, error: { message: "kapot" } });
+    const res = await postBmai();
+    expect(res.status).toBe(502);
+    expect(res.body.url).toBeUndefined();
+  });
+
+  it("geeft de guide met het eigen onderwerp", async () => {
+    const res = await postBmai({ document: "guide" });
+    expect(res.body).toEqual({ ok: true, url: GUIDE_URL });
+    expect(mail().subject).toBe("[letsbmai test] BMAI workshop guide download: Marco de Vries, Acme BV");
   });
 });
 

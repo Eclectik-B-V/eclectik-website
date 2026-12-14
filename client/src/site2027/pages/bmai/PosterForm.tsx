@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { bouwPosterBody, valideerPosterVelden, type BmaiDocument } from "../../bmaiForm";
+import { bouwPosterBody, posterTestbron, valideerPosterVelden, type BmaiDocument } from "../../bmaiForm";
 import { LINKS } from "../../links";
 import { SmartLink } from "../../components/ui";
-import { isSite2027 } from "../../host";
+import { BMAI_VERBORGEN, isBmaiSite, isSite2027 } from "../../host";
 import { trackBmaiGuideDownload, trackBmaiPosterDownload } from "@/lib/tracking";
 
 // Alles wat per document verschilt. De poster volgt www (client/src/pages/Bmai.tsx).
@@ -53,7 +53,11 @@ export default function PosterForm({ document = "poster" }: { document?: BmaiDoc
       const res = await fetch("/api/bmai-poster", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bouwPosterBody(velden, isSite2027(), document)),
+        body: JSON.stringify(bouwPosterBody(
+          velden,
+          posterTestbron({ opSite2027: isSite2027(), opBmai: isBmaiSite(), bmaiVerborgen: BMAI_VERBORGEN }),
+          document,
+        )),
       });
       const body = await res.json().catch(() => null);
       if (!res.ok || typeof body?.url !== "string") throw new Error(String(res.status));
