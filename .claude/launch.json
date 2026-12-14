@@ -14,6 +14,12 @@
       "port": 5174
     },
     {
+      "name": "eclectik-site-bmai",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "VITE_SITE=bmai pnpm exec vite --port 5175 --strictPort"],
+      "port": 5175
+    },
+    {
       "name": "design-reference",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "4177", "--directory", "design-reference/design_handoff_eclectik_homepage"],
