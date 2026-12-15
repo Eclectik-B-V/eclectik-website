@@ -74,23 +74,23 @@ export default {
     // is de garantie dat geen bestelling kwijtraakt, en een herhaling door Stripe om de bevestiging
     // kan die melding niet beter maken.
     let bevestiging: Bevestiging = "no-address";
-    const koper = bouwKopersMail({ sessie, plekken, livemode: event.livemode });
-    if (koper) {
-      try {
+    try {
+      const koper = bouwKopersMail({ sessie, plekken, livemode: event.livemode });
+      if (koper) {
         const { error } = await resend.emails.send(
           { from, to: koper.to, replyTo: to, subject: koper.subject, html: koper.html },
           { idempotencyKey: `bmai-koper-${sessie.id}` }
         );
         if (error) {
-          console.error("stripe-webhook: bevestiging aan de koper mislukt", error);
+          console.error("stripe-webhook: bevestiging aan de koper mislukt", { message: error.message });
           bevestiging = "failed";
         } else {
           bevestiging = "sent";
         }
-      } catch (err) {
-        console.error("stripe-webhook: bevestiging aan de koper mislukt", { message: (err as Error).message });
-        bevestiging = "failed";
       }
+    } catch (err) {
+      console.error("stripe-webhook: bevestiging aan de koper mislukt", { message: (err as Error).message });
+      bevestiging = "failed";
     }
 
     try {

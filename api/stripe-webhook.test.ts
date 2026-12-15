@@ -5,6 +5,12 @@ import { stubConsole, XSS, XSS_ESCAPED } from "./_test-helpers.js";
 
 const { sendMock, regelsMock } = vi.hoisted(() => ({ sendMock: vi.fn(), regelsMock: vi.fn() }));
 
+// bouwKopersMail blijft de echte functie, maar als spy zodat een test hem eenmalig kan laten gooien.
+vi.mock("./_bmai-bestelmail.js", async importOriginal => {
+  const echt = await importOriginal<typeof import("./_bmai-bestelmail.js")>();
+  return { ...echt, bouwKopersMail: vi.fn(echt.bouwKopersMail) };
+});
+
 vi.mock("resend", () => ({
   Resend: class {
     emails = { send: sendMock };
@@ -27,6 +33,7 @@ vi.mock("stripe", async importOriginal => {
 });
 
 import Stripe from "stripe";
+import * as bestelmail from "./_bmai-bestelmail.js";
 
 const SECRET = "whsec_test";
 const URL_BMAI = "https://www.letsbmai.com/api/stripe-webhook";
@@ -366,6 +373,53 @@ describe("api/stripe-webhook: de bevestiging aan de koper", () => {
     expect(bevestiging().html).not.toContain(XSS);
   });
 
+  it("escapet de naam van de persoon en het bedrijf in de melding", async () => {
+    await handler.fetch(
+      verzoek(
+        gebeurtenis(
+          {},
+          { customer_details: { ...sessie().customer_details, individual_name: XSS, business_name: XSS } }
+        )
+      )
+    );
+    expect(melding().html).toContain(XSS_ESCAPED);
+    expect(melding().html).not.toContain(XSS);
+  });
+
+  it("valt terug op collected_information.individual_name voor de naam", async () => {
+    await handler.fetch(
+      verzoek(
+        gebeurtenis(
+          {},
+          {
+            customer_details: {
+              business_name: "Acme BV",
+              email: "marco@acme-corp.com",
+              address: { country: "NL" },
+              tax_ids: [],
+            },
+            collected_information: { individual_name: "Anna Jansen" },
+          }
+        )
+      )
+    );
+    expect(bevestiging().html.startsWith("<p>Hi Anna Jansen,</p>")).toBe(true);
+    expect(melding().html).toContain("<strong>Name:</strong> Anna Jansen");
+  });
+
+  it("geeft 200 en stuurt de melding als het bouwen van de bevestiging gooit", async () => {
+    vi.mocked(bestelmail.bouwKopersMail).mockImplementationOnce(() => {
+      throw new Error("bouwen mislukt");
+    });
+    const r = await handler.fetch(verzoek());
+    expect(r.status).toBe(200);
+    expect(sendMock).toHaveBeenCalledTimes(1);
+    expect(sendMock.mock.calls[0][0].to).toBe("hello@eclectik.co");
+    expect(melding().html).toContain(
+      "<strong>Confirmation to buyer:</strong> NOT sent, please confirm by hand"
+    );
+  });
+
   it("stuurt zonder e-mailadres alleen de melding", async () => {
     const r = await handler.fetch(
       verzoek(
@@ -382,18 +436,25 @@ describe("api/stripe-webhook: de bevestiging aan de koper", () => {
   });
 
   it("geeft 200 en meldt het als de bevestiging een fout geeft", async () => {
-    sendMock.mockResolvedValueOnce({ data: null, error: { message: "nee" } });
+    sendMock.mockResolvedValueOnce({
+      data: null,
+      error: { name: "validation_error", message: "The to field is invalid." },
+    });
     const r = await handler.fetch(verzoek());
     expect(r.status).toBe(200);
+    expect(console_.errorSpy).toHaveBeenCalled();
+    expect(JSON.stringify(console_.errorSpy.mock.calls)).not.toContain("marco@acme-corp.com");
     expect(melding().html).toContain(
       "<strong>Confirmation to buyer:</strong> NOT sent, please confirm by hand"
     );
   });
 
   it("geeft 200 en meldt het als de bevestiging gooit", async () => {
-    sendMock.mockRejectedValueOnce(new Error("netwerk"));
+    sendMock.mockRejectedValueOnce(new Error("fetch failed: ECONNRESET"));
     const r = await handler.fetch(verzoek());
     expect(r.status).toBe(200);
+    expect(console_.errorSpy).toHaveBeenCalled();
+    expect(JSON.stringify(console_.errorSpy.mock.calls)).not.toContain("marco@acme-corp.com");
     expect(melding().html).toContain(
       "<strong>Confirmation to buyer:</strong> NOT sent, please confirm by hand"
     );
