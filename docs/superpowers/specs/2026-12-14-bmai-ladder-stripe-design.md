@@ -51,7 +51,7 @@ Voorstellen van de bouwer die Olivier heeft gezien en niet heeft gecorrigeerd. Z
 - Stap 5 is dezelfde dienst als de huidige kaart "Request a BMAI Facilitated Workshop".
 - De factuur van stap 5 stuurt Olivier zelf vanuit Stripe na akkoord. Daar wordt niets voor gebouwd.
 - Ook voor stap 4 komt de factuur uit Stripe. Dat volgt uit het besluit bij stap 5 ("factuur via Stripe"). Hoe de facturen daarna in e-Boekhouden komen, hoort bij live.
-- De koper krijgt van Eclectik geen aparte bevestigingsmail. De bedankpagina bevestigt de boeking, Stripe stuurt bij live de factuur, en Eclectik mailt daarna zelf over de datum.
+- De koper krijgt van Eclectik geen aparte bevestigingsmail. De bedankpagina bevestigt de boeking, Stripe stuurt bij live de factuur, en Eclectik mailt daarna zelf over de datum. (Vervangen op 15 december 2026: zie `2026-12-15-bmai-kopersmail-design.md`.)
 
 ## Doelen
 
@@ -205,7 +205,7 @@ Het pakket `stripe` komt erbij als dependency. Het wordt alleen in `api/` gebrui
 - Het aantal plekken staat niet in de melding zelf. Het endpoint vraagt de regels van de sessie bij Stripe op. Lukt dat niet, of komt er geen aantal uit, dan gaat de mail toch uit, met de bedragen en de opmerking dat het aantal in Stripe staat.
 - Is het een testbetaling, dan begint het onderwerp met `[stripe test]`.
 - Lukt de mail niet, dan antwoordt het met een fout, zodat Stripe de melding opnieuw stuurt. Zo raakt een betaalde bestelling niet kwijt. In testmodus probeert Stripe het maar een paar keer in enkele uren, live enkele dagen. In beide gevallen staat de mislukte melding in Stripe en is hij daar opnieuw te versturen.
-- De koper krijgt geen mail van dit endpoint.
+- De koper krijgt geen mail van dit endpoint. (Vervangen op 15 december 2026: zie `2026-12-15-bmai-kopersmail-design.md`.)
 - Stripe kan dezelfde melding vaker sturen. De mail krijgt het id van de melding mee als sleutel tegen dubbel verzenden, als Resend dat ondersteunt. Zo niet, dan is een zeldzame dubbele mail aanvaardbaar.
 
 Er komt geen datastore bij. De bron van waarheid voor bestellingen is Stripe.
@@ -281,7 +281,7 @@ Elke stap die buiten de werkmap iets verandert, wordt eerst aan Olivier voorgele
 - De teksten van de vijf stappen zijn een voorstel. Let op de naam "session leader": de pagina zegt elders "facilitator".
 - De notitielaag voor reviewers draait niet op het BMAI-domein. Feedback op de ladder komt dus via de sessie of per mail.
 - De btw-aanname bij de boekhouder nagaan voor live, en met hem afspreken hoe Stripe en e-Boekhouden op elkaar aansluiten.
-- De koper krijgt geen bevestigingsmail van Eclectik zelf. Wil je die wel, dan komt er een tweede mail bij de melding van Stripe.
+- De koper krijgt geen bevestigingsmail van Eclectik zelf. Wil je die wel, dan komt er een tweede mail bij de melding van Stripe. (Vervangen op 15 december 2026: zie `2026-12-15-bmai-kopersmail-design.md`.)
 - De drie extra vragen bij stap 2 en de pdf zijn nog niet aangeleverd.
 
 ## Wat de bouwer zelf beslist
