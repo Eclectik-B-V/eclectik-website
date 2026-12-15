@@ -261,6 +261,39 @@ describe("api/stripe-webhook: de mail", () => {
   });
 });
 
+describe("api/stripe-webhook: gratis boeking, korting en lege telling", () => {
+  it("stuurt een mail bij no_payment_required met totaal 0", async () => {
+    const r = await handler.fetch(
+      verzoek(gebeurtenis({}, { payment_status: "no_payment_required", amount_total: 0 }))
+    );
+    expect(r.status).toBe(200);
+    expect(sendMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("toont de korting als die er is", async () => {
+    await handler.fetch(
+      verzoek(gebeurtenis({}, { total_details: { amount_tax: 31185, amount_discount: 49500 } }))
+    );
+    expect(mail().html).toContain("Discount");
+    expect(mail().html).toContain("EUR 495.00");
+  });
+
+  it.each([["nul", { amount_tax: 31185, amount_discount: 0 }], ["afwezig", { amount_tax: 31185 }]])(
+    "toont geen korting bij %s",
+    async (_naam, totalen) => {
+      await handler.fetch(verzoek(gebeurtenis({}, { total_details: totalen })));
+      expect(mail().html).not.toContain("Discount");
+    }
+  );
+
+  it("telt een lege lijst als onbekend aantal", async () => {
+    regelsMock.mockResolvedValue({ data: [] });
+    await handler.fetch(verzoek());
+    expect(mail().subject).toBe("[stripe test] BMAI workshop booking: Acme BV");
+    expect(mail().html).toContain("see Stripe");
+  });
+});
+
 describe("api/stripe-webhook: wat geen mail oplevert", () => {
   it.each([
     ["een ander product", { metadata: { product: "iets-anders" } }],

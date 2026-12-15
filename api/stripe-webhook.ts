@@ -44,15 +44,18 @@ export default {
 
     if (!TYPES.includes(event.type)) return Response.json({ received: true });
     const sessie = event.data.object as Stripe.Checkout.Session;
-    if (sessie.metadata?.product !== WORKSHOP_PRODUCT || sessie.payment_status !== "paid") {
+    if (sessie.metadata?.product !== WORKSHOP_PRODUCT || sessie.payment_status === "unpaid") {
       return Response.json({ received: true });
     }
 
+    // Volgt Stripe's eigen regel: alleen "unpaid" wacht nog. Een boeking met een korting van 100% komt
+    // als "no_payment_required" binnen en moet ook een mail krijgen, anders gaat hij verloren.
     // Een mislukte telling mag de melding niet tegenhouden: het aantal staat dan als "see Stripe" in de mail.
     let plekken: number | null = null;
     try {
       const regels = await stripe.checkout.sessions.listLineItems(sessie.id);
-      plekken = regels.data.reduce((som, r) => som + (r.quantity ?? 0), 0);
+      const som = regels.data.reduce((totaal, r) => totaal + (r.quantity ?? 0), 0);
+      plekken = som > 0 ? som : null;
     } catch (err) {
       console.error("stripe-webhook: regels ophalen mislukt", { message: (err as Error).message });
     }

@@ -43,6 +43,9 @@ export function bouwBestelMail(invoer: {
     regel("VAT number as entered", btwnummers ? escapeHtml(btwnummers) : "not provided"),
     regel("Seats", plekken == null ? "see Stripe" : String(plekken)),
     regel("Amount excluding VAT", escapeHtml(bedrag(sessie.amount_subtotal, sessie.currency))),
+    (sessie.total_details?.amount_discount ?? 0) > 0
+      ? regel("Discount", escapeHtml(bedrag(sessie.total_details?.amount_discount, sessie.currency)))
+      : "",
     regel("VAT", escapeHtml(bedrag(sessie.total_details?.amount_tax, sessie.currency))),
     regel("Total", escapeHtml(bedrag(sessie.amount_total, sessie.currency))),
     betaling
