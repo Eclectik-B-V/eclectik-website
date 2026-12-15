@@ -78,7 +78,9 @@ function verzoek(
   });
 }
 
-const mail = () => sendMock.mock.calls[0][0];
+const mailAan = (adres: string) => sendMock.mock.calls.map(c => c[0]).find(m => m.to === adres);
+const melding = () => mailAan("hello@eclectik.co");
+const bevestiging = () => mailAan("marco@acme-corp.com");
 
 let console_: ReturnType<typeof stubConsole>;
 
@@ -163,8 +165,8 @@ describe("api/stripe-webhook: de mail", () => {
     const r = await handler.fetch(verzoek());
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ received: true });
-    expect(sendMock).toHaveBeenCalledTimes(1);
-    const m = mail();
+    expect(sendMock).toHaveBeenCalledTimes(2);
+    const m = melding();
     expect(m.from).toBe("site@eclectik.co");
     expect(m.to).toBe("hello@eclectik.co");
     expect(m.replyTo).toBe("marco@acme-corp.com");
@@ -175,7 +177,8 @@ describe("api/stripe-webhook: de mail", () => {
       "Marco de Vries",
       "marco@acme-corp.com",
       "NL",
-      "eu_vat NL123456789B01",
+      "NL123456789B01",
+      "<strong>Confirmation to buyer:</strong> sent",
       "EUR 1,485.00",
       "EUR 311.85",
       "EUR 1,796.85",
@@ -187,12 +190,14 @@ describe("api/stripe-webhook: de mail", () => {
     ]) {
       expect(m.html).toContain(stuk);
     }
-    expect(sendMock.mock.calls[0][1]).toEqual({ idempotencyKey: "stripe-event-evt_1" });
+    expect(m.html).not.toContain("eu_vat");
+    const sleutel = sendMock.mock.calls.find(c => c[0].to === "hello@eclectik.co")![1];
+    expect(sleutel).toEqual({ idempotencyKey: "stripe-event-evt_1" });
   });
 
   it("laat bij livemode het testvoorvoegsel, de testlink en de testzin weg", async () => {
     await handler.fetch(verzoek(gebeurtenis({ livemode: true })));
-    const m = mail();
+    const m = melding();
     expect(m.subject.startsWith("BMAI workshop booking:")).toBe(true);
     expect(m.html).toContain("https://dashboard.stripe.com/payments/pi_1");
     expect(m.html).not.toContain("test/");
@@ -202,7 +207,7 @@ describe("api/stripe-webhook: de mail", () => {
   it("schrijft een plek als 1 seat", async () => {
     regelsMock.mockResolvedValue({ data: [{ quantity: 1 }] });
     await handler.fetch(verzoek());
-    expect(mail().subject).toBe("[stripe test] BMAI workshop booking: Acme BV, 1 seat");
+    expect(melding().subject).toBe("[stripe test] BMAI workshop booking: Acme BV, 1 seat");
   });
 
   it("valt terug op collected_information, customer_email en name", async () => {
@@ -218,46 +223,195 @@ describe("api/stripe-webhook: de mail", () => {
         )
       )
     );
-    const m = mail();
+    const m = melding();
     expect(m.subject).toContain("Tweede BV");
     expect(m.html).toContain("Backup Naam");
     expect(m.replyTo).toBe("backup@acme-corp.com");
     expect(m.html).toContain("not provided");
+    expect(mailAan("backup@acme-corp.com")).toBeDefined();
   });
 
   it("zet (no company name) als er geen bedrijf is", async () => {
     await handler.fetch(
       verzoek(gebeurtenis({}, { customer_details: { email: "a@b.nl", address: { country: "NL" }, tax_ids: [] } }))
     );
-    expect(mail().subject).toContain("(no company name)");
+    expect(melding().subject).toContain("(no company name)");
   });
 
   it("laat een mail van async_payment_succeeded door", async () => {
     const r = await handler.fetch(verzoek(gebeurtenis({ type: "checkout.session.async_payment_succeeded" })));
     expect(r.status).toBe(200);
-    expect(sendMock).toHaveBeenCalledTimes(1);
+    expect(sendMock).toHaveBeenCalledTimes(2);
   });
 
   it("stuurt toch een mail als listLineItems gooit", async () => {
     regelsMock.mockRejectedValue(new Error("stripe stuk"));
     const r = await handler.fetch(verzoek());
     expect(r.status).toBe(200);
-    expect(mail().subject).toBe("[stripe test] BMAI workshop booking: Acme BV");
-    expect(mail().html).toContain("see Stripe");
+    expect(melding().subject).toBe("[stripe test] BMAI workshop booking: Acme BV");
+    expect(melding().html).toContain("see Stripe");
   });
 
   it("escapet wat van de koper komt", async () => {
     await handler.fetch(
       verzoek(gebeurtenis({}, { customer_details: { ...sessie().customer_details, business_name: XSS } }))
     );
-    expect(mail().html).toContain(XSS_ESCAPED);
-    expect(mail().html).not.toContain(XSS);
+    expect(melding().html).toContain(XSS_ESCAPED);
+    expect(melding().html).not.toContain(XSS);
   });
 
   it("gebruikt geen gedachtestreepjes", async () => {
     await handler.fetch(verzoek());
-    expect(mail().subject).not.toMatch(/[\u2013\u2014]/);
-    expect(mail().html).not.toMatch(/[\u2013\u2014]/);
+    expect(melding().subject).not.toMatch(/[\u2013\u2014]/);
+    expect(melding().html).not.toMatch(/[\u2013\u2014]/);
+  });
+});
+
+describe("api/stripe-webhook: de bevestiging aan de koper", () => {
+  it("stuurt de koper een bevestiging met de gegevens van de boeking", async () => {
+    const r = await handler.fetch(verzoek());
+    expect(r.status).toBe(200);
+    expect(sendMock).toHaveBeenCalledTimes(2);
+    const m = bevestiging();
+    expect(m.from).toBe("site@eclectik.co");
+    expect(m.to).toBe("marco@acme-corp.com");
+    expect(m.replyTo).toBe("hello@eclectik.co");
+    expect(m.subject).toBe("[test] Your BMAI Sessionleader workshop booking");
+    for (const stuk of [
+      "Hi Marco de Vries,",
+      "Thank you for booking the BMAI Sessionleader workshop.",
+      "Your 3 seats are booked.",
+      "We will email you within two working days to agree on a date. The workshop is online.",
+      "Acme BV",
+      "EUR 1,485.00",
+      "EUR 311.85",
+      "EUR 1,796.85",
+      "Questions? Reply to this email.",
+      "Let's BMAI.",
+      "The Eclectik team",
+      "This is a test payment. No money was taken.",
+    ]) {
+      expect(m.html).toContain(stuk);
+    }
+    const sleutel = sendMock.mock.calls.find(c => c[0].to === "marco@acme-corp.com")![1];
+    expect(sleutel).toEqual({ idempotencyKey: "bmai-koper-cs_test_1" });
+  });
+
+  it("stuurt de bevestiging voor de melding", async () => {
+    await handler.fetch(verzoek());
+    expect(sendMock.mock.calls[0][0].to).toBe("marco@acme-corp.com");
+    expect(sendMock.mock.calls[1][0].to).toBe("hello@eclectik.co");
+  });
+
+  it("laat bij livemode het testvoorvoegsel en de testzin weg", async () => {
+    await handler.fetch(verzoek(gebeurtenis({ livemode: true })));
+    expect(bevestiging().subject).toBe("Your BMAI Sessionleader workshop booking");
+    expect(bevestiging().html).not.toContain("This is a test payment");
+  });
+
+  it("schrijft een plek als Your seat is booked.", async () => {
+    regelsMock.mockResolvedValue({ data: [{ quantity: 1 }] });
+    await handler.fetch(verzoek());
+    expect(bevestiging().html).toContain("Your seat is booked.");
+  });
+
+  it("schrijft Your booking is confirmed. als het aantal onbekend is", async () => {
+    regelsMock.mockRejectedValue(new Error("stripe stuk"));
+    await handler.fetch(verzoek());
+    expect(bevestiging().html).toContain("Your booking is confirmed.");
+    expect(bevestiging().html).not.toContain("Seats");
+  });
+
+  it("begint met Hello, als de naam van de persoon ontbreekt", async () => {
+    await handler.fetch(
+      verzoek(
+        gebeurtenis(
+          {},
+          {
+            customer_details: {
+              business_name: "Acme BV",
+              name: "Acme BV",
+              email: "marco@acme-corp.com",
+              address: { country: "NL" },
+              tax_ids: [],
+            },
+          }
+        )
+      )
+    );
+    expect(bevestiging().html).toContain("<p>Hello,</p>");
+    expect(bevestiging().html).not.toContain("Hi ");
+    expect(melding().html).toContain("<strong>Name:</strong> not provided");
+  });
+
+  it("toont de korting in de bevestiging", async () => {
+    await handler.fetch(
+      verzoek(gebeurtenis({}, { total_details: { amount_tax: 31185, amount_discount: 14850 } }))
+    );
+    const html: string = bevestiging().html;
+    expect(html).toContain("Discount");
+    expect(html.slice(html.indexOf("Discount"))).toContain("EUR 148.50");
+  });
+
+  it("escapet wat van de koper komt in de bevestiging", async () => {
+    await handler.fetch(
+      verzoek(
+        gebeurtenis(
+          {},
+          { customer_details: { ...sessie().customer_details, individual_name: XSS, business_name: XSS } }
+        )
+      )
+    );
+    expect(bevestiging().html).toContain(XSS_ESCAPED);
+    expect(bevestiging().html).not.toContain(XSS);
+  });
+
+  it("stuurt zonder e-mailadres alleen de melding", async () => {
+    const r = await handler.fetch(
+      verzoek(
+        gebeurtenis(
+          {},
+          { customer_details: { business_name: "Acme BV", address: { country: "NL" }, tax_ids: [] } }
+        )
+      )
+    );
+    expect(r.status).toBe(200);
+    expect(sendMock).toHaveBeenCalledTimes(1);
+    expect(sendMock.mock.calls[0][0].to).toBe("hello@eclectik.co");
+    expect(melding().html).toContain("<strong>Confirmation to buyer:</strong> NOT sent, no email address");
+  });
+
+  it("geeft 200 en meldt het als de bevestiging een fout geeft", async () => {
+    sendMock.mockResolvedValueOnce({ data: null, error: { message: "nee" } });
+    const r = await handler.fetch(verzoek());
+    expect(r.status).toBe(200);
+    expect(melding().html).toContain(
+      "<strong>Confirmation to buyer:</strong> NOT sent, please confirm by hand"
+    );
+  });
+
+  it("geeft 200 en meldt het als de bevestiging gooit", async () => {
+    sendMock.mockRejectedValueOnce(new Error("netwerk"));
+    const r = await handler.fetch(verzoek());
+    expect(r.status).toBe(200);
+    expect(melding().html).toContain(
+      "<strong>Confirmation to buyer:</strong> NOT sent, please confirm by hand"
+    );
+  });
+
+  it("geeft 500 als de melding mislukt terwijl de bevestiging lukte", async () => {
+    sendMock
+      .mockResolvedValueOnce({ data: { id: "m1" }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: "nee" } });
+    const r = await handler.fetch(verzoek());
+    expect(r.status).toBe(500);
+    expect(await r.json()).toEqual({ error: "Could not notify" });
+  });
+
+  it("gebruikt geen gedachtestreepjes in de bevestiging", async () => {
+    await handler.fetch(verzoek());
+    expect(bevestiging().subject).not.toMatch(/[\u2013\u2014]/);
+    expect(bevestiging().html).not.toMatch(/[\u2013\u2014]/);
   });
 });
 
@@ -267,30 +421,30 @@ describe("api/stripe-webhook: gratis boeking, korting en lege telling", () => {
       verzoek(gebeurtenis({}, { payment_status: "no_payment_required", amount_total: 0 }))
     );
     expect(r.status).toBe(200);
-    expect(sendMock).toHaveBeenCalledTimes(1);
+    expect(sendMock).toHaveBeenCalledTimes(2);
   });
 
   it("toont de korting als die er is", async () => {
     await handler.fetch(
       verzoek(gebeurtenis({}, { total_details: { amount_tax: 31185, amount_discount: 49500 } }))
     );
-    expect(mail().html).toContain("Discount");
-    expect(mail().html).toContain("EUR 495.00");
+    expect(melding().html).toContain("Discount");
+    expect(melding().html).toContain("EUR 495.00");
   });
 
   it.each([["nul", { amount_tax: 31185, amount_discount: 0 }], ["afwezig", { amount_tax: 31185 }]])(
     "toont geen korting bij %s",
     async (_naam, totalen) => {
       await handler.fetch(verzoek(gebeurtenis({}, { total_details: totalen })));
-      expect(mail().html).not.toContain("Discount");
+      expect(melding().html).not.toContain("Discount");
     }
   );
 
   it("telt een lege lijst als onbekend aantal", async () => {
     regelsMock.mockResolvedValue({ data: [] });
     await handler.fetch(verzoek());
-    expect(mail().subject).toBe("[stripe test] BMAI workshop booking: Acme BV");
-    expect(mail().html).toContain("see Stripe");
+    expect(melding().subject).toBe("[stripe test] BMAI workshop booking: Acme BV");
+    expect(melding().html).toContain("see Stripe");
   });
 });
 

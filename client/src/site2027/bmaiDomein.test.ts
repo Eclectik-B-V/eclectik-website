@@ -66,6 +66,7 @@ describe("bedankpagina na het afrekenen", () => {
     const bron = lees("./pages/BmaiBedankt2027.tsx");
     expect(bron).toContain('<meta name="robots" content="noindex" />');
     expect(bron).toContain("Thank you. Your seat is booked.");
+    expect(bron).toContain("A confirmation is on its way to your inbox.");
     expect(bron).toContain("TESTREGEL");
     expect(bron).toContain("LINKS.bmai");
     expect(bron).not.toContain("fetch(");

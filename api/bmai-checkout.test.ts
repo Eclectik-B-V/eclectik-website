@@ -154,7 +154,10 @@ describe("bouwWorkshopSessie", () => {
           adjustable_quantity: { enabled: true, minimum: 1, maximum: 10 },
         },
       ],
-      name_collection: { business: { enabled: true, optional: false } },
+      name_collection: {
+        business: { enabled: true, optional: false },
+        individual: { enabled: true, optional: false },
+      },
       tax_id_collection: { enabled: true, required: "if_supported" },
       billing_address_collection: "required",
       customer_creation: "always",

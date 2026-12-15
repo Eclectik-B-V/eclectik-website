@@ -21,7 +21,8 @@ export default function BmaiBedankt2027() {
         title="Thank you. Your seat is booked."
       >
         <p className="m-0 text-ec-body">
-          We will email you within two working days to agree on a date. Your invoice arrives by email.
+          A confirmation is on its way to your inbox. We will email you within two working days to agree on a date.
+          Your invoice arrives by email.
         </p>
         {!BMAI_BETALEN_LIVE && <p className="mt-4 mb-0 font-bold text-ec-body">{TESTREGEL}</p>}
         <div className="mt-8">

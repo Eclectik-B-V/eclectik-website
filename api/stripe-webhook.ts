@@ -4,7 +4,7 @@ import { isBmaiHost } from "../shared/bmaiSite.js";
 import { WORKSHOP_PRODUCT } from "../shared/bmaiLadder.js";
 import { publiekeHost } from "./_host.js";
 import { stripeUitEnv } from "./_stripe.js";
-import { bouwBestelMail } from "./_bmai-bestelmail.js";
+import { bouwBestelMail, bouwKopersMail, type Bevestiging } from "./_bmai-bestelmail.js";
 
 const TYPES = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
 
@@ -68,9 +68,34 @@ export default {
       return Response.json({ error: "Could not notify" }, { status: 500 });
     }
 
+    const resend = new Resend(apiKey);
+
+    // De bevestiging aan de koper is best effort en laat de webhook nooit mislukken: de melding hieronder
+    // is de garantie dat geen bestelling kwijtraakt, en een herhaling door Stripe om de bevestiging
+    // kan die melding niet beter maken.
+    let bevestiging: Bevestiging = "no-address";
+    const koper = bouwKopersMail({ sessie, plekken, livemode: event.livemode });
+    if (koper) {
+      try {
+        const { error } = await resend.emails.send(
+          { from, to: koper.to, replyTo: to, subject: koper.subject, html: koper.html },
+          { idempotencyKey: `bmai-koper-${sessie.id}` }
+        );
+        if (error) {
+          console.error("stripe-webhook: bevestiging aan de koper mislukt", error);
+          bevestiging = "failed";
+        } else {
+          bevestiging = "sent";
+        }
+      } catch (err) {
+        console.error("stripe-webhook: bevestiging aan de koper mislukt", { message: (err as Error).message });
+        bevestiging = "failed";
+      }
+    }
+
     try {
-      const mail = bouwBestelMail({ sessie, plekken, livemode: event.livemode });
-      const { error } = await new Resend(apiKey).emails.send(
+      const mail = bouwBestelMail({ sessie, plekken, livemode: event.livemode, bevestiging });
+      const { error } = await resend.emails.send(
         { from, to, replyTo: mail.replyTo, subject: mail.subject, html: mail.html },
         { idempotencyKey: `stripe-event-${event.id}` }
       );
