@@ -1,3 +1,4 @@
+import { pilTekst, type BmaiStapId } from "@shared/bmaiLadder";
 import { LINKS } from "../../links";
 
 // Teksten van /bmai, letterlijk uit de export (docs/design-b/bmai.html). De kleuren zijn sinds
@@ -43,52 +44,81 @@ export const BANDEN = [
 ];
 
 type Stap = {
+  id: BmaiStapId;
   pil: string;
   titel: string;
   tekst: string;
   knop: string;
-  href: string;
-  // Een tweede download naast de hoofdknop; alleen stap 1 heeft er een.
-  tweede?: { knop: string; href: string };
+  href?: string;
+  // "afrekenen" start de Stripe Checkout in plaats van een link te volgen.
+  actie?: "afrekenen";
   kaart: string;
   pilKleur: string;
   tekstKleur: string;
   knopKleur: string;
 };
 
-// De drie manieren om te starten, zoals Olivier ze op 9 december 2026 opgaf: canvas en guide samen,
-// dan de workshopapp, dan de begeleide workshop. De app is er nog niet, vandaar "Coming soon".
+// De ladder van 1 december 2026, met prijzen sinds het ontwerp van 14 december 2026. De pil
+// (nummer en prijs) komt uit shared/bmaiLadder.ts, zodat de prijs op een plek staat.
 export const STAPPEN: Stap[] = [
   {
-    pil: "01 \u00b7 Free",
-    titel: "Download canvas & workshop guide",
+    id: "canvas",
+    pil: pilTekst("canvas"),
+    titel: "Download the canvas",
     tekst:
-      "Get the BMAI canvas with a short introduction to the framework, and a step-by-step guide to run the workshop with your own team.",
+      "Get the BMAI canvas with a short introduction to the framework.",
     knop: "Download the canvas",
     href: "#poster",
-    tweede: { knop: "Get the workshop guide", href: LINKS.workshopGuide },
     kaart: "text-ec-navy",
     pilKleur: "bg-ec-navy text-ec-yellow",
     tekstKleur: "text-ec-navy",
     knopKleur: "bg-ec-navy text-white",
   },
   {
-    pil: "02 \u00b7 Coming soon",
-    titel: "Use the BMAI workshop app",
+    id: "guide",
+    pil: pilTekst("guide"),
+    titel: "Get the workshop guide",
     tekst:
-      "Run the workshop on screens instead of sticky notes. The facilitator shows the shared canvas and everyone writes on their own laptop or phone.",
-    knop: "See the workshop app",
-    href: LINKS.bmaiApp,
+      "A step-by-step guide to run the workshop with your own team.",
+    knop: "Get the workshop guide",
+    href: LINKS.workshopGuide,
     kaart: "text-ec-navy",
     pilKleur: "bg-ec-navy text-ec-yellow",
     tekstKleur: "text-ec-navy",
     knopKleur: "bg-ec-navy text-white",
   },
   {
-    pil: "03 \u00b7 With us",
+    id: "tool",
+    pil: pilTekst("tool"),
+    titel: "Use the BMAI Canvas online tool",
+    tekst:
+      "Run the workshop on screens instead of sticky notes. One-time price per session leader. Not available yet: join the waitlist. Workshop participants get a discount.",
+    knop: "Join the waitlist",
+    href: LINKS.bmaiWaitlist,
+    kaart: "text-ec-navy",
+    pilKleur: "bg-ec-navy text-ec-yellow",
+    tekstKleur: "text-ec-navy",
+    knopKleur: "bg-ec-navy text-white",
+  },
+  {
+    id: "workshop",
+    pil: pilTekst("workshop"),
+    titel: "Become a BMAI session leader",
+    tekst:
+      "An online workshop that teaches you to lead a BMAI session with your own teams or clients. Price per participant. We agree on the date with you after booking.",
+    knop: "Book your seat",
+    actie: "afrekenen",
+    kaart: "text-ec-navy",
+    pilKleur: "bg-ec-navy text-ec-yellow",
+    tekstKleur: "text-ec-navy",
+    knopKleur: "bg-ec-navy text-white",
+  },
+  {
+    id: "facilitated",
+    pil: pilTekst("facilitated"),
     titel: "Request a BMAI Facilitated Workshop",
     tekst:
-      "Work with Eclectik to map your AI initiatives, identify value opportunities, clarify ownership and agree on next steps.",
+      "Work with Eclectik to map your AI initiatives, identify value opportunities, clarify ownership and agree on next steps. Online, led by a certified session leader. You receive an invoice after we agree on the date.",
     knop: "Request a workshop",
     href: LINKS.planWorkshop,
     kaart: "bg-ec-navy text-white",

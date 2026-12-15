@@ -3,11 +3,16 @@ import { Container, Eyebrow, HANDWRITTEN, SmartLink } from "../../components/ui"
 import { LINKS } from "../../links";
 import { VOORLOPIG } from "../../voorlopig";
 import { BANDEN, STAPPEN, VRAGEN, ZITPLAATSEN } from "./data";
+import { BoekKnop } from "./BoekKnop";
 import { KRAFT, POSTIT, SCHADUW, STIPPEL, Tape } from "./papier";
 
 // Elke stoel aan tafel krijgt een eigen notitiekleur, en elke post-it hangt net iets anders.
 const STOELKLEUR = [POSTIT.geel, POSTIT.blauw, POSTIT.lila, POSTIT.zalm, POSTIT.mint];
 const SCHEEF = ["-rotate-1", "rotate-[0.6deg]", "-rotate-[0.4deg]", "rotate-1", "-rotate-[0.7deg]"];
+
+// Breedte per vel in het raster van zes kolommen: drie smalle boven, twee brede onder, zodat vanaf
+// tabletbreedte geen vel alleen in een halve rij staat. Hele klassenamen, want Tailwind leest de bron.
+const STAPBREEDTE = ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "sm:col-span-2 lg:col-span-3"];
 
 // Kopband van de secties met illustratie: kop links, plaatje rechts, onderlijn van 3 px.
 const KOPBAND = "flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b-[3px] border-ec-navy";
@@ -84,18 +89,18 @@ export function Starten() {
     <section id="start" className={`overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
       <Container>
         <div className={`${KOPBAND} mb-12`}>
-          <h2 className="m-0 flex-[1_1_360px] pb-7 text-[44px] font-black leading-[1.1]">Three ways to start</h2>
+          <h2 className="m-0 flex-[1_1_360px] pb-7 text-[44px] font-black leading-[1.1]">Five steps. Start where you are.</h2>
           <img
             src={IMG.illustrationWall}
             alt="Three colleagues sticking notes on the canvas poster"
             className="block h-auto w-[440px] max-w-full flex-none"
           />
         </div>
-        <div className="flex flex-wrap gap-7">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-6">
           {STAPPEN.map((s, i) => (
             <div
-              key={s.titel}
-              className={`bmai-vel relative flex min-w-0 flex-[1_1_280px] flex-col p-[30px] pt-10 ${s.kaart}`}
+              key={s.id}
+              className={`bmai-vel relative flex min-w-0 flex-col p-[30px] pt-10 ${s.kaart} ${STAPBREEDTE[i]}`}
             >
               <Tape className={`-top-3.5 left-1/2 -ml-14 ${SCHEEF[i]}`} />
               <div className={`self-start rounded-full px-3.5 py-1.5 text-[15px] font-black ${s.pilKleur}`}>{s.pil}</div>
@@ -103,24 +108,26 @@ export function Starten() {
               <p className={`mb-5 mt-0 text-[17px] leading-[1.55] ${s.tekstKleur}`}>{s.tekst}</p>
               {/* Gewone a, geen wouter-Link: een anker (ook "/bmai#app" op deze pagina) laat de browser zelf naar de sectie scrollen. */}
               <div className="mt-auto flex flex-wrap items-center gap-3">
-                <a
-                  href={s.href}
-                  className={`rounded-xl px-[22px] py-3.5 text-base font-extrabold no-underline hover:opacity-90 ${s.knopKleur}`}
-                >
-                  {s.knop}
-                </a>
-                {s.tweede && (
+                {s.actie === "afrekenen" ? (
+                  <BoekKnop
+                    className={`rounded-xl px-[22px] py-3.5 text-base font-extrabold hover:opacity-90 ${s.knopKleur}`}
+                    tekstKleur={s.tekstKleur}
+                  />
+                ) : (
                   <a
-                    href={s.tweede.href}
-                    className="rounded-xl border-2 border-ec-navy px-5 py-3 text-base font-extrabold text-ec-navy no-underline hover:opacity-90"
+                    href={s.href}
+                    className={`rounded-xl px-[22px] py-3.5 text-base font-extrabold no-underline hover:opacity-90 ${s.knopKleur}`}
                   >
-                    {s.tweede.knop}
+                    {s.knop}
                   </a>
                 )}
               </div>
             </div>
           ))}
         </div>
+        <p className="mb-0 mt-8 text-[17px] font-bold leading-[1.5] text-ec-navy">
+          All prices exclude VAT. For business customers.
+        </p>
       </Container>
     </section>
   );

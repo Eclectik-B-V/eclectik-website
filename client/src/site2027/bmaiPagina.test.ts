@@ -25,30 +25,38 @@ describe("BMAI-pagina", () => {
     expect(form).toContain("posterTestbron(");
   });
 
-  it("noemt de drie manieren om te starten zoals Olivier ze op 9 december 2026 opgaf", () => {
+  it("noemt de vijf stappen van de ladder met hun prijzen", () => {
     expect(STAPPEN.map((s) => s.titel)).toEqual([
-      "Download canvas & workshop guide",
-      "Use the BMAI workshop app",
+      "Download the canvas",
+      "Get the workshop guide",
+      "Use the BMAI Canvas online tool",
+      "Become a BMAI session leader",
       "Request a BMAI Facilitated Workshop",
     ]);
+    expect(STAPPEN.map((s) => s.pil)).toEqual(["01 \u00b7 Free", "02 \u00b7 Free", "03 \u00b7 \u20ac395", "04 \u00b7 \u20ac495", "05 \u00b7 \u20ac7,995"]);
   });
 
   it("koppelt de stappen en de hero aan de juiste links", () => {
-    // Stap 1 heeft twee downloads: het canvas op deze pagina en de guide op zijn eigen pagina.
-    expect(STAPPEN[0].href).toBe("#poster");
-    expect(STAPPEN[0].tweede?.href).toBe(LINKS.workshopGuide);
-    expect(STAPPEN[1].href).toBe(LINKS.bmaiApp);
-    expect(STAPPEN[1].tweede).toBeUndefined();
-    expect(STAPPEN[2].href).toBe(LINKS.planWorkshop);
-    expect(STAPPEN[2].tweede).toBeUndefined();
+    expect(STAPPEN.map((s) => s.href)).toEqual(["#poster", LINKS.workshopGuide, LINKS.bmaiWaitlist, undefined, LINKS.planWorkshop]);
+    expect(STAPPEN.map((s) => s.actie)).toEqual([undefined, undefined, undefined, "afrekenen", undefined]);
     const hero = readFileSync(new URL("./pages/bmai/Hero.tsx", import.meta.url), "utf8");
     expect(hero).toContain("LINKS.planWorkshop");
     expect(hero).not.toContain("LINKS.workshopGuide");
     // Overal dezelfde woorden voor de begeleide workshop: "Request a workshop" (Olivier, 9 december 2026).
     const guide = readFileSync(new URL("./pages/BmaiGuide2027.tsx", import.meta.url), "utf8");
-    expect(STAPPEN[2].knop).toBe("Request a workshop");
+    expect(STAPPEN[4].knop).toBe("Request a workshop");
     expect(hero).toContain("Request a workshop");
     expect(hero + guide).not.toContain("Plan a workshop");
+  });
+
+  it("toont de ladder en de afrekenknop op de pagina", () => {
+    const sections = readFileSync(new URL("./pages/bmai/Sections.tsx", import.meta.url), "utf8");
+    expect(sections).toContain("Five steps. Start where you are.");
+    expect(sections).toContain("All prices exclude VAT. For business customers.");
+    expect(sections).not.toContain("Three ways to start");
+    const knop = readFileSync(new URL("./pages/bmai/BoekKnop.tsx", import.meta.url), "utf8");
+    expect(knop).toContain("vraagCheckoutUrl(");
+    expect(knop).toContain("TESTREGEL");
   });
 
   it("heeft vier punten over de workshopapp in vaste volgorde", () => {
@@ -73,8 +81,8 @@ describe("BMAI-pagina", () => {
     expect(existsSync(new URL(`../../public${pad}`, import.meta.url))).toBe(true);
   });
 
-  it("bevat geen em dash, en dash of euroteken", () => {
+  it("bevat geen em dash of en dash, en buiten de ladder geen euroteken", () => {
     expect(JSON.stringify(WORKSHOP_APP)).not.toMatch(/[\u2013\u2014\u20ac]/);
-    expect(JSON.stringify(STAPPEN)).not.toMatch(/[\u2013\u2014\u20ac]/);
+    expect(JSON.stringify(STAPPEN)).not.toMatch(/[\u2013\u2014]/);
   });
 });
