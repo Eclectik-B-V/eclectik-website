@@ -106,7 +106,7 @@ export function Starten() {
               <div className={`self-start rounded-full px-3.5 py-1.5 text-[15px] font-black ${s.pilKleur}`}>{s.pil}</div>
               <h3 className="mb-2.5 mt-[18px] break-words text-[28px] font-black leading-[1.15]">{s.titel}</h3>
               <p className={`mb-5 mt-0 text-[17px] leading-[1.55] ${s.tekstKleur}`}>{s.tekst}</p>
-              {/* Gewone a, geen wouter-Link: een anker (ook "/bmai#app" op deze pagina) laat de browser zelf naar de sectie scrollen. */}
+              {/* Gewone a, geen wouter-Link: de links gaan naar ankers op deze pagina (#poster, /#waitlist, /#request) en naar de guide, en bij een anker laat de browser zelf naar de sectie scrollen. */}
               <div className="mt-auto flex flex-wrap items-center gap-3">
                 {s.actie === "afrekenen" ? (
                   <BoekKnop

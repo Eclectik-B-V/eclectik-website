@@ -128,6 +128,13 @@ describe("api/bmai-checkout: sessie aanmaken", () => {
     expect(r.body).toEqual({ error: "Could not start checkout" });
   });
 
+  it("geeft 502 als Stripe afwijst zonder foutobject", async () => {
+    createMock.mockRejectedValueOnce(null);
+    const r = await post();
+    expect(r.status).toBe(502);
+    expect(r.body).toEqual({ error: "Could not start checkout" });
+  });
+
   it("geeft 502 als er geen url komt", async () => {
     createMock.mockResolvedValue({ url: null });
     const r = await post();

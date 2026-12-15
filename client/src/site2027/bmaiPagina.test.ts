@@ -25,6 +25,21 @@ describe("BMAI-pagina", () => {
     expect(form).toContain("posterTestbron(");
   });
 
+  it("laat het formulier ook op een klik op een link naar het formulier de keuze zetten", () => {
+    const form = readFileSync(new URL("./pages/bmai/AanvraagForm.tsx", import.meta.url), "utf8");
+    expect(form).toContain("keuzeUitHref");
+    expect(form).toContain('addEventListener("click"');
+    const luisteraar = form.slice(form.indexOf("useEffect"), form.indexOf("async function verstuur"));
+    expect(luisteraar).not.toContain("preventDefault");
+  });
+
+  it("zet de boekknop terug na terugkeren uit de back/forward-cache en logt de fout", () => {
+    const knop = readFileSync(new URL("./pages/bmai/BoekKnop.tsx", import.meta.url), "utf8");
+    expect(knop).toContain("pageshow");
+    expect(knop).toContain("persisted");
+    expect(knop).toContain('console.error("[bmai-checkout]", fout)');
+  });
+
   it("noemt de vijf stappen van de ladder met hun prijzen", () => {
     expect(STAPPEN.map((s) => s.titel)).toEqual([
       "Download the canvas",

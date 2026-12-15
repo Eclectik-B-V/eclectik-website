@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AANVRAAG, bouwAanvraagBody, keuzeUitHash, valideerAanvraag, type AanvraagVelden } from "./bmaiAanvraag";
+import { AANVRAAG, bouwAanvraagBody, keuzeUitHash, keuzeUitHref, valideerAanvraag, type AanvraagVelden } from "./bmaiAanvraag";
 
 const GOED: AanvraagVelden = {
   firstName: "  Anna ",
@@ -70,6 +70,22 @@ describe("bouwAanvraagBody", () => {
     expect(bouwAanvraagBody(GOED, "request", "letsbmai").site).toBe("letsbmai");
     expect(bouwAanvraagBody(GOED, "request", "2027").site).toBe("2027");
     expect("site" in bouwAanvraagBody(GOED, "request", undefined)).toBe(false);
+  });
+});
+
+describe("keuzeUitHref", () => {
+  it("geeft de keuze uit de hash van een href", () => {
+    expect(keuzeUitHref("/#waitlist")).toBe("waitlist");
+    expect(keuzeUitHref("#request")).toBe("request");
+    expect(keuzeUitHref("https://www.letsbmai.com/#waitlist")).toBe("waitlist");
+  });
+
+  it("geeft null als er geen keuze in zit", () => {
+    expect(keuzeUitHref("/#poster")).toBeNull();
+    expect(keuzeUitHref("/contact")).toBeNull();
+    expect(keuzeUitHref("")).toBeNull();
+    expect(keuzeUitHref(null)).toBeNull();
+    expect(keuzeUitHref(undefined)).toBeNull();
   });
 });
 

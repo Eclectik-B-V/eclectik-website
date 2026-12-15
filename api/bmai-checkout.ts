@@ -35,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!sessie.url) throw new Error("Stripe gaf geen url terug");
     return res.status(200).json({ url: sessie.url });
   } catch (err) {
-    const fout = err as { type?: string; message?: string };
+    const fout = (err ?? {}) as { type?: string; message?: string };
     console.error("bmai-checkout: sessie aanmaken mislukt", { type: fout.type, message: fout.message });
     return res.status(502).json({ error: "Could not start checkout" });
   }

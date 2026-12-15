@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { AANVRAAG, bouwAanvraagBody, keuzeUitHash, valideerAanvraag, type AanvraagKeuze } from "../../bmaiAanvraag";
+import { AANVRAAG, bouwAanvraagBody, keuzeUitHash, keuzeUitHref, valideerAanvraag, type AanvraagKeuze } from "../../bmaiAanvraag";
 import { posterTestbron } from "../../bmaiForm";
 import { LINKS } from "../../links";
 import { SmartLink } from "../../components/ui";
@@ -32,8 +32,20 @@ export default function AanvraagForm() {
       const nieuw = keuzeUitHash(window.location.hash);
       if (nieuw) setKeuze(nieuw);
     };
+    // Een klik op een link naar het formulier zet de keuze ook als de hash gelijk blijft
+    // (dan komt er geen hashchange). De klik zelf blijft ongemoeid, zodat het scrollen werkt.
+    const volgKlik = (event: MouseEvent) => {
+      const doel = event.target;
+      if (!(doel instanceof Element)) return;
+      const nieuw = keuzeUitHref(doel.closest("a[href]")?.getAttribute("href"));
+      if (nieuw) setKeuze(nieuw);
+    };
     window.addEventListener("hashchange", volgHash);
-    return () => window.removeEventListener("hashchange", volgHash);
+    document.addEventListener("click", volgKlik);
+    return () => {
+      window.removeEventListener("hashchange", volgHash);
+      document.removeEventListener("click", volgKlik);
+    };
   }, []);
 
   async function verstuur(event: FormEvent) {
