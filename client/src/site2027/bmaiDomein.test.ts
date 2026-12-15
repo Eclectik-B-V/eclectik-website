@@ -8,8 +8,8 @@ const lees = (pad: string) => readFileSync(new URL(pad, import.meta.url), "utf8"
 const routes = new Set<string>(Object.values(BMAI_ROUTES));
 
 describe("routes van het BMAI-domein", () => {
-  it("heeft precies de BMAI-pagina en de guide", () => {
-    expect(BMAI_ROUTES).toEqual({ bmai: "/", workshopGuide: "/workshop-guide" });
+  it("heeft precies de BMAI-pagina, de guide en de bedankpagina", () => {
+    expect(BMAI_ROUTES).toEqual({ bmai: "/", workshopGuide: "/workshop-guide", workshopBedankt: "/workshop/thanks" });
   });
 
   it.each(Object.entries(BMAI_PADEN))("link %s (%s) komt uit op een route van het domein", (_naam, pad) => {
@@ -52,5 +52,22 @@ describe("App.tsx op een BMAI-host", () => {
 describe("NotFound2027", () => {
   it("houdt een verdwaalde bezoeker op het BMAI-domein", () => {
     expect(lees("./pages/NotFound2027.tsx")).toContain("isBmaiSite() ? LINKS.bmai : LINKS.home");
+  });
+});
+
+describe("bedankpagina na het afrekenen", () => {
+  it("staat als route in de BMAI-router", () => {
+    const bron = lees("./RouterBmai.tsx");
+    expect(bron).toContain("BMAI_ROUTES.workshopBedankt");
+    expect(bron).toContain("BmaiBedankt2027");
+  });
+
+  it("is een statische noindex-pagina met de vaste tekst en de testregel", () => {
+    const bron = lees("./pages/BmaiBedankt2027.tsx");
+    expect(bron).toContain('<meta name="robots" content="noindex" />');
+    expect(bron).toContain("Thank you. Your seat is booked.");
+    expect(bron).toContain("TESTREGEL");
+    expect(bron).toContain("LINKS.bmai");
+    expect(bron).not.toContain("fetch(");
   });
 });

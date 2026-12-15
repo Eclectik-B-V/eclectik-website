@@ -1,3 +1,5 @@
+import { WORKSHOP_BEDANKT_PAD } from "@shared/bmaiLadder";
+
 // Paden van de testsite. De eigen pagina's staan in SITE2027_PAGES.
 export const SITE2027_PAGES = {
   home: "/",
@@ -29,8 +31,12 @@ export const SITE2027_SHARED_ROUTES = [
   "/events/amsterdam-2026/registrations",
 ] as const;
 
-// Paden van www.letsbmai.com: alleen de BMAI-pagina en de workshop guide.
-export const BMAI_ROUTES = { bmai: "/", workshopGuide: "/workshop-guide" } as const;
+// Paden van www.letsbmai.com: de BMAI-pagina, de workshop guide en de bedankpagina na het afrekenen.
+export const BMAI_ROUTES = {
+  bmai: "/",
+  workshopGuide: "/workshop-guide",
+  workshopBedankt: WORKSHOP_BEDANKT_PAD,
+} as const;
 
 // De paden die BMAI op www.eclectik.co had. Op het BMAI-domein sturen ze in een keer door
 // naar een route van het domein zelf, zodat een oude link nooit een ketting vormt.
