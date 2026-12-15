@@ -34,7 +34,7 @@ describe("LINKS", () => {
 });
 
 const TEST = { bmaiOpEigenDomein: false, eclectikOrigin: "https://2027.eclectik.co" };
-const BMAI_NAMEN = ["bmai", "bmaiPoster", "workshopGuide", "bmaiApp"] as const;
+const BMAI_NAMEN = ["bmai", "bmaiPoster", "workshopGuide", "bmaiApp", "planWorkshop", "bmaiWaitlist"] as const;
 
 describe("maakLinks", () => {
   it("oude site: exact de paden van nu, wat de schakelaar ook zegt", () => {
@@ -44,6 +44,8 @@ describe("maakLinks", () => {
 
   it("nieuwe Eclectik-site met de schakelaar uit: exact de paden van nu", () => {
     expect(maakLinks("eclectik", TEST)).toEqual(PADEN);
+    expect(PADEN.planWorkshop).toBe("/contact");
+    expect(PADEN.bmaiWaitlist).toBe("/contact");
   });
 
   it("nieuwe Eclectik-site met de schakelaar aan: BMAI-links naar het eigen domein, de rest gelijk", () => {
@@ -52,6 +54,8 @@ describe("maakLinks", () => {
     expect(links.bmaiPoster).toBe("https://www.letsbmai.com/#poster");
     expect(links.workshopGuide).toBe("https://www.letsbmai.com/workshop-guide");
     expect(links.bmaiApp).toBe("https://www.letsbmai.com/#app");
+    expect(links.planWorkshop).toBe("https://www.letsbmai.com/#request");
+    expect(links.bmaiWaitlist).toBe("https://www.letsbmai.com/#waitlist");
     for (const naam of Object.keys(PADEN) as LinkNaam[]) {
       if (!(BMAI_NAMEN as readonly string[]).includes(naam)) expect(links[naam]).toBe(PADEN[naam]);
     }
@@ -60,6 +64,8 @@ describe("maakLinks", () => {
   it("BMAI-host: eigen pagina's binnen het domein, de rest volledig naar de Eclectik-site", () => {
     const links = maakLinks("bmai", TEST);
     expect(links).toMatchObject(BMAI_PADEN);
+    expect(links.planWorkshop).toBe("/#request");
+    expect(links.bmaiWaitlist).toBe("/#waitlist");
     expect(links.email).toBe("mailto:info@eclectik.co");
     expect(links.home).toBe("https://2027.eclectik.co/");
     expect(links.contact).toBe("https://2027.eclectik.co/contact");

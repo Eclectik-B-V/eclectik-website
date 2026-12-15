@@ -160,6 +160,6 @@ export const WORKSHOP_APP = {
     deelnemer: "A participant writing a note on a phone",
     resultaat: "The result screen with owners, actions, assumptions and measures",
   },
-  knop: "Ask about early access",
-  regel: "The app is not available yet. Ask us if you want to run your first workshop with it.",
+  knop: "Join the waitlist",
+  regel: "The app is not available yet. Join the waitlist and we will tell you when it is.",
 };

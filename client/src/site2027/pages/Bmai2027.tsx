@@ -1,6 +1,7 @@
 import PaginaMeta from "../components/PaginaMeta";
 import Shell2027 from "../components/Shell2027";
 import { Container, HANDWRITTEN } from "../components/ui";
+import AanvraagForm from "./bmai/AanvraagForm";
 import Hero from "./bmai/Hero";
 import PosterForm from "./bmai/PosterForm";
 import WorkshopApp from "./bmai/WorkshopApp";
@@ -17,6 +18,20 @@ export default function Bmai2027() {
       <Canvas />
       <Starten />
       <WorkshopApp />
+
+      <section id="request" className={`relative overflow-x-clip ${STIPPEL} ${KRAFT} py-[88px]`}>
+        <span id="waitlist" aria-hidden="true" className="block" />
+        <Container className="flex flex-wrap items-start gap-x-16 gap-y-10">
+          <div className="flex-[1_1_380px]">
+            <h2 className="m-0 break-words text-[52px] font-black leading-[1.05]">Join the waitlist or request a workshop.</h2>
+            <p className="mb-0 mt-[18px] max-w-[480px] text-[19px] leading-[1.55]">
+              Leave your details and we will reply. Nothing is agreed until we have spoken.
+            </p>
+            <p className={`${HANDWRITTEN} mb-0 mt-[26px] -rotate-2 text-[30px] font-bold`}>For business customers.</p>
+          </div>
+          <AanvraagForm />
+        </Container>
+      </section>
       <Zitplaatsen />
       <Luisteren />
 

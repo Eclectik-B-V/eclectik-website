@@ -39,6 +39,8 @@ export const PADEN = {
   planWorkshop: "/contact",
   // De sectie over de workshopapp op de BMAI-pagina.
   bmaiApp: "/bmai#app",
+  // De wachtlijst voor de online tool: op de oude site het contactformulier, op de BMAI-pagina het aanvraagformulier.
+  bmaiWaitlist: "/contact",
   // Geen pagina maar het e-mailadres van de contactpagina.
   email: "mailto:info@eclectik.co",
 } as const;
@@ -56,6 +58,9 @@ export const BMAI_PADEN = {
   bmaiPoster: "/#poster",
   workshopGuide: "/workshop-guide",
   bmaiApp: "/#app",
+  // Het aanvraagformulier op de BMAI-pagina, met de keuze via het anker.
+  planWorkshop: "/#request",
+  bmaiWaitlist: "/#waitlist",
 } as const;
 
 const BMAI_NAMEN = Object.keys(BMAI_PADEN) as (keyof typeof BMAI_PADEN)[];

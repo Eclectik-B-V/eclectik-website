@@ -66,7 +66,7 @@ export default function WorkshopApp() {
 
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
-            href={LINKS.contact}
+            href={LINKS.bmaiWaitlist}
             onClick={() => trackCTAClick(T.knop, "bmai")}
             className="rounded-xl bg-ec-yellow px-[22px] py-3.5 text-base font-extrabold text-ec-navy no-underline hover:opacity-90"
           >
