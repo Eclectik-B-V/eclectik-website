@@ -100,16 +100,22 @@ export interface Speaker {
 }
 
 /**
- * Kirsten Barker modereert, Ralf, Manish en Roxanne spreken. Volgorde:
+ * Kirsten Barker modereert, Stefanie, Manish en Roxanne spreken. Volgorde:
  * moderator eerst, daarna de sprekers in de volgorde van het programma.
+ *
+ * Tot 15 december 2026 stond Ralf Buechsenschuss hier als spreker van
+ * Microsoft. Hij kan niet; Stefanie Thommen vervangt hem (Olivier). De tekst
+ * van het blok van Microsoft in het programma is daarbij niet veranderd.
  *
  * Rebecca Laun stond hier eerst als dagvoorzitter. Dat was onjuist: zij
  * organiseert maar spreekt niet, gecorrigeerd door Marco op 29 oktober 2026.
  *
  * Van Kirsten zijn twee fotos aangeleverd; hier staat de zakelijke headshot,
- * omdat Ralf en Manish die ook hebben en een afwijkende kaart meteen opvalt.
- * Die was 466 bij 406, dus vierkant bijgesneden vanuit het midden. Ralfs
- * titel komt van zijn LinkedIn-kop en niet uit een formele bron. Manish
+ * omdat de andere sprekers die ook hebben en een afwijkende kaart meteen
+ * opvalt. Die was 466 bij 406, dus vierkant bijgesneden vanuit het midden.
+ * Stefanies titel en organisatie komen van haar LinkedIn-kop ("Sr. Specialist
+ * Manager AI Workforce @ Microsoft Switzerland") en niet uit een formele
+ * bron; haar foto is door Olivier aangeleverd en verkleind naar 400. Manish
  * schreef zijn eigen titel in zijn handtekening met een typefout in
  * "Insights"; die staat hier goed gespeld, al noemt de uitnodiging van de
  * vorige editie hem zonder "AI".
@@ -127,11 +133,11 @@ export const SPEAKERS: Speaker[] = [
     photo: "/images/events/zurich-2026/kirsten-barker.jpg",
   },
   {
-    name: "Ralf Buechsenschuss",
-    role: "Org. Design, AI Transformation & People Analytics",
-    org: "Microsoft",
+    name: "Stefanie Thommen",
+    role: "Sr. Specialist Manager AI Workforce",
+    org: "Microsoft Switzerland",
     tag: "Speaker",
-    photo: "/images/events/zurich-2026/ralf-buechsenschuss.jpg",
+    photo: "/images/events/zurich-2026/stefanie-thommen.jpg",
   },
   {
     name: "Manish Goel",

@@ -101,7 +101,7 @@ export const AGENDA = [
 
 export const SPEAKERS = [
   { foto: IMG.portraitKirstenBarker, naam: "Kirsten Barker", rol: "PwC Switzerland, moderator" },
-  { foto: IMG.portraitRalfBuechsenschuss, naam: "Ralf Buechsenschuss", rol: "Microsoft" },
+  { foto: IMG.portraitStefanieThommen, naam: "Stefanie Thommen", rol: "Microsoft Switzerland" },
   { foto: IMG.portraitManishGoel, naam: "Manish Goel", rol: "Eclectik" },
   { foto: IMG.portraitRoxanneLorimer, naam: "Roxanne Lorimer", rol: "PwC Switzerland" },
 ];

@@ -19,7 +19,7 @@ export const IMG = {
   portraitManishGoel: "/images/events/zurich-2026/manish-goel.jpg",
   // Aangeleverd door Olivier op 30 november 2026; niet uit het ontwerp.
   portraitEricQuintane: "/images/site2027/portrait-eric-quintane.jpg",
-  portraitRalfBuechsenschuss: "/images/events/zurich-2026/ralf-buechsenschuss.jpg",
+  portraitStefanieThommen: "/images/events/zurich-2026/stefanie-thommen.jpg",
   portraitRoxanneLorimer: "/images/events/zurich-2026/roxanne-lorimer.jpg",
   pwcLogo: "/images/site2027/pwc-logo.png",
   seerLogoWhite: "/images/site2027/seer-logo-white.png",
