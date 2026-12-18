@@ -94,8 +94,12 @@ export const HOLIDAY_COPY = {
   /** De knop onder het bedankje: wie niet wil wachten steekt het vuurwerk zelf aan. */
   lightFireworks: "Light the fireworks",
   signOff: "From all of us at Eclectik",
-  /** Voornamen onder de wens. Leeg zolang de lijst niet is aangeleverd. */
-  team: [] as string[],
+  /**
+   * De voornamen van het team, in de volgorde waarin ze zijn opgegeven. Ze ontploffen een
+   * voor een in het vuurwerk, na de afzender. Wie geen vuurwerk krijgt (minder beweging)
+   * ziet ze als regel onder de afzender; voorleessoftware leest die regel altijd voor.
+   */
+  team: ["Marco", "Yarmilla", "Olivier", "Kirsty", "Ezra", "Paul", "Manish", "Eric", "Stephanie", "Heidi"],
 
   /** De uitroep die achter de slee van de kerstman aan vliegt. */
   santa: "Ho ho hooo!",
@@ -118,8 +122,8 @@ export const HOLIDAY_COPY = {
  *
  *   dank      het bedankje staat er, met de knop om het vuurwerk aan te steken
  *   vuurwerk  het bedankje is weg, de vuurpijlen stijgen op en ontploffen
- *   wens      de wens staat er, het vuurwerk gaat nog even door
- *   slot      de afzender staat eronder
+ *   wens      de wens staat er, het vuurwerk gaat door
+ *   slot      de afzender staat eronder; het vuurwerk gaat daarna nog ruim tien tellen door
  */
 export type HolidayDeel = "dank" | "vuurwerk" | "wens" | "slot";
 

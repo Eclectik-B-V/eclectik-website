@@ -847,6 +847,55 @@
   pointer-events: none;
 }
 
+/* De namen van het team. Elke naam verschijnt in het midden van zijn eigen knal en staat
+   er twee tellen: hij springt op, blijft even staan en zakt dan weg, net als de vonken. */
+.hs-namen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hs-naam {
+  position: absolute;
+  font-family: var(--hs-script);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fffaf0;
+  text-shadow:
+    0 0 0.16em var(--kleur, #ffd866),
+    0 0 0.55em var(--kleur, #ffd866),
+    0 2px 14px rgba(7, 13, 31, 0.85);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: hs-naam 2s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes hs-naam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-50%, -47%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34%) scale(0.97);
+  }
+}
+
 /* ---------- Kerstman en Rudolph ---------- */
 
 /* De slee vliegt van links naar rechts onder de wens langs, tussen de bergen en het dorp
@@ -1131,8 +1180,17 @@
   text-shadow: 0 2px 16px rgba(7, 13, 31, 0.7);
 }
 
+/* De namen ontploffen in het vuurwerk (zie .hs-naam). Deze regel is er voor voorleessoftware,
+   en voor wie geen vuurwerk krijgt: met minder beweging staat hij zichtbaar onder de afzender. */
 .hs-team {
-  margin: 8px 0 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   font-size: 14px;
   letter-spacing: 0.04em;
   color: rgba(234, 240, 255, 0.86);
@@ -1443,5 +1501,20 @@
   [data-stage="world"] .hs-text:not([data-deel="slot"]) > .hs-team {
     opacity: 1;
     transform: none;
+  }
+
+  /* Geen vuurwerk, dus ook geen namen in de lucht: ze staan onder de afzender. */
+  .hs-namen {
+    display: none;
+  }
+
+  .hs-team {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 8px 0 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
   }
 }

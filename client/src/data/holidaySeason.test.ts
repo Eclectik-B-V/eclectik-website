@@ -10,7 +10,7 @@ import {
   isHolidayPath,
   naamUitHash,
 } from "./holidaySeason";
-import { vuurwerkPlan } from "../pages/holiday/vuurpijlen";
+import { naamBreedte, vuurwerkPlan } from "../pages/holiday/vuurpijlen";
 import { aantalInBui, maakVallendeSter, pauzeTotVolgende } from "../pages/holiday/vallendeSter";
 
 const root = resolve(__dirname, "../../..");
@@ -337,7 +337,7 @@ describe("het vuurwerk", () => {
     for (const n of WAARDEN) {
       for (const [breedte, hoogte] of SCHERMEN) {
         const plan = vuurwerkPlan(breedte, hoogte, vast(n));
-        expect(plan.length).toBeGreaterThanOrEqual(8);
+        expect(plan.length).toBeGreaterThanOrEqual(22);
         for (const pijl of plan) {
           expect(pijl.vanY).toBeGreaterThanOrEqual(hoogte * 0.6);
           expect(pijl.y).toBeLessThan(pijl.vanY);
@@ -361,11 +361,67 @@ describe("het vuurwerk", () => {
     }
   });
 
-  it("gaat door tot de afzender er staat", () => {
-    const plan = vuurwerkPlan(1440, 900, vast(0.5));
-    const laatste = Math.max(...plan.map(knal));
-    expect(laatste).toBeGreaterThan(HOLIDAY_VERLOOP.wens + HOLIDAY_VERLOOP.afzender);
-    expect(laatste).toBeLessThan(HOLIDAY_VERLOOP.wens + HOLIDAY_VERLOOP.afzender + 3000);
+  it("gaat nog ruim tien tellen door nadat de afzender er staat", () => {
+    const afzender = HOLIDAY_VERLOOP.wens + HOLIDAY_VERLOOP.afzender;
+    for (const n of WAARDEN) {
+      const plan = vuurwerkPlan(1440, 900, vast(n));
+      const laatste = Math.max(...plan.map(knal));
+      expect(laatste).toBeGreaterThan(afzender + 10000);
+      expect(laatste).toBeLessThan(afzender + 14000);
+    }
+  });
+
+  it("laat de lucht tussendoor niet lang leeg", () => {
+    for (const n of WAARDEN) {
+      const knallen = vuurwerkPlan(1440, 900, vast(n)).map(knal).sort((a, b) => a - b);
+      for (let i = 1; i < knallen.length; i += 1) expect(knallen[i] - knallen[i - 1]).toBeLessThanOrEqual(1500);
+    }
+  });
+
+  it("eindigt met een slotsalvo van de grootste pijlen", () => {
+    for (const n of WAARDEN) {
+      for (const [breedte, hoogte] of SCHERMEN) {
+        const plan = [...vuurwerkPlan(breedte, hoogte, vast(n))].sort((a, b) => knal(a) - knal(b));
+        const slot = plan.slice(-6);
+        const rest = plan.slice(0, -6);
+        expect(knal(slot[5]) - knal(slot[0])).toBeLessThanOrEqual(1500);
+        const kleinsteVanHetSlot = Math.min(...slot.map((pijl) => pijl.straal));
+        for (const pijl of rest) expect(pijl.straal).toBeLessThan(kleinsteVanHetSlot);
+      }
+    }
+  });
+
+  it("houdt het slot het grootst, ook als het toeval elke pijl anders maakt", () => {
+    // Een vaste reeks die zich als toeval gedraagt, zodat de test elke keer hetzelfde doet.
+    const reeks = (zaad: number) => () => {
+      zaad = (zaad * 1664525 + 1013904223) % 4294967296;
+      return zaad / 4294967296;
+    };
+    for (let zaad = 1; zaad <= 40; zaad += 1) {
+      for (const [breedte, hoogte] of SCHERMEN) {
+        const plan = [...vuurwerkPlan(breedte, hoogte, reeks(zaad))].sort((a, b) => knal(a) - knal(b));
+        const slot = plan.slice(-6);
+        const rest = plan.slice(0, -6);
+        expect(knal(slot[5]) - knal(slot[0])).toBeLessThanOrEqual(1500);
+        expect(Math.max(...rest.map((pijl) => pijl.straal))).toBeLessThan(Math.min(...slot.map((pijl) => pijl.straal)));
+        for (const pijl of plan) {
+          expect(pijl.x).toBeGreaterThanOrEqual(breedte * 0.04);
+          expect(pijl.x).toBeLessThanOrEqual(breedte * 0.96);
+          expect(pijl.y).toBeGreaterThanOrEqual(hoogte * 0.1);
+          expect(pijl.y).toBeLessThanOrEqual(hoogte * 0.55);
+        }
+      }
+    }
+  });
+
+  it("knalt op een breed scherm groot genoeg om de lucht te vullen", () => {
+    for (const n of WAARDEN) {
+      const plan = vuurwerkPlan(1440, 900, vast(n));
+      for (const pijl of plan) expect(pijl.straal).toBeGreaterThanOrEqual(160);
+      expect(Math.max(...plan.map((pijl) => pijl.straal))).toBeGreaterThanOrEqual(225);
+      // Niet zo groot dat één knal het hele scherm vult.
+      expect(Math.max(...plan.map((pijl) => pijl.straal))).toBeLessThanOrEqual(330);
+    }
   });
 
   it("ontploft op een breed scherm naast de wens zodra die er staat", () => {
@@ -383,7 +439,139 @@ describe("het vuurwerk", () => {
       const telefoon = vuurwerkPlan(375, 812, vast(n));
       const breed = vuurwerkPlan(1440, 900, vast(n));
       expect(telefoon[0].straal).toBeLessThan(breed[0].straal);
-      expect(Math.max(...telefoon.map((pijl) => pijl.straal))).toBeLessThanOrEqual(90);
+      expect(Math.max(...telefoon.map((pijl) => pijl.straal))).toBeLessThanOrEqual(120);
+      expect(Math.min(...telefoon.map((pijl) => pijl.straal))).toBeGreaterThanOrEqual(62);
     }
+  });
+});
+
+describe("de namen in het vuurwerk", () => {
+  const NAMEN = HOLIDAY_COPY.team;
+  const wereld = lees("client/src/pages/holiday/WinterWorld.tsx");
+  const vuurwerk = lees("client/src/pages/holiday/Vuurwerk.tsx");
+  const css = lees("client/src/pages/holiday/holiday.css");
+  const rustig = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+  const SCHERMEN = [
+    [375, 812],
+    [812, 375],
+    [768, 1024],
+    [1024, 768],
+    [1280, 800],
+    [1440, 900],
+    [1920, 1080],
+  ];
+  const knal = (pijl: { start: number; stijg: number }) => pijl.start + pijl.stijg;
+  // Een vaste reeks die zich als toeval gedraagt, zodat de test elke keer hetzelfde doet.
+  const reeks = (zaad: number) => () => {
+    zaad = (zaad * 1664525 + 1013904223) % 4294967296;
+    return zaad / 4294967296;
+  };
+  const plannen = () =>
+    SCHERMEN.flatMap(([breedte, hoogte]) =>
+      Array.from({ length: 25 }, (_, zaad) => ({
+        breedte,
+        hoogte,
+        plan: [...vuurwerkPlan(breedte, hoogte, reeks(zaad + 1), NAMEN)].sort((a, b) => knal(a) - knal(b)),
+      })),
+    );
+
+  it("noemt het hele team, in de volgorde waarin de namen zijn opgegeven", () => {
+    expect([...NAMEN]).toEqual([
+      "Marco",
+      "Yarmilla",
+      "Olivier",
+      "Kirsty",
+      "Ezra",
+      "Paul",
+      "Manish",
+      "Eric",
+      "Stephanie",
+      "Heidi",
+    ]);
+  });
+
+  it("geeft elke naam een eigen pijl, na de afzender en voor het slot", () => {
+    const afzender = HOLIDAY_VERLOOP.wens + HOLIDAY_VERLOOP.afzender;
+    for (const { plan } of plannen()) {
+      const metNaam = plan.filter((pijl) => pijl.naam);
+      expect(metNaam.map((pijl) => pijl.naam)).toEqual([...NAMEN]);
+      for (const pijl of metNaam) expect(knal(pijl)).toBeGreaterThan(afzender);
+      // Elke naam krijgt even de lucht voor zichzelf.
+      for (let i = 1; i < metNaam.length; i += 1) expect(knal(metNaam[i]) - knal(metNaam[i - 1])).toBeGreaterThanOrEqual(650);
+      const slot = plan.slice(-6);
+      for (const pijl of slot) expect(pijl.naam).toBeUndefined();
+      expect(knal(slot[0])).toBeGreaterThan(knal(metNaam[metNaam.length - 1]) + 800);
+    }
+  });
+
+  it("zet de namen om en om links en rechts", () => {
+    for (const { breedte, plan } of plannen()) {
+      const kanten = plan.filter((pijl) => pijl.naam).map((pijl) => pijl.x < breedte / 2);
+      for (let i = 1; i < kanten.length; i += 1) expect(kanten[i]).not.toBe(kanten[i - 1]);
+    }
+  });
+
+  it("houdt elke naam leesbaar, binnen beeld en buiten de tekst", () => {
+    for (const { breedte, hoogte, plan } of plannen()) {
+      for (const pijl of plan.filter((v) => v.naam)) {
+        const half = naamBreedte(pijl.naam as string, pijl.letter as number) / 2;
+        expect(pijl.letter).toBeGreaterThanOrEqual(20);
+        expect(pijl.letter).toBeLessThanOrEqual(72);
+        expect(pijl.x - half).toBeGreaterThanOrEqual(8);
+        expect(pijl.x + half).toBeLessThanOrEqual(breedte - 8);
+        if (breedte >= 1024) {
+          // Breed scherm: naast de tekstkolom, die 680 pixels breed is.
+          expect(Math.abs(pijl.x - breedte / 2) - half).toBeGreaterThanOrEqual(340);
+          expect(pijl.y).toBeLessThanOrEqual(hoogte * 0.44);
+        } else {
+          // Smal scherm: onder de tekst en boven de bergen, elk op zijn eigen helft.
+          expect(Math.abs(pijl.x - breedte / 2) - half).toBeGreaterThanOrEqual(0);
+          const liggend = hoogte < 480;
+          expect(pijl.y).toBeGreaterThanOrEqual(hoogte * (liggend ? 0.34 : 0.4));
+          expect(pijl.y).toBeLessThanOrEqual(hoogte * (liggend ? 0.42 : 0.47));
+        }
+      }
+    }
+  });
+
+  it("schat de breedte van een naam ruim genoeg in", () => {
+    // Gemeten in Caveat 700 op 100 pixels: Stephanie 342, Yarmilla 282, Manish 264, Marco 226.
+    expect(naamBreedte("Stephanie", 100)).toBeGreaterThanOrEqual(342);
+    expect(naamBreedte("Yarmilla", 100)).toBeGreaterThanOrEqual(282);
+    expect(naamBreedte("Manish", 100)).toBeGreaterThanOrEqual(264);
+    expect(naamBreedte("Marco", 100)).toBeGreaterThanOrEqual(226);
+  });
+
+  it("duurt even lang als er geen namen zijn", () => {
+    const zonder = vuurwerkPlan(1440, 900, reeks(3));
+    const met = vuurwerkPlan(1440, 900, reeks(3), NAMEN);
+    expect(zonder.length).toBe(met.length);
+    expect(zonder.some((pijl) => pijl.naam)).toBe(false);
+  });
+
+  it("laat de naam verschijnen op het moment van de knal, in een laag voor de bergen", () => {
+    expect(wereld).toContain("namen={HOLIDAY_COPY.team}");
+    expect(vuurwerk).toMatch(/opNaam\??\.?\(/);
+    const laag = wereld.indexOf('className="hs-namen"');
+    expect(laag).toBeGreaterThan(wereld.indexOf("<Bergen />"));
+    expect(laag).toBeLessThan(wereld.indexOf("<Kerstman />"));
+    expect(wereld).toMatch(/className="hs-namen"\s+aria-hidden="true"/);
+    expect(wereld).toContain('className="hs-naam"');
+    expect(css).toMatch(/\.hs-naam\s*\{[^}]*animation:\s*hs-naam/);
+    expect(css).toContain("@keyframes hs-naam");
+    expect(css).toMatch(/\.hs-naam\s*\{[^}]*font-family:\s*var\(--hs-script\)/);
+  });
+
+  it("houdt het midden van de knal vrij voor de naam", () => {
+    expect(vuurwerk).toMatch(/p\.naam/);
+  });
+
+  it("leest de namen voor en toont ze onder de afzender voor wie geen vuurwerk krijgt", () => {
+    const pagina = lees("client/src/pages/HolidaySeason.tsx");
+    expect(pagina).toMatch(/className="hs-team"/);
+    // Gewoon: de regel is er alleen voor voorleessoftware. Minder beweging: hij staat er zichtbaar.
+    expect(css).toMatch(/\.hs-team\s*\{[^}]*clip-path:\s*inset\(50%\)/);
+    expect(rustig).toMatch(/\.hs-team\s*\{[^}]*clip-path:\s*none/);
+    expect(rustig).toMatch(/\.hs-namen\s*\{[^}]*display:\s*none/);
   });
 });

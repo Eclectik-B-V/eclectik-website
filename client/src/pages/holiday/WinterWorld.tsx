@@ -4,6 +4,7 @@ import { HOLIDAY_COPY } from "@/data/holidaySeason";
 import { aantalInBui, maakVallendeSter, pauzeTotVolgende } from "./vallendeSter";
 import type { VallendeSter } from "./vallendeSter";
 import Vuurwerk from "./Vuurwerk";
+import type { Vuurpijl } from "./vuurpijlen";
 
 /**
  * De winterwereld achter de kaart: nacht, noorderlicht, bergen, een dorp met
@@ -770,6 +771,8 @@ function Rudolf({ actief }: { actief: boolean }) {
 /* ---------- De wereld ---------- */
 
 type Ster = VallendeSter & { id: number };
+/** Een naam uit het vuurwerk: waar hij staat, hoe groot, en in welke kleur hij gloeit. */
+type Naam = { id: number; naam: string; x: number; y: number; letter: number; kleur: string };
 
 export default function WinterWorld({ actief, vuurwerk = false }: { actief: boolean; vuurwerk?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -777,12 +780,27 @@ export default function WinterWorld({ actief, vuurwerk = false }: { actief: bool
   const [boom, setBoom] = useState({ stand: 0, vonk: 0 });
   const [wiebel, setWiebel] = useState(0);
   const [sterren, setSterren] = useState<Ster[]>([]);
+  const [namen, setNamen] = useState<Naam[]>([]);
   const teller = useRef(0);
   const bomen = useMemo(bos, []);
   // Rudolph rent tussen de bomen door: wie hoger op de heuvel staat komt achter hem, de rest ervoor.
   const bomenAchter = useMemo(() => bomen.filter((b) => b.y < rudolfGrond(b.x)), [bomen]);
   const bomenVoor = useMemo(() => bomen.filter((b) => b.y >= rudolfGrond(b.x)), [bomen]);
   const tab = actief ? 0 : -1;
+
+  // Een pijl met een naam is ontploft: de naam verschijnt in het midden van de knal.
+  const toonNaam = useCallback((pijl: Vuurpijl) => {
+    const { naam, letter } = pijl;
+    if (!naam || !letter) return;
+    teller.current += 1;
+    const id = teller.current;
+    setNamen((lijst) => [...lijst, { id, naam, x: pijl.x, y: pijl.y, letter, kleur: pijl.kleur }]);
+  }, []);
+
+  // Stopt het vuurwerk (de kaart gaat opnieuw open), dan gaan de namen mee weg.
+  useEffect(() => {
+    if (!(actief && vuurwerk)) setNamen([]);
+  }, [actief, vuurwerk]);
 
   // Met een plek valt de ster door dat punt (een klik in de lucht), zonder plek ergens in de lucht.
   const schiet = useCallback((plek?: { x: number; y: number }) => {
@@ -895,10 +913,26 @@ export default function WinterWorld({ actief, vuurwerk = false }: { actief: bool
           }}
         />
       ))}
-      <Vuurwerk aan={actief && vuurwerk} />
+      <Vuurwerk aan={actief && vuurwerk} namen={HOLIDAY_COPY.team} opNaam={toonNaam} />
 
       <Bergen />
       <div className="hs-nevel" aria-hidden="true" />
+      {/* De namen staan voor de bergen, zodat een lage naam niet achter een bergtop verdwijnt. */}
+      <div className="hs-namen" aria-hidden="true">
+        {namen.map((n) => (
+          <span
+            key={n.id}
+            className="hs-naam"
+            style={{ left: n.x, top: n.y, fontSize: n.letter, "--kleur": n.kleur } as CSSProperties}
+            onAnimationEnd={(e) => {
+              if (e.animationName !== "hs-naam") return;
+              setNamen((lijst) => lijst.filter((v) => v.id !== n.id));
+            }}
+          >
+            {n.naam}
+          </span>
+        ))}
+      </div>
       <Kerstman />
 
       <svg className="hs-layer hs-l-village" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">

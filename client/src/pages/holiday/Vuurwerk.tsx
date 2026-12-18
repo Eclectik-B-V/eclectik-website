@@ -23,6 +23,9 @@ const FLITS_DUUR = 0.4;
 /** Hoe lang de streep achter een vonk is, in seconden van zijn eigen snelheid. */
 const STREEP = 0.045;
 
+/** Eén vaste lege lijst, zodat het vuurwerk niet opnieuw begint als er geen namen zijn. */
+const GEEN_NAMEN: readonly string[] = [];
+
 const rgb = (hex: string) => {
   const n = parseInt(hex.slice(1), 16);
   return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
@@ -36,9 +39,20 @@ const rgb = (hex: string) => {
  * leeg en staat de lus stil. Elk beeld wordt opnieuw getekend, zodat er geen
  * waas van oude vonken in de lucht blijft hangen.
  *
+ * Draagt een pijl een naam, dan blijft het midden van de knal vrij en meldt het vuurwerk
+ * de knal met `opNaam`: de winterwereld zet de naam er dan in.
+ *
  * Wie in het systeem om minder beweging vraagt krijgt geen vuurwerk.
  */
-export default function Vuurwerk({ aan }: { aan: boolean }) {
+export default function Vuurwerk({
+  aan,
+  namen = GEEN_NAMEN,
+  opNaam,
+}: {
+  aan: boolean;
+  namen?: readonly string[];
+  opNaam?: (pijl: Vuurpijl) => void;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -56,7 +70,7 @@ export default function Vuurwerk({ aan }: { aan: boolean }) {
     ctx.lineCap = "round";
     ctx.globalCompositeOperation = "lighter";
 
-    const wacht: Vuurpijl[] = vuurwerkPlan(w, h);
+    const wacht: Vuurpijl[] = vuurwerkPlan(w, h, Math.random, namen);
     let lucht: (Vuurpijl & { fase: number })[] = [];
     let vonken: Vonk[] = [];
     let flitsen: Flits[] = [];
@@ -67,16 +81,20 @@ export default function Vuurwerk({ aan }: { aan: boolean }) {
     const knal = (p: Vuurpijl) => {
       flitsen.push({ x: p.x, y: p.y, straal: p.straal * 1.6, leeftijd: 0, rgb: rgb(p.kleur) });
       const wilg = p.soort === "wilg";
+      // Met een naam erin blijft het midden van de knal leeg, zodat de naam leesbaar is.
+      const open = Boolean(p.naam);
       const rem = wilg ? 1.5 : 2.2;
+      // Een grote knal krijgt iets dikkere vonken, anders oogt hij ijl.
+      const schaal = Math.min(Math.max(p.straal / 180, 1), 1.35);
       // Met deze beginsnelheid komt een vonk door het afremmen ongeveer op de straal uit.
       const vaart = p.straal * rem;
       for (let i = 0; i < p.vonken; i += 1) {
         const hoek = Math.random() * Math.PI * 2;
-        const kern = p.soort === "ring" && i % 10 >= 7;
+        const kern = p.soort === "ring" && !open && i % 10 >= 7;
         let deel: number;
         if (p.soort === "ring") deel = kern ? 0.15 + Math.random() * 0.3 : 0.92 + Math.random() * 0.08;
         else if (wilg) deel = 0.45 + Math.random() * 0.55;
-        else deel = 0.25 + 0.75 * Math.sqrt(Math.random());
+        else deel = open ? 0.6 + 0.4 * Math.sqrt(Math.random()) : 0.25 + 0.75 * Math.sqrt(Math.random());
         const wit = !wilg && !kern && Math.random() < 0.12;
         vonken.push({
           x: p.x,
@@ -84,14 +102,16 @@ export default function Vuurwerk({ aan }: { aan: boolean }) {
           vx: Math.cos(hoek) * vaart * deel,
           vy: Math.sin(hoek) * vaart * deel,
           leeftijd: 0,
-          duur: wilg ? 1.7 + Math.random() * 0.6 : 1 + Math.random() * 0.5,
+          duur: wilg ? 1.9 + Math.random() * 0.7 : 1.15 + Math.random() * 0.55,
           kleur: wit ? "#ffffff" : kern ? p.kleur2 : p.kleur,
-          dik: wilg ? 1.4 : 1.5 + Math.random() * 0.8,
+          dik: (wilg ? 1.4 : 1.5 + Math.random() * 0.8) * schaal,
           rem,
-          zak: wilg ? 110 : 55,
+          // Hoe groter de knal, hoe harder de vonken zakken: zo houdt hij zijn vorm.
+          zak: wilg ? Math.max(110, p.straal * 0.5) : Math.max(55, p.straal * 0.25),
           fase: Math.random() * Math.PI * 2,
         });
       }
+      if (p.naam) opNaam?.(p);
     };
 
     // Waar een pijl op zijn weg naar boven is: snel weg, traag aan de top, met een lichte slinger.
@@ -207,7 +227,7 @@ export default function Vuurwerk({ aan }: { aan: boolean }) {
       cancelAnimationFrame(raf);
       ctx.clearRect(0, 0, w, h);
     };
-  }, [aan]);
+  }, [aan, namen, opNaam]);
 
   return <canvas ref={ref} className="hs-vuurwerk" aria-hidden="true" />;
 }
