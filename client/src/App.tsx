@@ -48,6 +48,7 @@ import { isSessionInvitePath } from "@/data/sessionInvite";
 import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
+import { isHolidayPath } from "@/data/holidaySeason";
 import { isBmaiSite, isNieuweSite, isSite2027 } from "@/site2027/host";
 import { startReviewToegang } from "@/site2027/review/toegang";
 
@@ -168,7 +169,9 @@ function App() {
   // Het BMAI-domein (www.letsbmai.com) heeft een eigen router en voorlopig geen cookiebanner
   // en geen LinkedIn-tag: opBmai staat daarom ook in bare.
   const opBmai = isBmaiSite();
-  const bare = opBmai || isSite2027() || isSessionInvitePath(location) || isEventConfirmPath(location);
+  // De feestdagenkaart (/holidayseason) is ook kaal: een banner over een kaart heen is geen gezicht,
+  // en de voornaam in de link hoort in geen enkele statistiek terecht te komen.
+  const bare = opBmai || isSite2027() || isSessionInvitePath(location) || isEventConfirmPath(location) || isHolidayPath(location);
   const useRouter2027 = isNieuweSite();
 
   useEffect(() => {

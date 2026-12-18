@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import type { ComponentType } from "react";
 import { Route, Switch, Redirect } from "wouter";
 import TermsOfService from "@/pages/TermsOfService";
@@ -24,6 +25,11 @@ import BmaiGuide2027 from "./pages/BmaiGuide2027";
 import NotFound2027 from "./pages/NotFound2027";
 import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
+import { HOLIDAY_PATH } from "@/data/holidaySeason";
+
+// De feestdagenkaart is een losse, kale pagina met een eigen tekening. Lazy, zodat die
+// tekening alleen wordt geladen door wie de kaart opent.
+const HolidaySeason = lazy(() => import("@/pages/HolidaySeason"));
 
 // Bestaande pagina's die de testsite deelt, met hetzelfde component als in App.tsx,
 // plus de pagina's in de schil "standaard" die alleen de nieuwe site heeft.
@@ -57,6 +63,13 @@ export default function Router2027() {
       {SITE2027_SHARED_ROUTES.map((path) => (
         <Route key={path} path={path} component={SHARED[path]} />
       ))}
+      <Route path={HOLIDAY_PATH}>
+        {() => (
+          <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070d1f" }} />}>
+            <HolidaySeason />
+          </Suspense>
+        )}
+      </Route>
       <Route path="/about-us">{() => <Redirect to="/about" />}</Route>
       {/* Terugval voor lokaal gebruik zonder Vercel: dezelfde doorverwijzingen als in vercel.json. */}
       {OVERSTAP_REDIRECTS.map(({ van, naar }) => (
