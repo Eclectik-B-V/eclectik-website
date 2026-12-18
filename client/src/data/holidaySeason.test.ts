@@ -2,7 +2,15 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { HOLIDAY_COPY, HOLIDAY_PATH, isHolidayPath, naamUitHash } from "./holidaySeason";
+import {
+  HOLIDAY_COPY,
+  HOLIDAY_PATH,
+  HOLIDAY_VERLOOP,
+  HOLIDAY_VERVOLG,
+  isHolidayPath,
+  naamUitHash,
+} from "./holidaySeason";
+import { vuurwerkPlan } from "../pages/holiday/vuurpijlen";
 import { aantalInBui, maakVallendeSter, pauzeTotVolgende } from "../pages/holiday/vallendeSter";
 
 const root = resolve(__dirname, "../../..");
@@ -240,5 +248,142 @@ describe("vallende sterren", () => {
     expect(css).toMatch(/\.hs-shoot::after\s*\{[^}]*box-shadow:/);
     const rustig = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     expect(rustig).toMatch(/\.hs-shoot\s*\{[^}]*display:\s*none/);
+  });
+});
+
+describe("het verloop van de wens", () => {
+  const pagina = lees("client/src/pages/HolidaySeason.tsx");
+  const wereld = lees("client/src/pages/holiday/WinterWorld.tsx");
+  const css = lees("client/src/pages/holiday/holiday.css");
+  const rustig = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+
+  it("splitst de tekst in een bedankje en een wens", () => {
+    expect(HOLIDAY_COPY.thanks[0]).toMatch(/^Thank you/);
+    expect(HOLIDAY_COPY.thanks[HOLIDAY_COPY.thanks.length - 1]).toMatch(/appreciate it\.$/);
+    expect(HOLIDAY_COPY.wish).toMatch(/^We wish you/);
+    expect(HOLIDAY_COPY.wish).toMatch(/prosperous 2027\.$/);
+  });
+
+  it("laat het bedankje vijftien tellen staan en gaat dan in vaste volgorde verder", () => {
+    expect(HOLIDAY_VERLOOP.dank).toBe(15000);
+    expect(HOLIDAY_VERVOLG.dank).toEqual({ naar: "vuurwerk", na: HOLIDAY_VERLOOP.inloop + HOLIDAY_VERLOOP.dank });
+    expect(HOLIDAY_VERVOLG.vuurwerk).toEqual({ naar: "wens", na: HOLIDAY_VERLOOP.wens });
+    expect(HOLIDAY_VERVOLG.wens).toEqual({ naar: "slot", na: HOLIDAY_VERLOOP.afzender });
+    expect(HOLIDAY_VERVOLG.slot).toBeNull();
+  });
+
+  it("laat de bezoeker het vuurwerk zelf eerder aansteken", () => {
+    expect(HOLIDAY_COPY.lightFireworks).toBe("Light the fireworks");
+    const knop = pagina.slice(pagina.indexOf('className="hs-aansteken"') - 200, pagina.indexOf("HOLIDAY_COPY.lightFireworks"));
+    expect(knop).toContain("<button");
+    expect(knop).toContain('disabled={stage !== "world" || deel !== "dank"}');
+    expect(knop).toContain('setDeel("vuurwerk")');
+    // Elk deel plant zelf het volgende in, dus na een vroege klik lopen de wens en de afzender gewoon door.
+    expect(pagina).toContain("HOLIDAY_VERVOLG[deel]");
+    expect(pagina).toMatch(/\}, \[stage, deel\]\);/);
+    expect(css).toMatch(/\.hs-text\[data-deel="dank"\] \.hs-aansteken\s*\{[^}]*opacity:\s*1/);
+    expect(rustig).toMatch(/\.hs-aansteken\s*\{[^}]*display:\s*none/);
+  });
+
+  it("zet de aanhef, het bedankje, de wens en de afzender in die volgorde op de pagina", () => {
+    const plekken = ['className="hs-greeting"', "hs-dank", "hs-wens", 'className="hs-sign"'].map((deel) =>
+      pagina.indexOf(deel),
+    );
+    expect(plekken.every((plek) => plek > 0)).toBe(true);
+    expect([...plekken].sort((a, b) => a - b)).toEqual(plekken);
+    expect(pagina).toContain("data-deel={deel}");
+    expect(pagina).toContain("HOLIDAY_COPY.thanks");
+    expect(pagina).toContain("HOLIDAY_COPY.wish");
+  });
+
+  it("houdt de aanhef altijd in beeld en de afzender tot het slot verborgen", () => {
+    expect(css).toMatch(/\.hs-text:not\(\[data-deel="slot"\]\) > \.hs-sign/);
+    expect(css).not.toMatch(/data-deel[^{]*\.hs-greeting/);
+  });
+
+  it("laat het bedankje los zodra het vuurwerk begint en toont de wens daarna", () => {
+    expect(css).toMatch(/\.hs-text\[data-deel="vuurwerk"\] \.hs-dank/);
+    expect(css).toMatch(/\.hs-text\[data-deel="wens"\] \.hs-wens/);
+    expect(css).toMatch(/\.hs-text\[data-deel="slot"\] \.hs-wens/);
+  });
+
+  it("tekent het vuurwerk achter de bergen", () => {
+    const vuurwerk = wereld.indexOf("<Vuurwerk");
+    expect(vuurwerk).toBeGreaterThan(0);
+    expect(vuurwerk).toBeLessThan(wereld.indexOf("<Bergen />"));
+  });
+
+  it("toont zonder beweging de hele tekst in één keer, zonder vuurwerk", () => {
+    expect(rustig).toMatch(/\.hs-wens[^{]*\{[^}]*opacity:\s*1/);
+    expect(rustig).toMatch(/\.hs-sign[^{]*\{[^}]*opacity:\s*1/);
+    expect(pagina).toContain("prefers-reduced-motion: reduce");
+    expect(lees("client/src/pages/holiday/Vuurwerk.tsx")).toContain("prefers-reduced-motion: reduce");
+  });
+});
+
+describe("het vuurwerk", () => {
+  const vast = (n: number) => () => n;
+  const WAARDEN = [0, 0.25, 0.5, 0.75, 0.999];
+  const SCHERMEN = [
+    [375, 812],
+    [812, 375],
+    [768, 1024],
+    [1440, 900],
+    [1920, 1080],
+  ];
+  const knal = (pijl: { start: number; stijg: number }) => pijl.start + pijl.stijg;
+
+  it("stijgt op van achter de bergen en ontploft in de lucht", () => {
+    for (const n of WAARDEN) {
+      for (const [breedte, hoogte] of SCHERMEN) {
+        const plan = vuurwerkPlan(breedte, hoogte, vast(n));
+        expect(plan.length).toBeGreaterThanOrEqual(8);
+        for (const pijl of plan) {
+          expect(pijl.vanY).toBeGreaterThanOrEqual(hoogte * 0.6);
+          expect(pijl.y).toBeLessThan(pijl.vanY);
+          expect(pijl.y).toBeGreaterThanOrEqual(hoogte * 0.1);
+          expect(pijl.y).toBeLessThanOrEqual(hoogte * 0.55);
+          expect(pijl.x).toBeGreaterThanOrEqual(breedte * 0.04);
+          expect(pijl.x).toBeLessThanOrEqual(breedte * 0.96);
+          expect(pijl.stijg).toBeGreaterThanOrEqual(900);
+          expect(pijl.vonken).toBeGreaterThanOrEqual(30);
+        }
+      }
+    }
+  });
+
+  it("ontploft eerst, en pas daarna verschijnt de wens", () => {
+    for (const n of WAARDEN) {
+      const plan = vuurwerkPlan(1440, 900, vast(n));
+      const voorDeWens = plan.filter((pijl) => knal(pijl) < HOLIDAY_VERLOOP.wens);
+      expect(voorDeWens.length).toBeGreaterThanOrEqual(2);
+      expect(plan.map((pijl) => pijl.start)).toEqual([...plan.map((pijl) => pijl.start)].sort((a, b) => a - b));
+    }
+  });
+
+  it("gaat door tot de afzender er staat", () => {
+    const plan = vuurwerkPlan(1440, 900, vast(0.5));
+    const laatste = Math.max(...plan.map(knal));
+    expect(laatste).toBeGreaterThan(HOLIDAY_VERLOOP.wens + HOLIDAY_VERLOOP.afzender);
+    expect(laatste).toBeLessThan(HOLIDAY_VERLOOP.wens + HOLIDAY_VERLOOP.afzender + 3000);
+  });
+
+  it("ontploft op een breed scherm naast de wens zodra die er staat", () => {
+    for (const n of WAARDEN) {
+      for (const [breedte, hoogte] of [[1440, 900], [1920, 1080]]) {
+        const naDeWens = vuurwerkPlan(breedte, hoogte, vast(n)).filter((pijl) => knal(pijl) >= HOLIDAY_VERLOOP.wens);
+        expect(naDeWens.length).toBeGreaterThanOrEqual(4);
+        for (const pijl of naDeWens) expect(Math.abs(pijl.x - breedte / 2)).toBeGreaterThan(340);
+      }
+    }
+  });
+
+  it("is op een telefoon kleiner dan op een breed scherm", () => {
+    for (const n of WAARDEN) {
+      const telefoon = vuurwerkPlan(375, 812, vast(n));
+      const breed = vuurwerkPlan(1440, 900, vast(n));
+      expect(telefoon[0].straal).toBeLessThan(breed[0].straal);
+      expect(Math.max(...telefoon.map((pijl) => pijl.straal))).toBeLessThanOrEqual(90);
+    }
   });
 });

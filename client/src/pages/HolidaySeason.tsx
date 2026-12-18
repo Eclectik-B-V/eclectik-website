@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { HOLIDAY_COPY, naamUitHash } from "@/data/holidaySeason";
+import { HOLIDAY_COPY, HOLIDAY_VERVOLG, naamUitHash } from "@/data/holidaySeason";
+import type { HolidayDeel } from "@/data/holidaySeason";
 import Snow from "./holiday/Snow";
 import WinterWorld, { Sterren } from "./holiday/WinterWorld";
 import "./holiday/holiday.css";
@@ -16,7 +17,12 @@ import "./holiday/holiday.css";
  *   card         de kaart ligt los, klaar om open te klappen
  *   cardOpening  de voorkant klapt weg, de winterwereld zit klein in de kaart
  *   zoom         de wereld groeit tot hij het scherm vult
- *   world        de wens verschijnt, de wereld is aan te raken
+ *   world        de tekst verschijnt, de wereld is aan te raken
+ *
+ * In de wereld komt de tekst in delen (zie HOLIDAY_VERLOOP). De aanhef staat er
+ * de hele tijd. Eerst het bedankje, dat na een kwartminuut verdwijnt; dan stijgt
+ * er vuurwerk op, verschijnt de wens en als laatste de afzender. Met de knop
+ * onder het bedankje steekt de bezoeker het vuurwerk zelf eerder aan.
  *
  * De wereld is altijd schermvullend opgebouwd en wordt in de kaart alleen
  * verkleind getoond. De kaart heeft daarom de verhouding van het scherm: liggend
@@ -57,6 +63,27 @@ function Zegel() {
           </g>
         ))}
       </g>
+    </svg>
+  );
+}
+
+/** Een vuurpijl met een vonkje aan de lont, voor de knop onder het bedankje. */
+function Pijl() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M3.2 16.8 8.6 11.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      <g transform="translate(11.6 8.4) rotate(45)" fill="currentColor">
+        <rect x="-2.6" y="-5.4" width="5.2" height="8.6" rx="1.2" />
+        <path d="M-2.6,-6 L0,-10 L2.6,-6 Z" />
+      </g>
+      <path
+        className="hs-vonkje"
+        d="M3.2 16.8l-1.7 1.7M3.2 16.8H.8M3.2 16.8v2.4"
+        stroke="#fff6dc"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        fill="none"
+      />
     </svg>
   );
 }
@@ -102,6 +129,7 @@ export default function HolidaySeason() {
   );
   const [maat, setMaat] = useState({ w: 1280, h: 800 });
   const [hintWeg, setHintWeg] = useState(false);
+  const [deel, setDeel] = useState<HolidayDeel>("dank");
 
   useEffect(() => {
     const lees = () => setNaam(naamUitHash(window.location.hash));
@@ -150,6 +178,19 @@ export default function HolidaySeason() {
     return () => window.clearTimeout(id);
   }, [stage]);
 
+  // In de wereld plant elk deel van de tekst het volgende in. Steekt de bezoeker het vuurwerk
+  // zelf eerder aan, dan lopen de wens en de afzender vanaf dat moment gewoon door. Wie om
+  // minder beweging vraagt krijgt geen vuurwerk en geen wisseling: de opmaak zet dan alles
+  // in één keer neer.
+  useEffect(() => {
+    if (stage !== "world") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const vervolg = HOLIDAY_VERVOLG[deel];
+    if (!vervolg) return;
+    const id = window.setTimeout(() => setDeel(vervolg.naar), vervolg.na);
+    return () => window.clearTimeout(id);
+  }, [stage, deel]);
+
   const m = maten(maat.w, maat.h);
   const vars = {
     "--hs-s": m.s.toFixed(4),
@@ -166,6 +207,7 @@ export default function HolidaySeason() {
   const vouw = Math.max(m.eh - Math.min(m.eh * 0.5, m.ew * 0.45), m.fh + 6);
   const opnieuw = () => {
     setHintWeg(false);
+    setDeel("dank");
     setStage("sealed");
   };
 
@@ -192,7 +234,7 @@ export default function HolidaySeason() {
       </div>
 
       <div className="hs-worldwrap" aria-hidden={stage !== "world"}>
-        <WinterWorld actief={stage === "world"} />
+        <WinterWorld actief={stage === "world"} vuurwerk={deel !== "dank"} />
       </div>
 
       {/* Envelop: achterkant, klep, kaart ertussen, voorkant en zegel. */}
@@ -260,11 +302,25 @@ export default function HolidaySeason() {
 
       <Snow />
 
-      <main className="hs-text" aria-hidden={stage !== "world"}>
+      {/* Alle tekst staat steeds in de pagina, zodat een schermlezer hem in één keer voorleest.
+          Wat er te zien is hangt af van data-deel. */}
+      <main className="hs-text" data-deel={deel} aria-hidden={stage !== "world"}>
         <h1 className="hs-greeting" ref={kopRef} tabIndex={-1}>
           {HOLIDAY_COPY.greeting(naam)}
         </h1>
-        <p className="hs-wish">{HOLIDAY_COPY.wish.join(" ")}</p>
+        <div className="hs-beurt">
+          <p className="hs-wish hs-dank">{HOLIDAY_COPY.thanks.join(" ")}</p>
+          <p className="hs-wish hs-wens">{HOLIDAY_COPY.wish}</p>
+          <button
+            type="button"
+            className="hs-aansteken"
+            disabled={stage !== "world" || deel !== "dank"}
+            onClick={() => setDeel("vuurwerk")}
+          >
+            <Pijl />
+            {HOLIDAY_COPY.lightFireworks}
+          </button>
+        </div>
         <p className="hs-sign">{HOLIDAY_COPY.signOff}</p>
         {HOLIDAY_COPY.team.length > 0 && <p className="hs-team">{HOLIDAY_COPY.team.join(" · ")}</p>}
       </main>

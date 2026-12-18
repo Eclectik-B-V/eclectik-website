@@ -3,6 +3,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { HOLIDAY_COPY } from "@/data/holidaySeason";
 import { aantalInBui, maakVallendeSter, pauzeTotVolgende } from "./vallendeSter";
 import type { VallendeSter } from "./vallendeSter";
+import Vuurwerk from "./Vuurwerk";
 
 /**
  * De winterwereld achter de kaart: nacht, noorderlicht, bergen, een dorp met
@@ -19,6 +20,7 @@ import type { VallendeSter } from "./vallendeSter";
  * de sneeuwpop en de lucht (vallende ster). Vanzelf bewegen de kerstman, die met
  * zijn slee door de lucht vliegt, en Rudolph, die tussen de bomen rent. Ook de
  * sterren vallen vanzelf: om de paar tellen een, soms twee of drie kort na elkaar.
+ * Het vuurwerk stijgt op van achter de bergen zodra de pagina `vuurwerk` aanzet.
  */
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -769,7 +771,7 @@ function Rudolf({ actief }: { actief: boolean }) {
 
 type Ster = VallendeSter & { id: number };
 
-export default function WinterWorld({ actief }: { actief: boolean }) {
+export default function WinterWorld({ actief, vuurwerk = false }: { actief: boolean; vuurwerk?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [aan, setAan] = useState(BEGIN_AAN);
   const [boom, setBoom] = useState({ stand: 0, vonk: 0 });
@@ -893,6 +895,7 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
           }}
         />
       ))}
+      <Vuurwerk aan={actief && vuurwerk} />
 
       <Bergen />
       <div className="hs-nevel" aria-hidden="true" />

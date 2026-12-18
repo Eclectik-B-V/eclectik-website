@@ -834,6 +834,19 @@
   }
 }
 
+/* ---------- Vuurwerk ---------- */
+
+/* Eén canvas over de hele wereld. Het staat in WinterWorld voor de bergen, dus de pijlen
+   stijgen van achter de bergen op. */
+.hs-vuurwerk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
 /* ---------- Kerstman en Rudolph ---------- */
 
 /* De slee vliegt van links naar rechts onder de wens langs, tussen de bergen en het dorp
@@ -1126,6 +1139,133 @@
   text-shadow: 0 1px 10px rgba(7, 13, 31, 0.8);
 }
 
+/* De tekst komt in delen, aangestuurd met data-deel op .hs-text (zie HOLIDAY_VERLOOP).
+   Het bedankje en de wens delen één plek: eerst staat het bedankje er, na het vuurwerk
+   de wens. De aanhef doet niet mee en staat er de hele tijd. */
+.hs-beurt {
+  position: relative;
+  display: grid;
+}
+
+.hs-beurt > .hs-wish {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+/* De wens is het hoogtepunt: iets groter en warmer van kleur dan het bedankje. */
+.hs-wens {
+  font-size: clamp(18px, 1.4vh + 10px, 24px);
+  color: #fff6dc;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
+.hs-text[data-deel="vuurwerk"] .hs-dank,
+.hs-text[data-deel="wens"] .hs-dank,
+.hs-text[data-deel="slot"] .hs-dank {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Zodra de wens er staat telt het bedankje niet meer mee in de hoogte, zodat de afzender
+   op de wens aansluit. Op dat moment is het bedankje al onzichtbaar. */
+.hs-text[data-deel="wens"] .hs-dank,
+.hs-text[data-deel="slot"] .hs-dank {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.hs-text[data-deel="wens"] .hs-wens,
+.hs-text[data-deel="slot"] .hs-wens {
+  opacity: 1;
+  transform: none;
+}
+
+/* De knop onder het bedankje waarmee de bezoeker het vuurwerk zelf aansteekt. Hij hangt
+   onder het vak van het bedankje en telt niet mee in de hoogte. */
+.hs-aansteken {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: clamp(14px, 2.6vh, 26px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px 0 13px;
+  border: 1px solid rgba(255, 216, 102, 0.6);
+  border-radius: 999px;
+  background: rgba(7, 13, 31, 0.5);
+  color: #ffd866;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    background 0.2s ease;
+}
+
+.hs-aansteken svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+[data-stage="world"] .hs-text[data-deel="dank"] .hs-aansteken {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 2.6s, 0s;
+  animation: hs-lont 2.4s ease-in-out 3.6s infinite;
+}
+
+.hs-aansteken:hover {
+  background: rgba(255, 216, 102, 0.18);
+}
+
+.hs-vonkje {
+  animation: hs-vonkje 0.9s steps(2, jump-none) infinite;
+}
+
+@keyframes hs-lont {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 216, 102, 0);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px rgba(255, 216, 102, 0.35);
+  }
+}
+
+@keyframes hs-vonkje {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* De afzender en de voornamen komen pas in het slot. */
+[data-stage="world"] .hs-text:not([data-deel="slot"]) > .hs-sign,
+[data-stage="world"] .hs-text:not([data-deel="slot"]) > .hs-team {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-stage="world"] .hs-text[data-deel="slot"] > .hs-sign {
+  transition-delay: 0s;
+}
+
+[data-stage="world"] .hs-text[data-deel="slot"] > .hs-team {
+  transition-delay: 0.5s;
+}
+
 /* Liggende telefoon: weinig hoogte, dus de wens compacter en breder, zodat hij boven de
    piek van de kerstboom blijft. */
 @media (max-height: 480px) {
@@ -1143,6 +1283,17 @@
     margin-top: 6px;
     font-size: 15px;
     line-height: 1.45;
+  }
+
+  .hs-wens {
+    font-size: 17px;
+  }
+
+  .hs-aansteken {
+    min-height: 32px;
+    margin-top: 8px;
+    padding: 0 14px 0 10px;
+    font-size: 13px;
   }
 
   .hs-sign {
@@ -1270,5 +1421,27 @@
   /* Een ster die niet valt is een streep in de lucht: dan liever geen ster. */
   .hs-shoot {
     display: none;
+  }
+
+  /* Zonder beweging ook geen wisseling en geen vuurwerk: de hele tekst staat er in één keer. */
+  .hs-beurt {
+    display: block;
+  }
+
+  .hs-aansteken {
+    display: none;
+  }
+
+  [data-stage="world"] .hs-text .hs-dank,
+  [data-stage="world"] .hs-text .hs-wens {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-stage="world"] .hs-text:not([data-deel="slot"]) > .hs-sign,
+  [data-stage="world"] .hs-text:not([data-deel="slot"]) > .hs-team {
+    opacity: 1;
+    transform: none;
   }
 }

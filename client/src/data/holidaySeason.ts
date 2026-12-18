@@ -82,14 +82,17 @@ export const HOLIDAY_COPY = {
   /** In de winterwereld. */
   greeting: (name: string | null) => (name ? `Dear ${name},` : "Season’s greetings,"),
   /**
-   * De wens voor relaties. De slotzin is die van de geschreven kaart voor de
-   * contractors; het bedankje ervoor is op relaties toegesneden.
+   * De tekst voor relaties, in twee delen. Eerst staat het bedankje er, dat op
+   * relaties is toegesneden. Na het vuurwerk komt de wens: de slotzin van de
+   * geschreven kaart voor de contractors. Zie HOLIDAY_VERLOOP voor de tijden.
    */
-  wish: [
+  thanks: [
     "Thank you so much for your trust, the open conversations and the great collaboration this year.",
     "It has been a delight to work with you, and we really appreciate it.",
-    "We wish you and your loved ones a wonderful holiday season & a healthy, prosperous 2027.",
   ],
+  wish: "We wish you and your loved ones a wonderful holiday season & a healthy, prosperous 2027.",
+  /** De knop onder het bedankje: wie niet wil wachten steekt het vuurwerk zelf aan. */
+  lightFireworks: "Light the fireworks",
   signOff: "From all of us at Eclectik",
   /** Voornamen onder de wens. Leeg zolang de lijst niet is aangeleverd. */
   team: [] as string[],
@@ -109,3 +112,38 @@ export const HOLIDAY_COPY = {
     sky: "Winter night with falling snow. Tap the sky for a shooting star.",
   },
 } as const;
+
+/**
+ * Het verloop van de tekst in de winterwereld. De aanhef staat er de hele tijd.
+ *
+ *   dank      het bedankje staat er, met de knop om het vuurwerk aan te steken
+ *   vuurwerk  het bedankje is weg, de vuurpijlen stijgen op en ontploffen
+ *   wens      de wens staat er, het vuurwerk gaat nog even door
+ *   slot      de afzender staat eronder
+ */
+export type HolidayDeel = "dank" | "vuurwerk" | "wens" | "slot";
+
+/** Hoe lang elk deel duurt, in milliseconden. */
+export const HOLIDAY_VERLOOP = {
+  /** De tijd die het bedankje nodig heeft om te verschijnen. */
+  inloop: 1000,
+  /** Zo lang blijft het bedankje daarna staan. */
+  dank: 15000,
+  /** Zo lang na het begin van het vuurwerk verschijnt de wens. */
+  wens: 2800,
+  /** Zo lang na de wens verschijnt de afzender. */
+  afzender: 3400,
+} as const;
+
+/**
+ * Welk deel op welk deel volgt, en na hoeveel tijd. Het slot blijft staan.
+ *
+ * Elk deel telt vanaf zijn eigen begin. Steekt de bezoeker het vuurwerk zelf
+ * eerder aan, dan vervalt alleen de rest van de wachttijd van het bedankje.
+ */
+export const HOLIDAY_VERVOLG: Record<HolidayDeel, { naar: HolidayDeel; na: number } | null> = {
+  dank: { naar: "vuurwerk", na: HOLIDAY_VERLOOP.inloop + HOLIDAY_VERLOOP.dank },
+  vuurwerk: { naar: "wens", na: HOLIDAY_VERLOOP.wens },
+  wens: { naar: "slot", na: HOLIDAY_VERLOOP.afzender },
+  slot: null,
+};
