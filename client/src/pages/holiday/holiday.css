@@ -31,6 +31,12 @@
   outline-offset: 3px;
 }
 
+/* Na een muisklik of tik geen kader: de browser tekent er anders zelf een om een aangeklikt
+   huis of de boom. Met het toetsenbord blijft het gele kader hierboven staan. */
+.hs-root :focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* ---------- Nacht achter de envelop ---------- */
 
 .hs-night {

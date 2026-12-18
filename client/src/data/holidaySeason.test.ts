@@ -91,3 +91,17 @@ describe("de kaart blijft buiten statistieken en zoekmachines", () => {
     expect(lees("client/src/site2027/Router2027.tsx")).toContain("path={HOLIDAY_PATH}");
   });
 });
+
+describe("focuskader in de winterwereld", () => {
+  const css = lees("client/src/pages/holiday/holiday.css");
+
+  // De browser tekent uit zichzelf een kader om een aangeklikt svg-onderdeel. Dat kader
+  // hoort alleen bij het toetsenbord.
+  it("toont geen kader na een muisklik of tik", () => {
+    expect(css).toMatch(/\.hs-root :focus:not\(:focus-visible\)\s*\{\s*outline:\s*none;/);
+  });
+
+  it("houdt het kader voor wie met het toetsenbord door de kaart loopt", () => {
+    expect(css).toMatch(/\.hs-root :focus-visible\s*\{\s*outline:\s*2px solid/);
+  });
+});
