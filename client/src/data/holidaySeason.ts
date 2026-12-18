@@ -13,6 +13,26 @@
 export const HOLIDAY_PATH = "/holidayseason";
 
 /**
+ * De kaart heeft twee varianten, elk met een eigen adres. Alleen het bedankje verschilt:
+ *
+ * - customers, op /holidayseason: voor klanten, met wie we dit jaar hebben samengewerkt.
+ * - relations, op /holidayseason/greetings: voor relaties met wie dat (nog) niet zo is.
+ *
+ * Het woord in het tweede adres is bewust neutraal: de ontvanger ziet de link, en hoeft er
+ * niet aan af te lezen in welke groep hij valt. Het eerste adres is het adres dat al rondging,
+ * dus dat blijft de variant voor klanten.
+ */
+export type HolidayVariant = "customers" | "relations";
+
+export const HOLIDAY_RELATIONS_PATH = `${HOLIDAY_PATH}/greetings`;
+
+/** De routes van de kaart, voor de router van www en die van de testsite. */
+export const HOLIDAY_ROUTES: readonly { path: string; variant: HolidayVariant }[] = [
+  { path: HOLIDAY_PATH, variant: "customers" },
+  { path: HOLIDAY_RELATIONS_PATH, variant: "relations" },
+];
+
+/**
  * Of dit pad bij de kaart hoort.
  *
  * Gebruikt in App.tsx om de cookiebanner en de LinkedIn Insight Tag weg te
@@ -82,14 +102,21 @@ export const HOLIDAY_COPY = {
   /** In de winterwereld. */
   greeting: (name: string | null) => (name ? `Dear ${name},` : "Season’s greetings,"),
   /**
-   * De tekst voor relaties, in twee delen. Eerst staat het bedankje er, dat op
-   * relaties is toegesneden. Na het vuurwerk komt de wens: de slotzin van de
+   * De tekst in twee delen. Eerst staat het bedankje er, dat per variant verschilt:
+   * klanten bedanken we voor de samenwerking, relaties voor het vertrouwen en de
+   * gesprekken. Na het vuurwerk komt de wens, voor iedereen gelijk: de slotzin van de
    * geschreven kaart voor de contractors. Zie HOLIDAY_VERLOOP voor de tijden.
    */
-  thanks: [
-    "Thank you so much for your trust, the open conversations and the great collaboration this year.",
-    "It has been a delight to work with you.",
-  ],
+  thanks: {
+    customers: [
+      "Thank you so much for your trust, the open conversations and the great collaboration this year.",
+      "It has been a delight to work with you.",
+    ],
+    relations: [
+      "Thank you so much for your trust and for the conversations we had this year.",
+      "We really appreciate having you in our network.",
+    ],
+  } satisfies Record<HolidayVariant, readonly string[]>,
   wish: "We wish you and your loved ones a wonderful holiday season & a healthy, prosperous 2027.",
   /** De knop onder het bedankje: wie niet wil wachten steekt het vuurwerk zelf aan. */
   lightFireworks: "Light the fireworks",

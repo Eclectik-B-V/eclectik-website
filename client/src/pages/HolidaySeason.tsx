@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { HOLIDAY_COPY, HOLIDAY_VERVOLG, naamUitHash } from "@/data/holidaySeason";
-import type { HolidayDeel } from "@/data/holidaySeason";
+import type { HolidayDeel, HolidayVariant } from "@/data/holidaySeason";
 import Snow from "./holiday/Snow";
 import WinterWorld, { Sterren } from "./holiday/WinterWorld";
 import "./holiday/holiday.css";
@@ -120,7 +120,7 @@ function Venster() {
   );
 }
 
-export default function HolidaySeason() {
+export default function HolidaySeason({ variant = "customers" }: { variant?: HolidayVariant }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const kopRef = useRef<HTMLHeadingElement>(null);
   const [stage, setStage] = useState<Stage>("sealed");
@@ -309,7 +309,7 @@ export default function HolidaySeason() {
           {HOLIDAY_COPY.greeting(naam)}
         </h1>
         <div className="hs-beurt">
-          <p className="hs-wish hs-dank">{HOLIDAY_COPY.thanks.join(" ")}</p>
+          <p className="hs-wish hs-dank">{HOLIDAY_COPY.thanks[variant].join(" ")}</p>
           <p className="hs-wish hs-wens">{HOLIDAY_COPY.wish}</p>
           <button
             type="button"

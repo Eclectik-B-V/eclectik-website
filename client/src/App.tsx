@@ -48,7 +48,7 @@ import { isSessionInvitePath } from "@/data/sessionInvite";
 import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
-import { HOLIDAY_PATH, isHolidayPath } from "@/data/holidaySeason";
+import { HOLIDAY_ROUTES, isHolidayPath } from "@/data/holidaySeason";
 import { isBmaiSite, isNieuweSite, isSite2027 } from "@/site2027/host";
 import { startReviewToegang } from "@/site2027/review/toegang";
 
@@ -112,15 +112,18 @@ function Router() {
       {/* /holidayseason is de feestdagenkaart achter de link in de mail aan relaties.
           Kaal, zonder header, footer, cookiebanner of analytics (zie bare hieronder en
           client/index.html), niet in sitemap.xml of robots.txt, en noindex via vercel.json.
-          Dezelfde route staat in Router2027, zodat de link na de overstap blijft werken.
+          Dezelfde routes staan in Router2027, zodat de link na de overstap blijft werken.
+          Twee adressen, een voor klanten en een voor relaties: zie HOLIDAY_ROUTES.
           Het donkere vlak is de kleur van de kaart: geen wit scherm terwijl hij laadt. */}
-      <Route path={HOLIDAY_PATH}>
-        {() => (
-          <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070d1f" }} />}>
-            <HolidaySeason />
-          </Suspense>
-        )}
-      </Route>
+      {HOLIDAY_ROUTES.map(({ path, variant }) => (
+        <Route key={path} path={path}>
+          {() => (
+            <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070d1f" }} />}>
+              <HolidaySeason variant={variant} />
+            </Suspense>
+          )}
+        </Route>
+      ))}
       {/* /s/* zijn de tokenpagina's achter de Ja- en Nee-knop in de mail over
           de user session. Kaal, zonder header, footer of cookiebanner, en
           zonder analytics: zie SessionShell en client/index.html. Niet in

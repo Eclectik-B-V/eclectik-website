@@ -25,7 +25,7 @@ import BmaiGuide2027 from "./pages/BmaiGuide2027";
 import NotFound2027 from "./pages/NotFound2027";
 import { OVERSTAP_REDIRECTS } from "./redirects";
 import { SITE2027_PAGES, SITE2027_SHARED_ROUTES } from "./routes";
-import { HOLIDAY_PATH } from "@/data/holidaySeason";
+import { HOLIDAY_ROUTES } from "@/data/holidaySeason";
 
 // De feestdagenkaart is een losse, kale pagina met een eigen tekening. Lazy, zodat die
 // tekening alleen wordt geladen door wie de kaart opent.
@@ -63,13 +63,15 @@ export default function Router2027() {
       {SITE2027_SHARED_ROUTES.map((path) => (
         <Route key={path} path={path} component={SHARED[path]} />
       ))}
-      <Route path={HOLIDAY_PATH}>
-        {() => (
-          <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070d1f" }} />}>
-            <HolidaySeason />
-          </Suspense>
-        )}
-      </Route>
+      {HOLIDAY_ROUTES.map(({ path, variant }) => (
+        <Route key={path} path={path}>
+          {() => (
+            <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070d1f" }} />}>
+              <HolidaySeason variant={variant} />
+            </Suspense>
+          )}
+        </Route>
+      ))}
       <Route path="/about-us">{() => <Redirect to="/about" />}</Route>
       {/* Terugval voor lokaal gebruik zonder Vercel: dezelfde doorverwijzingen als in vercel.json. */}
       {OVERSTAP_REDIRECTS.map(({ van, naar }) => (

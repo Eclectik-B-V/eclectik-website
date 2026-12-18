@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import {
   HOLIDAY_COPY,
   HOLIDAY_PATH,
+  HOLIDAY_RELATIONS_PATH,
+  HOLIDAY_ROUTES,
   HOLIDAY_VERLOOP,
   HOLIDAY_VERVOLG,
   isHolidayPath,
@@ -96,8 +98,18 @@ describe("de kaart blijft buiten statistieken en zoekmachines", () => {
     expect(regel?.headers).toEqual([{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
   });
 
-  it("staat in de router van de testsite", () => {
-    expect(lees("client/src/site2027/Router2027.tsx")).toContain("path={HOLIDAY_PATH}");
+  it("staat in de router van de testsite, met beide varianten", () => {
+    const router = lees("client/src/site2027/Router2027.tsx");
+    expect(router).toContain("HOLIDAY_ROUTES.map(");
+    expect(router).toContain("<HolidaySeason variant={variant} />");
+  });
+
+  it("houdt zoekmachines ook weg van het adres voor relaties", () => {
+    const vercel = JSON.parse(lees("vercel.json")) as {
+      headers: { source: string; headers: { key: string; value: string }[] }[];
+    };
+    const regel = vercel.headers.find((h) => h.source === "/holidayseason/(.*)");
+    expect(regel?.headers).toEqual([{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
   });
 });
 
@@ -108,8 +120,9 @@ describe("de kaart op www", () => {
 
   it("heeft een route in de router van www, voor de terugval naar de 404-pagina", () => {
     expect(begin).toBeGreaterThan(-1);
-    const route = router.indexOf("<Route path={HOLIDAY_PATH}>");
+    const route = router.indexOf("HOLIDAY_ROUTES.map(");
     expect(route).toBeGreaterThan(-1);
+    expect(router).toContain("<HolidaySeason variant={variant} />");
     expect(route).toBeLessThan(router.indexOf("<Route component={NotFound} />"));
   });
 
@@ -119,7 +132,7 @@ describe("de kaart op www", () => {
   });
 
   it("toont een donker vlak tijdens het laden, geen wit scherm", () => {
-    const blok = router.slice(router.indexOf("<Route path={HOLIDAY_PATH}>"));
+    const blok = router.slice(router.indexOf("HOLIDAY_ROUTES.map("));
     expect(blok.slice(0, blok.indexOf("</Route>"))).toMatch(/<Suspense fallback=\{<div style=\{\{[^}]*background: "#070d1f"/);
   });
 });
@@ -281,10 +294,11 @@ describe("het verloop van de wens", () => {
   const rustig = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
 
   it("splitst de tekst in een bedankje en een wens", () => {
-    expect(HOLIDAY_COPY.thanks[0]).toMatch(/^Thank you/);
-    expect(HOLIDAY_COPY.thanks[HOLIDAY_COPY.thanks.length - 1]).toMatch(/a delight to work with you\.$/);
+    const klanten = HOLIDAY_COPY.thanks.customers;
+    expect(klanten[0]).toMatch(/^Thank you/);
+    expect(klanten[klanten.length - 1]).toMatch(/a delight to work with you\.$/);
     // "and we really appreciate it" is geschrapt: de eerste zin bedankt al, en "it" verwees nergens naar.
-    expect(HOLIDAY_COPY.thanks.join(" ")).not.toMatch(/appreciate it/);
+    expect(klanten.join(" ")).not.toMatch(/appreciate it/);
     expect(HOLIDAY_COPY.wish).toMatch(/^We wish you/);
     expect(HOLIDAY_COPY.wish).toMatch(/prosperous 2027\.$/);
   });
@@ -317,7 +331,7 @@ describe("het verloop van de wens", () => {
     expect(plekken.every((plek) => plek > 0)).toBe(true);
     expect([...plekken].sort((a, b) => a - b)).toEqual(plekken);
     expect(pagina).toContain("data-deel={deel}");
-    expect(pagina).toContain("HOLIDAY_COPY.thanks");
+    expect(pagina).toContain("HOLIDAY_COPY.thanks[variant].join(\" \")");
     expect(pagina).toContain("HOLIDAY_COPY.wish");
   });
 
@@ -598,5 +612,41 @@ describe("de namen in het vuurwerk", () => {
     expect(css).toMatch(/\.hs-team\s*\{[^}]*clip-path:\s*inset\(50%\)/);
     expect(rustig).toMatch(/\.hs-team\s*\{[^}]*clip-path:\s*none/);
     expect(rustig).toMatch(/\.hs-namen\s*\{[^}]*display:\s*none/);
+  });
+});
+
+describe("twee varianten: klanten en relaties", () => {
+  const pagina = lees("client/src/pages/HolidaySeason.tsx");
+
+  it("heeft voor elke variant een eigen adres, en het bestaande adres blijft dat van de klanten", () => {
+    expect(HOLIDAY_RELATIONS_PATH).toBe("/holidayseason/greetings");
+    expect(HOLIDAY_ROUTES).toEqual([
+      { path: HOLIDAY_PATH, variant: "customers" },
+      { path: HOLIDAY_RELATIONS_PATH, variant: "relations" },
+    ]);
+  });
+
+  it("houdt ook het adres voor relaties kaal: geen banner, geen LinkedIn-tag, geen Google Analytics", () => {
+    expect(isHolidayPath(HOLIDAY_RELATIONS_PATH)).toBe(true);
+    // index.html slaat alles onder /holidayseason/ over.
+    expect(lees("client/index.html")).toContain("path.indexOf('/holidayseason/') === 0");
+  });
+
+  it("bedankt relaties zonder te doen alsof er is samengewerkt", () => {
+    expect(HOLIDAY_COPY.thanks.relations).toEqual([
+      "Thank you so much for your trust and for the conversations we had this year.",
+      "We really appreciate having you in our network.",
+    ]);
+    expect(HOLIDAY_COPY.thanks.relations.join(" ")).not.toMatch(/collaboration|work with you/);
+  });
+
+  it("laat klanten de tekst over de samenwerking houden", () => {
+    expect(HOLIDAY_COPY.thanks.customers.join(" ")).toBe(
+      "Thank you so much for your trust, the open conversations and the great collaboration this year. It has been a delight to work with you.",
+    );
+  });
+
+  it("toont zonder opgegeven variant de tekst voor klanten", () => {
+    expect(pagina).toMatch(/export default function HolidaySeason\(\{ variant = "customers" \}: \{ variant\?: HolidayVariant \}\)/);
   });
 });
