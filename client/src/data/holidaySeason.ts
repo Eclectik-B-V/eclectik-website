@@ -81,9 +81,14 @@ export const HOLIDAY_COPY = {
 
   /** In de winterwereld. */
   greeting: (name: string | null) => (name ? `Dear ${name},` : "Season’s greetings,"),
+  /**
+   * De wens voor relaties. De slotzin is die van de geschreven kaart voor de
+   * contractors; het bedankje ervoor is op relaties toegesneden.
+   */
   wish: [
-    "Thank you for the conversations and the work we did together this year.",
-    "We wish you a warm holiday season and a bright start to 2027.",
+    "Thank you so much for your trust, the open conversations and the great collaboration this year.",
+    "It has been a delight to work with you, and we really appreciate it.",
+    "We wish you and your loved ones a wonderful holiday season & a healthy, prosperous 2027.",
   ],
   signOff: "From all of us at Eclectik",
   /** Voornamen onder de wens. Leeg zolang de lijst niet is aangeleverd. */

@@ -879,6 +879,38 @@
   text-shadow: 0 1px 10px rgba(7, 13, 31, 0.8);
 }
 
+/* Liggende telefoon: weinig hoogte, dus de wens compacter en breder, zodat hij boven de
+   piek van de kerstboom blijft. */
+@media (max-height: 480px) {
+  .hs-text {
+    top: 12px;
+    width: min(720px, 100% - 48px);
+  }
+
+  .hs-greeting {
+    font-size: 30px;
+  }
+
+  .hs-wish {
+    max-width: none;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .hs-sign {
+    margin-top: 6px;
+    font-size: 24px;
+  }
+
+  /* De maan klein in de hoek, anders loopt de wens eroverheen. */
+  .hs-moon {
+    top: 10px;
+    right: 14px;
+    width: 40px;
+  }
+}
+
 /* ---------- Onderrand ---------- */
 
 .hs-ui {
