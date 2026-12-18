@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HOLIDAY_COPY, HOLIDAY_PATH, isHolidayPath, naamUitHash } from "./holidaySeason";
+import { aantalInBui, maakVallendeSter, pauzeTotVolgende } from "../pages/holiday/vallendeSter";
 
 const root = resolve(__dirname, "../../..");
 const lees = (pad: string) => readFileSync(resolve(root, pad), "utf8");
@@ -160,5 +161,84 @@ describe("Rudolph", () => {
   it("rent niet voor wie minder beweging wil", () => {
     const onderdeel = wereld.slice(wereld.indexOf("function Rudolf("), wereld.indexOf("/* ---------- De wereld"));
     expect(onderdeel).toContain("prefers-reduced-motion: reduce");
+  });
+});
+
+describe("vallende sterren", () => {
+  const wereld = lees("client/src/pages/holiday/WinterWorld.tsx");
+  const css = lees("client/src/pages/holiday/holiday.css");
+  const vast = (n: number) => () => n;
+  const WAARDEN = [0, 0.25, 0.5, 0.75, 0.999];
+
+  it("vallen in de lucht en blijven binnen het scherm", () => {
+    for (const n of WAARDEN) {
+      for (const [breedte, hoogte] of [[375, 812], [812, 375], [1440, 900], [1920, 1080]]) {
+        const s = maakVallendeSter(breedte, hoogte, vast(n));
+        expect(s.x).toBeGreaterThanOrEqual(0);
+        expect(s.x).toBeLessThanOrEqual(breedte);
+        expect(s.y).toBeGreaterThanOrEqual(hoogte * 0.04);
+        expect(s.y).toBeLessThanOrEqual(hoogte * 0.4);
+      }
+    }
+  });
+
+  it("vallen schuin naar beneden, naar rechts of naar links", () => {
+    for (const n of WAARDEN) {
+      const { hoek } = maakVallendeSter(1440, 900, vast(n));
+      const naarRechts = hoek >= 18 && hoek <= 38;
+      const naarLinks = hoek >= 142 && hoek <= 162;
+      expect(naarRechts || naarLinks).toBe(true);
+    }
+    expect(maakVallendeSter(1440, 900, vast(0)).hoek).toBeGreaterThan(90);
+    expect(maakVallendeSter(1440, 900, vast(0.999)).hoek).toBeLessThan(90);
+  });
+
+  it("hebben een staart die korter is dan de baan, en duren ongeveer een seconde", () => {
+    for (const n of WAARDEN) {
+      const s = maakVallendeSter(1440, 900, vast(n));
+      expect(s.lengte).toBeLessThan(s.weg);
+      expect(s.lengte).toBeGreaterThan(40);
+      expect(s.duur).toBeGreaterThanOrEqual(800);
+      expect(s.duur).toBeLessThanOrEqual(1500);
+      expect(s.dik).toBeGreaterThanOrEqual(1.5);
+      expect(s.dik).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it("leggen op een telefoon een kortere baan af dan op een breed scherm", () => {
+    for (const n of WAARDEN) {
+      const telefoon = maakVallendeSter(375, 812, vast(n));
+      const breed = maakVallendeSter(1440, 900, vast(n));
+      expect(telefoon.weg).toBeLessThan(breed.weg);
+      expect(telefoon.weg).toBeLessThanOrEqual(260);
+    }
+  });
+
+  it("vallen door het punt waar in de lucht geklikt is", () => {
+    const s = maakVallendeSter(1440, 900, vast(0.5), { x: 321, y: 123 });
+    expect(s.x).toBe(321);
+    expect(s.y).toBe(123);
+  });
+
+  it("komen om de paar tellen, soms met twee of drie tegelijk", () => {
+    expect(pauzeTotVolgende(vast(0))).toBe(3000);
+    expect(pauzeTotVolgende(vast(0.999))).toBeLessThanOrEqual(7000);
+    expect(aantalInBui(vast(0))).toBe(1);
+    expect(aantalInBui(vast(0.5))).toBe(1);
+    expect(aantalInBui(vast(0.8))).toBe(2);
+    expect(aantalInBui(vast(0.999))).toBe(3);
+  });
+
+  it("worden door de winterwereld vanzelf gestart, zonder vaste tussenpoos", () => {
+    expect(wereld).toContain("maakVallendeSter(");
+    expect(wereld).toContain("pauzeTotVolgende()");
+    expect(wereld).toContain("aantalInBui()");
+    expect(wereld).not.toContain("11000");
+  });
+
+  it("hebben een lichtende kop en blijven weg bij minder beweging", () => {
+    expect(css).toMatch(/\.hs-shoot::after\s*\{[^}]*box-shadow:/);
+    const rustig = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(rustig).toMatch(/\.hs-shoot\s*\{[^}]*display:\s*none/);
   });
 });

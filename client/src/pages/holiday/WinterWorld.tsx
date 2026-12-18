@@ -1,6 +1,8 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { HOLIDAY_COPY } from "@/data/holidaySeason";
+import { aantalInBui, maakVallendeSter, pauzeTotVolgende } from "./vallendeSter";
+import type { VallendeSter } from "./vallendeSter";
 
 /**
  * De winterwereld achter de kaart: nacht, noorderlicht, bergen, een dorp met
@@ -15,7 +17,8 @@ import { HOLIDAY_COPY } from "@/data/holidaySeason";
  *
  * Klikbaar zijn de huizen (licht aan en uit), de kerstboom (andere lampjes),
  * de sneeuwpop en de lucht (vallende ster). Vanzelf bewegen de kerstman, die met
- * zijn slee door de lucht vliegt, en Rudolph, die tussen de bomen rent.
+ * zijn slee door de lucht vliegt, en Rudolph, die tussen de bomen rent. Ook de
+ * sterren vallen vanzelf: om de paar tellen een, soms twee of drie kort na elkaar.
  */
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -764,7 +767,7 @@ function Rudolf({ actief }: { actief: boolean }) {
 
 /* ---------- De wereld ---------- */
 
-type Ster = { id: number; x: number; y: number };
+type Ster = VallendeSter & { id: number };
 
 export default function WinterWorld({ actief }: { actief: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -779,10 +782,12 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
   const bomenVoor = useMemo(() => bomen.filter((b) => b.y >= rudolfGrond(b.x)), [bomen]);
   const tab = actief ? 0 : -1;
 
-  const schiet = useCallback((x: number, y: number) => {
+  // Met een plek valt de ster door dat punt (een klik in de lucht), zonder plek ergens in de lucht.
+  const schiet = useCallback((plek?: { x: number; y: number }) => {
     teller.current += 1;
     const id = teller.current;
-    setSterren((s) => [...s.slice(-5), { id, x, y }]);
+    const ster = maakVallendeSter(window.innerWidth, window.innerHeight, Math.random, plek);
+    setSterren((s) => [...s.slice(-7), { id, ...ster }]);
   }, []);
 
   // De lagen schuiven een klein beetje mee met de muis: wat dichtbij is het meest.
@@ -815,15 +820,27 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
     };
   }, [actief]);
 
-  // Af en toe valt er vanzelf een ster.
+  // Om de paar tellen valt er vanzelf een ster, soms een bui van twee of drie.
   useEffect(() => {
     if (!actief) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (document.hidden) return;
-      schiet(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * (0.08 + Math.random() * 0.22));
-    }, 11000);
-    return () => window.clearInterval(id);
+    let volgende = 0;
+    let bui: number[] = [];
+    const ronde = () => {
+      if (!document.hidden) {
+        const aantal = aantalInBui();
+        bui = [];
+        for (let i = 0; i < aantal; i += 1) {
+          bui.push(window.setTimeout(() => schiet(), i * (220 + Math.random() * 260)));
+        }
+      }
+      volgende = window.setTimeout(ronde, pauzeTotVolgende());
+    };
+    volgende = window.setTimeout(ronde, 1800);
+    return () => {
+      window.clearTimeout(volgende);
+      bui.forEach((t) => window.clearTimeout(t));
+    };
   }, [actief, schiet]);
 
   const schakel = (id: string) => {
@@ -846,7 +863,7 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
         className="hs-sky"
         tabIndex={-1}
         aria-label={HOLIDAY_COPY.aria.sky}
-        onClick={(e) => actief && schiet(e.clientX, e.clientY)}
+        onClick={(e) => actief && schiet({ x: e.clientX, y: e.clientY })}
       />
       <Sterren aantal={130} zaad={7} tot={62} />
       <div className="hs-aurora" aria-hidden="true">
@@ -859,8 +876,21 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
         <span
           key={s.id}
           className="hs-shoot"
-          style={{ left: s.x, top: s.y }}
-          onAnimationEnd={() => setSterren((lijst) => lijst.filter((v) => v.id !== s.id))}
+          aria-hidden="true"
+          style={css({
+            left: s.x,
+            top: s.y,
+            "--hoek": `${r1(s.hoek)}deg`,
+            "--weg": `${Math.round(s.weg)}px`,
+            "--lengte": `${Math.round(s.lengte)}px`,
+            "--dik": `${r1(s.dik)}px`,
+            "--duur": `${Math.round(s.duur)}ms`,
+          })}
+          onAnimationEnd={(e) => {
+            // De staart heeft een eigen animatie; alleen het einde van de val telt.
+            if (e.animationName !== "hs-shoot") return;
+            setSterren((lijst) => lijst.filter((v) => v.id !== s.id));
+          }}
         />
       ))}
 

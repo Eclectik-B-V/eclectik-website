@@ -763,29 +763,74 @@
 
 /* Vallende ster */
 
+/* Een vallende ster: een lichtende kop met een staart die uitloopt. De hoek, de baan,
+   de staart, de dikte en de duur komen per ster uit WinterWorld. */
 .hs-shoot {
+  --hoek: 26.5deg;
+  --weg: 380px;
+  --lengte: 150px;
+  --dik: 2px;
+  --duur: 950ms;
   position: absolute;
-  width: 150px;
-  height: 2px;
-  margin: -1px 0 0 -150px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
-  transform-origin: 100% 50%;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  animation: hs-shoot 0.95s ease-out forwards;
+  animation: hs-shoot var(--duur) cubic-bezier(0.3, 0.6, 0.5, 1) forwards;
+}
+
+.hs-shoot::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: calc(var(--dik) / -2);
+  width: var(--lengte);
+  height: var(--dik);
+  border-radius: var(--dik);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(200, 228, 255, 0.55) 60%, #fff);
+  transform-origin: 100% 50%;
+  animation: hs-shoot-staart var(--duur) ease-out forwards;
+}
+
+.hs-shoot::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--dik) * -1);
+  top: calc(var(--dik) * -1);
+  width: calc(var(--dik) * 2);
+  height: calc(var(--dik) * 2);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 6px 1px rgba(255, 255, 255, 0.9),
+    0 0 16px 4px rgba(170, 215, 255, 0.45);
 }
 
 @keyframes hs-shoot {
   0% {
     opacity: 0;
-    transform: translate(-150px, -75px) rotate(26.5deg) scaleX(0.3);
+    transform: rotate(var(--hoek)) translateX(calc(var(--weg) * -0.45));
   }
-  15% {
+  14% {
+    opacity: 1;
+  }
+  68% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(190px, 95px) rotate(26.5deg) scaleX(1);
+    transform: rotate(var(--hoek)) translateX(calc(var(--weg) * 0.55));
+  }
+}
+
+@keyframes hs-shoot-staart {
+  0% {
+    transform: scaleX(0.2);
+  }
+  55% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.7);
   }
 }
 
@@ -1220,5 +1265,10 @@
   /* De kerstman vliegt dan niet, maar staat stil links in beeld. */
   [data-stage="world"] .hs-santa {
     transform: translate3d(4vw, 0, 0);
+  }
+
+  /* Een ster die niet valt is een streep in de lucht: dan liever geen ster. */
+  .hs-shoot {
+    display: none;
   }
 }
