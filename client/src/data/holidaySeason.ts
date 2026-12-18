@@ -88,7 +88,7 @@ export const HOLIDAY_COPY = {
    */
   thanks: [
     "Thank you so much for your trust, the open conversations and the great collaboration this year.",
-    "It has been a delight to work with you, and we really appreciate it.",
+    "It has been a delight to work with you.",
   ],
   wish: "We wish you and your loved ones a wonderful holiday season & a healthy, prosperous 2027.",
   /** De knop onder het bedankje: wie niet wil wachten steekt het vuurwerk zelf aan. */

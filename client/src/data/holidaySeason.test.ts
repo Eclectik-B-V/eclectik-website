@@ -282,7 +282,9 @@ describe("het verloop van de wens", () => {
 
   it("splitst de tekst in een bedankje en een wens", () => {
     expect(HOLIDAY_COPY.thanks[0]).toMatch(/^Thank you/);
-    expect(HOLIDAY_COPY.thanks[HOLIDAY_COPY.thanks.length - 1]).toMatch(/appreciate it\.$/);
+    expect(HOLIDAY_COPY.thanks[HOLIDAY_COPY.thanks.length - 1]).toMatch(/a delight to work with you\.$/);
+    // "and we really appreciate it" is geschrapt: de eerste zin bedankt al, en "it" verwees nergens naar.
+    expect(HOLIDAY_COPY.thanks.join(" ")).not.toMatch(/appreciate it/);
     expect(HOLIDAY_COPY.wish).toMatch(/^We wish you/);
     expect(HOLIDAY_COPY.wish).toMatch(/prosperous 2027\.$/);
   });
