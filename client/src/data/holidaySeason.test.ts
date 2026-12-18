@@ -101,6 +101,29 @@ describe("de kaart blijft buiten statistieken en zoekmachines", () => {
   });
 });
 
+describe("de kaart op www", () => {
+  const app = lees("client/src/App.tsx");
+  const begin = app.indexOf("function Router()");
+  const router = app.slice(begin, app.indexOf("function App()"));
+
+  it("heeft een route in de router van www, voor de terugval naar de 404-pagina", () => {
+    expect(begin).toBeGreaterThan(-1);
+    const route = router.indexOf("<Route path={HOLIDAY_PATH}>");
+    expect(route).toBeGreaterThan(-1);
+    expect(route).toBeLessThan(router.indexOf("<Route component={NotFound} />"));
+  });
+
+  it("laadt de kaart pas als iemand hem opent, zodat hij niet in de bundle van elke www-pagina zit", () => {
+    expect(app).toMatch(/const HolidaySeason = lazy\(\(\) => import\("@\/pages\/HolidaySeason"\)\)/);
+    expect(app).not.toMatch(/^import HolidaySeason from/m);
+  });
+
+  it("toont een donker vlak tijdens het laden, geen wit scherm", () => {
+    const blok = router.slice(router.indexOf("<Route path={HOLIDAY_PATH}>"));
+    expect(blok.slice(0, blok.indexOf("</Route>"))).toMatch(/<Suspense fallback=\{<div style=\{\{[^}]*background: "#070d1f"/);
+  });
+});
+
 describe("focuskader in de winterwereld", () => {
   const css = lees("client/src/pages/holiday/holiday.css");
 

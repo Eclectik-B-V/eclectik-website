@@ -48,7 +48,7 @@ import { isSessionInvitePath } from "@/data/sessionInvite";
 import EventConfirm from "@/pages/EventConfirm";
 import EventConfirmInvalid from "@/pages/EventConfirmInvalid";
 import { isEventConfirmPath } from "@/data/eventConfirm";
-import { isHolidayPath } from "@/data/holidaySeason";
+import { HOLIDAY_PATH, isHolidayPath } from "@/data/holidaySeason";
 import { isBmaiSite, isNieuweSite, isSite2027 } from "@/site2027/host";
 import { startReviewToegang } from "@/site2027/review/toegang";
 
@@ -57,6 +57,8 @@ import { startReviewToegang } from "@/site2027/review/toegang";
 const Router2027 = lazy(() => import("@/site2027/Router2027"));
 const RouterBmai = lazy(() => import("@/site2027/RouterBmai"));
 const ReviewLayer = lazy(() => import("@/site2027/review/ReviewLayer"));
+// De feestdagenkaart is ook lazy: wie hem niet opent, laadt hem niet.
+const HolidaySeason = lazy(() => import("@/pages/HolidaySeason"));
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -107,6 +109,18 @@ function Router() {
           from robots.txt: reachable only by the people we send the URL to.
           noindex is enforced by the X-Robots-Tag header in vercel.json. */}
       <Route path="/microsoft" component={MicrosoftSellers} />
+      {/* /holidayseason is de feestdagenkaart achter de link in de mail aan relaties.
+          Kaal, zonder header, footer, cookiebanner of analytics (zie bare hieronder en
+          client/index.html), niet in sitemap.xml of robots.txt, en noindex via vercel.json.
+          Dezelfde route staat in Router2027, zodat de link na de overstap blijft werken.
+          Het donkere vlak is de kleur van de kaart: geen wit scherm terwijl hij laadt. */}
+      <Route path={HOLIDAY_PATH}>
+        {() => (
+          <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070d1f" }} />}>
+            <HolidaySeason />
+          </Suspense>
+        )}
+      </Route>
       {/* /s/* zijn de tokenpagina's achter de Ja- en Nee-knop in de mail over
           de user session. Kaal, zonder header, footer of cookiebanner, en
           zonder analytics: zie SessionShell en client/index.html. Niet in
