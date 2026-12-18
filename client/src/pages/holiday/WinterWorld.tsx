@@ -14,7 +14,8 @@ import { HOLIDAY_COPY } from "@/data/holidaySeason";
  * en laat de bovenste 30% van een laag leeg: op heel brede schermen valt die weg.
  *
  * Klikbaar zijn de huizen (licht aan en uit), de kerstboom (andere lampjes),
- * de sneeuwpop en de lucht (vallende ster).
+ * de sneeuwpop en de lucht (vallende ster). Vanzelf bewegen de kerstman, die met
+ * zijn slee door de lucht vliegt, en Rudolph, die tussen de bomen rent.
  */
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -550,6 +551,217 @@ function Wegwijzer({ x, y }: { x: number; y: number }) {
   );
 }
 
+/* ---------- Rendieren, de slee en Rudolph ---------- */
+
+const VACHT = "#8a5a3c";
+const VACHT_LICHT = "#a8744e";
+const VACHT_DONKER = "#5d3a24";
+
+/** Eén poot, getekend vanaf de heup recht naar beneden; de galop draait hem om de heup. */
+function Poot({ x, voor, ver, fase }: { x: number; voor: boolean; ver: boolean; fase: number }) {
+  return (
+    <g transform={`translate(${x} 5)`}>
+      <g className={voor ? "hs-poot hs-poot-voor" : "hs-poot hs-poot-achter"} style={css({ animationDelay: `${fase}s` })}>
+        <path d="M0 0 V17" stroke={ver ? VACHT_DONKER : "#7a4c30"} strokeWidth="4.2" strokeLinecap="round" />
+        <path d="M0 15.5 V17.6" stroke="#2b1d16" strokeWidth="4.2" strokeLinecap="round" />
+      </g>
+    </g>
+  );
+}
+
+/** Een rendier in galop, naar rechts. Het nulpunt is het midden van het lijf. */
+function Rendier({ x, y, neus = false, fase = 0 }: { x: number; y: number; neus?: boolean; fase?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Poot x={-17} voor={false} ver fase={fase - 0.07} />
+      <Poot x={17} voor ver fase={fase - 0.07} />
+      <ellipse cx="-23.5" cy="-4" rx="4.2" ry="3.2" fill="#f3e6d6" />
+      <ellipse cx="0" cy="0" rx="23" ry="10.5" fill={VACHT} />
+      <ellipse cx="-2" cy="4.8" rx="15" ry="4.4" fill={VACHT_LICHT} />
+      <path d="M11 -7 L25 -26 L34 -20 L21 4 Z" fill={VACHT} />
+      <ellipse cx="25" cy="-32" rx="2.6" ry="4.8" transform="rotate(-32 25 -32)" fill={VACHT_DONKER} />
+      <ellipse cx="33" cy="-25" rx="9.6" ry="6.2" transform="rotate(14 33 -25)" fill={VACHT} />
+      <path
+        d="M29 -30 C27 -38 29 -44 34 -48 M29.4 -37 L23 -42 M31 -43.5 L37.5 -43.5"
+        stroke="#e0c49a"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <circle cx="35.4" cy="-27.2" r="1.15" fill="#1b130f" />
+      {neus && <circle className="hs-rode-neus" cx="42.6" cy="-22.4" r="8" fill="#ff4b2b" />}
+      <circle cx="42.6" cy="-22.4" r="2.9" fill={neus ? "#ff4b2b" : "#2b1d16"} />
+      <path d="M13 -10 L22 2.5" stroke="#d52f08" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="21.6" cy="4" r="2.3" fill="#ffc000" />
+      <Poot x={-13} voor={false} ver={false} fase={fase} />
+      <Poot x={13} voor ver={false} fase={fase} />
+    </g>
+  );
+}
+
+/**
+ * De kerstman met slee en drie rendieren. Hij vliegt van links naar rechts onder de wens
+ * langs, tussen de bergen en het dorp door, met zijn uitroep achter de slee aan. De vlucht
+ * zelf staat in holiday.css. Het rendier met de rode neus zit er niet bij: dat rent beneden
+ * tussen de bomen.
+ */
+const Kerstman = memo(function Kerstman() {
+  return (
+    <div className="hs-santa" aria-hidden="true">
+      <div className="hs-santa-golf">
+        <p className="hs-hoho">
+          {HOLIDAY_COPY.santa.split(" ").map((woord, i) => (
+            <span key={i} style={css({ "--i": i })}>
+              {woord}
+            </span>
+          ))}
+        </p>
+        <svg className="hs-slee" viewBox="0 0 440 132">
+          {/* Zak met cadeaus, achterin */}
+          <path d="M36 48 L42 41 L48 48 Z" fill="#2f7d5b" />
+          <ellipse cx="42" cy="66" rx="17" ry="20" fill="#2f7d5b" />
+          <path d="M34 49 H50" stroke="#ffc000" strokeWidth="2.4" strokeLinecap="round" />
+          <rect x="55" y="66" width="13" height="13" rx="1.5" fill="#65c1d6" />
+          <rect x="60" y="66" width="3" height="13" fill="#f6f9ff" />
+
+          {/* De kerstman: zwaaiende arm, lijf, hoofd en muts */}
+          <g className="hs-zwaai">
+            <path d="M78 66 L67 51" stroke="#c9300f" strokeWidth="7" strokeLinecap="round" />
+            <circle cx="65.6" cy="48.6" r="3.8" fill="#1f6b4a" />
+          </g>
+          <path d="M70 90 C68 68 74 57 86 57 C98 57 104 68 102 90 Z" fill="#e63b1c" />
+          <rect x="70.4" y="78" width="31.4" height="5" fill="#2b1d16" />
+          <rect x="83" y="77.4" width="6.2" height="6.2" rx="1" fill="#ffc000" />
+          <circle cx="88" cy="46" r="9" fill="#f2c7a5" />
+          <circle cx="85.4" cy="43.6" r="1" fill="#2b1d16" />
+          <circle cx="91.6" cy="43.6" r="1" fill="#2b1d16" />
+          <path d="M79 45 C78 58 84 65 88 65 C92 65 98 58 97 45 C94 50.5 82 50.5 79 45 Z" fill="#ffffff" />
+          <circle cx="88.6" cy="47.4" r="1.7" fill="#e8a58a" />
+          <path d="M80 39 C81 25 95 24 96.5 38 Z" fill="#e63b1c" />
+          <path d="M83 30 C76 23 67 25 62 32 C70 30 77 32 85 37 Z" fill="#e63b1c" />
+          <circle cx="61" cy="32.6" r="3.7" fill="#ffffff" />
+          <path d="M79.4 40 Q88 35.4 96.8 40" stroke="#ffffff" strokeWidth="4.6" strokeLinecap="round" fill="none" />
+
+          {/* De slee */}
+          <path d="M44 118 V104 M96 118 V104" stroke="#ffc000" strokeWidth="2.6" />
+          <path
+            d="M12 108 C10 113 13 118 20 118 L112 118 C126 118 132 110 130 100"
+            stroke="#ffc000"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M26 104 C14 92 12 66 24 54 C30 72 38 84 54 86 L104 86 C114 86 122 80 128 70 C130 88 122 104 108 104 Z"
+            fill="#c6260a"
+          />
+          <path
+            d="M24 54 C30 72 38 84 54 86 L104 86 C114 86 122 80 128 70"
+            stroke="#ffc000"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            fill="none"
+          />
+
+          {/* Leidsels, de arm die ze vasthoudt en het span */}
+          <path d="M114 62 Q160 80 214 81 L294 69 L374 57" stroke="#f3deb0" strokeWidth="1.3" fill="none" opacity="0.85" />
+          <path d="M128 86 L176 85" stroke="#f3deb0" strokeWidth="1.3" opacity="0.85" />
+          <path d="M96 67 L112 62.6" stroke="#e63b1c" strokeWidth="7" strokeLinecap="round" />
+          <circle cx="114.4" cy="62" r="3.8" fill="#1f6b4a" />
+          <Rendier x={196} y={84} fase={-0.12} />
+          <Rendier x={276} y={72} fase={-0.3} />
+          <Rendier x={356} y={60} fase={0} />
+        </svg>
+      </div>
+    </div>
+  );
+});
+
+/** Rudolph rent halverwege de achterste rij bomen: de ene helft staat achter hem, de andere voor hem. */
+const rudolfGrond = (x: number) => achterHeuvel(x) + 12;
+const RUDOLF_TEMPO = 105; // tekeneenheden per seconde
+const RUDOLF_RUST = { x: 742, links: false };
+
+/**
+ * Rudolph met de rode neus. Hij rent over de heuvel achter het dorp heen en weer en volgt
+ * daarbij de glooiing van de grond. Hoe ver hij rent hangt af van het stuk van de tekening
+ * dat op dit scherm te zien is: op een telefoon is dat alleen het midden.
+ */
+function Rudolf({ actief }: { actief: boolean }) {
+  const ref = useRef<SVGGElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    const svg = el?.ownerSVGElement;
+    if (!actief || !el || !svg || typeof el.animate !== "function") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Wie minder beweging wil, ziet hem stilstaan tussen de bomen.
+      el.style.transform = `translate(${RUDOLF_RUST.x}px, ${r1(rudolfGrond(RUDOLF_RUST.x))}px)`;
+      return () => {
+        el.style.transform = "";
+      };
+    }
+
+    let loop: Animation | null = null;
+    const start = (wacht: number) => {
+      loop?.cancel();
+      const vak = svg.getBoundingClientRect();
+      const schaal = Math.max(vak.width / 1600, vak.height / 600) || 1;
+      const zicht = window.innerWidth / schaal;
+      const van = Math.max(-90, 800 - zicht / 2 - 90);
+      const tot = Math.min(1690, 800 + zicht / 2 + 90);
+      const ren = ((tot - van) / RUDOLF_TEMPO) * 1000;
+      const pauzeRechts = 6000;
+      const pauzeLinks = 9000;
+      const totaal = ren * 2 + pauzeRechts + pauzeLinks;
+      const stappen = Math.max(8, Math.round((tot - van) / 40));
+      const frames: Keyframe[] = [];
+      for (let i = 0; i <= stappen; i++) {
+        const x = van + ((tot - van) * i) / stappen;
+        frames.push({ offset: ((ren / totaal) * i) / stappen, transform: `translate(${r1(x)}px, ${r1(rudolfGrond(x))}px)` });
+      }
+      const terug = (ren + pauzeRechts) / totaal;
+      for (let i = 0; i <= stappen; i++) {
+        const x = tot - ((tot - van) * i) / stappen;
+        frames.push({
+          offset: terug + ((ren / totaal) * i) / stappen,
+          transform: `translate(${r1(x)}px, ${r1(rudolfGrond(x))}px) scale(-1, 1)`,
+        });
+      }
+      frames.push({ offset: 1, transform: `translate(${r1(van)}px, ${r1(rudolfGrond(van))}px) scale(-1, 1)` });
+      loop = el.animate(frames, { duration: totaal, delay: wacht, iterations: Infinity, fill: "backwards" });
+    };
+
+    start(5000);
+    // Alleen opnieuw beginnen als de breedte verandert (een gedraaide telefoon, een versleept
+    // venster). Een adresbalk die in- of uitschuift verandert alleen de hoogte.
+    let breedte = window.innerWidth;
+    let timer = 0;
+    const opnieuw = () => {
+      if (window.innerWidth === breedte) return;
+      breedte = window.innerWidth;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => start(600), 250);
+    };
+    window.addEventListener("resize", opnieuw);
+    return () => {
+      window.removeEventListener("resize", opnieuw);
+      window.clearTimeout(timer);
+      loop?.cancel();
+    };
+  }, [actief]);
+
+  return (
+    <g ref={ref} className="hs-rudolf" aria-hidden="true">
+      <g className="hs-rudolf-lijf">
+        <g transform="scale(0.8)">
+          <Rendier x={0} y={-24} neus />
+        </g>
+      </g>
+    </g>
+  );
+}
+
 /* ---------- De wereld ---------- */
 
 type Ster = { id: number; x: number; y: number };
@@ -562,6 +774,9 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
   const [sterren, setSterren] = useState<Ster[]>([]);
   const teller = useRef(0);
   const bomen = useMemo(bos, []);
+  // Rudolph rent tussen de bomen door: wie hoger op de heuvel staat komt achter hem, de rest ervoor.
+  const bomenAchter = useMemo(() => bomen.filter((b) => b.y < rudolfGrond(b.x)), [bomen]);
+  const bomenVoor = useMemo(() => bomen.filter((b) => b.y >= rudolfGrond(b.x)), [bomen]);
   const tab = actief ? 0 : -1;
 
   const schiet = useCallback((x: number, y: number) => {
@@ -651,6 +866,7 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
 
       <Bergen />
       <div className="hs-nevel" aria-hidden="true" />
+      <Kerstman />
 
       <svg className="hs-layer hs-l-village" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
         <defs>
@@ -670,7 +886,13 @@ export default function WinterWorld({ actief }: { actief: boolean }) {
         </defs>
         <path d={heuvelPad(achterHeuvel)} fill="url(#hs-heuvel-ver)" />
         <g aria-hidden="true">
-          {bomen.map((b, i) => (
+          {bomenAchter.map((b, i) => (
+            <Den key={i} x={r1(b.x)} y={r1(b.y)} h={r1(b.h)} kleur={b.kleur} />
+          ))}
+        </g>
+        <Rudolf actief={actief} />
+        <g aria-hidden="true">
+          {bomenVoor.map((b, i) => (
             <Den key={i} x={r1(b.x)} y={r1(b.y)} h={r1(b.h)} kleur={b.kleur} />
           ))}
         </g>

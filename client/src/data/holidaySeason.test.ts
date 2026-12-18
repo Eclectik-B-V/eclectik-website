@@ -105,3 +105,60 @@ describe("focuskader in de winterwereld", () => {
     expect(css).toMatch(/\.hs-root :focus-visible\s*\{\s*outline:\s*2px solid/);
   });
 });
+
+describe("de kerstman", () => {
+  const wereld = lees("client/src/pages/holiday/WinterWorld.tsx");
+  const css = lees("client/src/pages/holiday/holiday.css");
+
+  it("roept ho ho hooo", () => {
+    expect(HOLIDAY_COPY.santa).toBe("Ho ho hooo!");
+    expect(wereld).toContain("HOLIDAY_COPY.santa");
+  });
+
+  it("vliegt tussen de bergen en het dorp door", () => {
+    const bergen = wereld.indexOf("<Bergen />");
+    const kerstman = wereld.indexOf("<Kerstman />");
+    const dorp = wereld.indexOf('className="hs-layer hs-l-village"');
+    expect(bergen).toBeGreaterThan(-1);
+    expect(kerstman).toBeGreaterThan(bergen);
+    expect(dorp).toBeGreaterThan(kerstman);
+  });
+
+  it("vliegt alleen in de geopende winterwereld", () => {
+    expect(css).toMatch(/@keyframes hs-vlucht\s*\{/);
+    expect(css).toMatch(/\[data-stage="world"\] \.hs-santa\s*\{[^}]*animation:\s*hs-vlucht/);
+  });
+
+  // Wie minder beweging wil, ziet hem stilstaan in beeld en niet buiten beeld wachten.
+  it("staat stil in beeld bij minder beweging", () => {
+    const minder = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(minder).toMatch(/\[data-stage="world"\] \.hs-santa\s*\{[^}]*transform:\s*translate3d\(4vw/);
+  });
+});
+
+describe("Rudolph", () => {
+  const wereld = lees("client/src/pages/holiday/WinterWorld.tsx");
+
+  it("rent tussen de bomen door: een deel staat achter hem, een deel voor hem", () => {
+    const achter = wereld.indexOf("{bomenAchter.map(");
+    const rudolf = wereld.indexOf("<Rudolf actief={actief} />");
+    const voor = wereld.indexOf("{bomenVoor.map(");
+    const dorp = wereld.indexOf("<path d={heuvelPad(dorpGrond)}");
+    expect(achter).toBeGreaterThan(-1);
+    expect(rudolf).toBeGreaterThan(achter);
+    expect(voor).toBeGreaterThan(rudolf);
+    expect(dorp).toBeGreaterThan(voor);
+  });
+
+  it("heeft als enige de rode neus", () => {
+    expect(wereld.match(/<Rendier [^>]*\bneus\b/g)).toHaveLength(1);
+    expect(wereld).toMatch(/<Rendier x=\{0\} y=\{-24\} neus \/>/);
+  });
+
+  // De ren loopt via de browser en niet via css, dus de css-regel voor minder beweging
+  // houdt hem niet tegen. Daarom moet het onderdeel dat zelf nagaan.
+  it("rent niet voor wie minder beweging wil", () => {
+    const onderdeel = wereld.slice(wereld.indexOf("function Rudolf("), wereld.indexOf("/* ---------- De wereld"));
+    expect(onderdeel).toContain("prefers-reduced-motion: reduce");
+  });
+});

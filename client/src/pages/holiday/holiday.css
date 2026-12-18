@@ -789,6 +789,202 @@
   }
 }
 
+/* ---------- Kerstman en Rudolph ---------- */
+
+/* De slee vliegt van links naar rechts onder de wens langs, tussen de bergen en het dorp
+   door. Buiten de geopende winterwereld wacht hij onzichtbaar links buiten beeld. */
+.hs-santa {
+  position: absolute;
+  left: 0;
+  top: 41%;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-105%, 0, 0);
+  will-change: transform;
+}
+
+[data-stage="world"] .hs-santa {
+  visibility: visible;
+  animation: hs-vlucht 36s linear 3.5s infinite backwards;
+}
+
+@keyframes hs-vlucht {
+  0% {
+    transform: translate3d(-105%, 0, 0);
+  }
+  42%,
+  100% {
+    transform: translate3d(104vw, -5vh, 0);
+  }
+}
+
+.hs-santa-golf {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 20px);
+  animation: hs-golf 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes hs-golf {
+  from {
+    transform: translateY(-5px) rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(6px) rotate(1.2deg);
+  }
+}
+
+.hs-slee {
+  display: block;
+  flex: none;
+  width: clamp(190px, 22vw, 330px);
+  height: auto;
+  overflow: visible;
+}
+
+/* De uitroep: hoe verder achter de slee, hoe kleiner en vager. */
+.hs-hoho {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--hs-script);
+  font-weight: 700;
+  font-size: clamp(24px, 2.8vw, 42px);
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff6dc;
+  text-shadow: 0 2px 14px rgba(7, 13, 31, 0.75);
+}
+
+.hs-hoho span {
+  display: inline-block;
+  animation: hs-hoho 1.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.5s);
+}
+
+.hs-hoho span:nth-child(1) {
+  font-size: 0.72em;
+  opacity: 0.55;
+}
+
+.hs-hoho span:nth-child(2) {
+  font-size: 0.86em;
+  opacity: 0.78;
+}
+
+@keyframes hs-hoho {
+  from {
+    transform: translateY(0.2em) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-0.2em) rotate(3deg);
+  }
+}
+
+.hs-zwaai {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: hs-zwaai 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes hs-zwaai {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+/* Galop: de voorpoten reiken naar voren terwijl de achterpoten afzetten. */
+.hs-poot {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: 0.5s ease-in-out infinite alternate;
+}
+
+.hs-poot-voor {
+  animation-name: hs-poot-voor;
+}
+
+.hs-poot-achter {
+  animation-name: hs-poot-achter;
+}
+
+@keyframes hs-poot-voor {
+  from {
+    transform: rotate(-58deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes hs-poot-achter {
+  from {
+    transform: rotate(58deg);
+  }
+  to {
+    transform: rotate(-24deg);
+  }
+}
+
+/* Rudolph wacht links buiten de tekening tot de winterwereld open is; de ren zelf staat in
+   WinterWorld.tsx, omdat hij de glooiing van de heuvel volgt. */
+.hs-rudolf {
+  transform: translate(-300px, 380px);
+}
+
+.hs-rudolf-lijf {
+  animation: hs-galop 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes hs-galop {
+  from {
+    transform: translateY(0) rotate(3deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+.hs-rode-neus {
+  opacity: 0.34;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: hs-rode-neus 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes hs-rode-neus {
+  from {
+    transform: scale(0.75);
+    opacity: 0.22;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0.46;
+  }
+}
+
+/* Staande telefoon: de wens reikt verder naar beneden, dus de slee vliegt lager. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hs-santa {
+    top: 54%;
+  }
+
+  [data-stage="world"] .hs-santa {
+    animation-duration: 27s;
+  }
+}
+
+/* Liggende telefoon: net onder de ondertekening langs. */
+@media (max-height: 480px) {
+  .hs-santa {
+    top: 45%;
+  }
+}
+
 /* ---------- Sneeuw ---------- */
 
 .hs-snow {
@@ -1019,5 +1215,10 @@
     animation: none !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  /* De kerstman vliegt dan niet, maar staat stil links in beeld. */
+  [data-stage="world"] .hs-santa {
+    transform: translate3d(4vw, 0, 0);
   }
 }

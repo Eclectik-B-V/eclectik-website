@@ -94,6 +94,9 @@ export const HOLIDAY_COPY = {
   /** Voornamen onder de wens. Leeg zolang de lijst niet is aangeleverd. */
   team: [] as string[],
 
+  /** De uitroep die achter de slee van de kerstman aan vliegt. */
+  santa: "Ho ho hooo!",
+
   playHint: "Tap the sky, the tree or a window.",
   replay: "Open again",
   homeLabel: "Eclectik, to the website",
